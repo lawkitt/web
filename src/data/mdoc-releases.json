@@ -1,6 +1,30 @@
 {
-  "checkedAt": "2026-11-02",
+  "checkedAt": "2026-12-11",
   "releases": [
+    {
+      "version": "0.4.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-01",
+      "notesUrl": "https://github.com/lawkitt/mdoc/releases/tag/v0.4.0",
+      "assets": [
+        {
+          "platform": "macOS",
+          "architecture": "Apple Silicon",
+          "label": "Download .dmg",
+          "url": "https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg",
+          "sha256": "b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f",
+          "signed": true
+        },
+        {
+          "platform": "Windows",
+          "architecture": "x64",
+          "label": "Download installer (.exe)",
+          "url": "https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe",
+          "sha256": "f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a",
+          "signed": false
+        }
+      ]
+    },
     {
       "version": "0.3.0",
       "prerelease": false,
