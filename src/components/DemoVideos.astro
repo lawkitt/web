@@ -1,7 +1,7 @@
 ---
 // Four short films of mdoc 0.1.0-beta.11, cut from scripted screen recordings
 // (videos/mdoc: capture/take.sh records, src/scenes.rs is the scene library,
-// export-web.sh picks and orders the scenes). Played as one looping sequence,
+// export-web.sh picks and orders the scenes). Played on demand,
 // muted, only while on screen; under reduced motion nothing plays by itself.
 // Native controls remain available in both modes. Files: public/videos/mdoc/.
 const steps = [
@@ -66,7 +66,7 @@ const steps = [
           controls
           muted
           playsinline
-          preload={i === 0 ? "metadata" : "none"}
+          preload="none"
           poster={`/videos/mdoc/${step.id}-poster.webp`}
           width="1920"
           height="1080"
@@ -123,9 +123,10 @@ const steps = [
       });
     });
     videos.forEach((video, i) => {
-      // One sequence: each video hands over to the next, and the last loops.
+      // One sequence: each video hands over to the next, and stops at the last.
       video.addEventListener("ended", () => {
-        if (i === active && !reduce.matches) select(active + 1);
+        if (i === active && active < tabs.length - 1 && !reduce.matches)
+          select(active + 1);
       });
       video.addEventListener("timeupdate", () => {
         if (video.duration)
@@ -139,18 +140,16 @@ const steps = [
     const applyMotion = () => {
       demo.classList.toggle("still", reduce.matches);
       if (reduce.matches) videos[active]!.pause();
-      else play();
     };
     reduce.addEventListener("change", applyMotion);
     applyMotion();
 
     new IntersectionObserver(
       ([entry]) => {
-        visible = entry!.isIntersecting;
-        if (visible) play();
-        else videos[active]!.pause();
+        visible = entry!.intersectionRatio >= 0.5;
+        if (!visible) videos[active]!.pause();
       },
-      { threshold: 0.35 },
+      { threshold: 0.5 },
     ).observe(demo);
   }
 </script>

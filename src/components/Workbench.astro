@@ -1,0 +1,199 @@
+---
+import { identifiers, names } from "../lib/letter";
+import Icon from "./Icon.astro";
+import Mention from "./Mention.astro";
+import "../styles/workbench.css";
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const chapters = compact
+  ? ["Letter", "For AI", "Reply"]
+  : ["Review", "Copy", "Ask", "Restore"];
+---
+
+<section
+  class:list={["bench", { compact }]}
+  data-stage="0"
+  aria-label={compact ? "mdoc example" : "Interactive mdoc demo"}
+  id={compact ? "example" : "demo"}
+>
+  {!compact && <h2 class="visually-hidden">Try mdoc with a sample letter</h2>}
+  <div class="window">
+    <div class="toolbar">
+      <span class="filename">
+        <Icon name="doc" size={17} /> Letter before claim.docx
+      </span>
+      {!compact && (
+        <span class="chat-title">
+          <Icon name="chat" size={17} />
+          Sample AI assistant
+        </span>
+      )}
+      {compact ? (
+        <span class="mini-label">Sample</span>
+      ) : (
+        <div class="controls">
+          <div class="switch views" role="group" aria-label="Document view">
+            {["Text", "For AI", "Reply"].map((title, i) => (
+              <button data-view={i} aria-pressed={i === 0 ? "true" : "false"}>
+                {title}
+              </button>
+            ))}
+          </div>
+          <button class="action" data-action="copy">
+            <Icon name="copy" size={16} />
+            Copy for AI
+          </button>
+          <button class="action" data-action="ask" hidden>
+            See AI reply
+          </button>
+          <button class="action" data-action="restore" hidden>
+            Paste AI reply
+          </button>
+          <button class="action" data-action="raw" hidden>
+            Show aliases
+          </button>
+          <span class="pointer" aria-hidden="true">
+            <Icon name="cursor" size={26} />
+          </span>
+        </div>
+      )}
+    </div>
+    <div class="workspace">
+      <article class="letter sheet" aria-label="Fictional letter">
+        {compact ? (
+          <h3>Late delivery of goods</h3>
+        ) : (
+          <>
+            <div class="sender">
+              <Mention id="firm" interactive />
+            </div>
+            <div class="recipient">
+              To <Mention id="addressee" interactive />{" "}
+              <Mention id="email" interactive />
+            </div>
+            <h3>Letter before claim</h3>
+          </>
+        )}
+        <p>
+          We act for <Mention id="client" interactive={!compact} /> in a claim
+          against <Mention id="carrier" interactive={!compact} /> for
+          late&nbsp;delivery.
+        </p>
+        <p>
+          The goods arrived
+          {!compact && (
+            <>
+              {" "}
+              at <Mention id="place" interactive />
+            </>
+          )}{" "}
+          two days late. <Mention id="witness" interactive={!compact} />{" "}
+          rejected the shipment on arrival.
+        </p>
+        {!compact && (
+          <p>
+            Our client seeks £22,575.50 for the spoiled goods. Please respond
+            within 14&nbsp;days.
+          </p>
+        )}
+      </article>
+      {!compact && (
+        <aside id="choices" class="roster" aria-label="Choose replacements">
+          <div class="roster-heading">
+            Review names{" "}
+            <button data-reset>
+              <Icon name="replay" size={16} />
+              Reset
+            </button>
+          </div>
+          <div class="rows">
+            {identifiers.map((id) => (
+              <button data-row={id} aria-pressed="true">
+                <span class="tick">
+                  <Icon name="check" size={13} />
+                </span>
+                <span>{names[id][0]}</span>{" "}
+                <span class="row-alias">{names[id][1]}</span>
+                <span class="visually-hidden"> replacement</span>
+              </button>
+            ))}
+          </div>
+          <p class="review-note">Uncheck a detail to keep it in the AI copy.</p>
+        </aside>
+      )}
+      <article class="answer sheet" aria-hidden="true">
+        <div class="location">
+          <span class="away">
+            <Icon name="chat" /> Outside mdoc
+          </span>
+          <span class="local">
+            <Icon name="lock" size={16} /> Back in mdoc
+          </span>
+        </div>
+        {!compact && (
+          <p class="question">
+            Who is claiming what, and who rejected the delivery?
+          </p>
+        )}
+        <div class="response">
+          <h3>Summary for the file</h3>
+          <p>
+            <Mention id="client" /> is claiming £22,575.50 from{" "}
+            <Mention id="carrier" /> for a late delivery.
+          </p>
+          <p>
+            <Mention id="witness" /> rejected the shipment when it arrived two
+            days late.
+          </p>
+          {!compact && (
+            <p>The letter requests a response within 14&nbsp;days.</p>
+          )}
+        </div>
+      </article>
+    </div>
+    {!compact && (
+      <div class="status">
+        <span data-status aria-live="polite" aria-atomic="true">
+          Select a highlighted detail to keep it.
+        </span>
+        <button class="show-list" aria-expanded="false" aria-controls="choices">
+          Review list
+        </button>
+        <button class="start-over" data-reset>
+          Start over
+        </button>
+      </div>
+    )}
+    <div class="transport">
+      <button data-play aria-label="Play example">
+        <Icon name="play" size={17} />
+        <Icon name="pause" size={17} />
+        <Icon name="replay" size={17} />
+        <span>Play</span>
+      </button>
+      <div class="chapters" role="group" aria-label="Example chapters">
+        {chapters.map((chapter, i) => (
+          <button data-chapter={i} aria-pressed={i === 0 ? "true" : "false"}>
+            {chapter}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  {!compact && (
+    <p class="demo-note">
+      Interactive example with a fictional letter and a sample reply. No AI
+      service is contacted.
+    </p>
+  )}
+  <noscript>
+    <p>
+      In mdoc, replace names with aliases such as ORG_2. Paste the AI reply back
+      to restore the names on your computer. Enable JavaScript to try this
+      example.
+    </p>
+  </noscript>
+</section>
+<script src="../scripts/workbench.ts"></script>

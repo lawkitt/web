@@ -1,0 +1,294 @@
+---
+import Mention from "./Mention.astro";
+import Icon from "./Icon.astro";
+import Arrow from "./Arrow.astro";
+import { mdoc } from "../lib/catalog";
+const answers = [
+  "Brightwater Foods brought the claim. Northgate Logistics delivered the goods.",
+  "The names are missing. I can’t tell which company did what.",
+  "ORG_2 brought the claim. ORG_3 delivered the goods.",
+];
+---
+
+<section
+  class="section split comparison"
+  aria-labelledby="why-aliases"
+  data-example
+>
+  <div>
+    <p class="eyebrow">Keeping the thread</p>
+    <h2 id="why-aliases">
+      Why not just <em>black the names out?</em>
+    </h2>
+    <p>
+      A black bar looks the same every time. An alias lets a reader follow each
+      party through the file, even when the order of the names changes.
+    </p>
+  </div>
+  <div class="exhibit">
+    <div
+      class="switch"
+      role="group"
+      aria-label="Compare ways to share the letter"
+    >
+      {["Original", "Blacked out", "Renamed"].map((s, i) => (
+        <button aria-pressed={i === 0 ? "true" : "false"}>{s}</button>
+      ))}
+    </div>
+    <div class="fragment" data-change>
+      <p>
+        <Mention id="client" /> brought a claim against <Mention id="carrier" />
+        . The goods were delivered by <Mention id="carrier" /> to{" "}
+        <Mention id="client" />.
+      </p>
+    </div>
+    <div class="sample">
+      <h3>Who brought the claim, and who delivered?</h3>
+      <div class="responses" aria-live="polite">
+        {answers.map((a, i) => (
+          <p aria-hidden={i !== 0 ? "true" : "false"}>{a}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<section
+  class="section privacy"
+  id="privacy"
+  aria-labelledby="local"
+  data-example
+>
+  <div class="split">
+    <div>
+      <p class="eyebrow">Privacy</p>
+      <h2 id="local">
+        Your original file <em>stays on your computer.</em>
+      </h2>
+      <p>
+        mdoc reads the file and replaces names locally. When you paste text into
+        an AI chat, the provider receives everything you paste. Check for missed
+        names and identifying facts first.
+      </p>
+      <a class="text-link" href={mdoc.source + "/blob/main/docs/privacy.md"}>
+        Read the privacy guide <Arrow diagonal />
+      </a>
+    </div>
+    <div class="exhibit boundary">
+      <div
+        class="switch"
+        role="group"
+        aria-label="Compare text pasted into a chat"
+      >
+        {["With mdoc", "Without mdoc"].map((s, i) => (
+          <button aria-pressed={i === 0 ? "true" : "false"}>{s}</button>
+        ))}
+      </div>
+      <div class="fragment">
+        <h3>
+          <Icon name="monitor" />
+          On your computer
+        </h3>
+        <p>
+          <Mention id="witness" /> rejected the shipment from{" "}
+          <Mention id="carrier" />.
+        </p>
+      </div>
+      <div class="fragment" data-change data-mode="alias" aria-live="polite">
+        <h3>
+          <Icon name="chat" />
+          What you paste into the chat
+        </h3>
+        <p>
+          <Mention id="witness" masked /> rejected the shipment from{" "}
+          <Mention id="carrier" masked />.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="network">
+    <div>
+      <h3>During setup</h3>
+      <p>
+        With your approval, mdoc downloads models from GitHub and Hugging Face.
+      </p>
+    </div>
+    <div>
+      <h3>At startup</h3>
+      <p>
+        A version check sends no document data. You can turn it off in Settings.
+      </p>
+    </div>
+    <div>
+      <h3>Optional AI connector</h3>
+      <p>
+        Off by default. If enabled, your assistant can read reviewed text in the
+        Project you share.
+      </p>
+    </div>
+  </div>
+</section>
+<script>
+  for (const example of document.querySelectorAll<HTMLElement>(
+    "[data-example]",
+  )) {
+    const fragment = example.querySelector<HTMLElement>("[data-change]")!;
+    const buttons = example.querySelectorAll("button");
+    const answers = example.querySelectorAll(".responses p");
+    const modes = answers.length
+      ? ["original", "bar", "alias"]
+      : ["alias", "original"];
+    buttons.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          const mode = modes[i]!;
+          fragment.dataset.mode = mode;
+          buttons.forEach((b, j) =>
+            b.setAttribute("aria-pressed", String(i === j)),
+          );
+          answers.forEach((a, j) =>
+            a.setAttribute("aria-hidden", String(i !== j)),
+          );
+          for (const el of fragment.querySelectorAll(".mention")) {
+            el.querySelector(".real")!.setAttribute(
+              "aria-hidden",
+              String(mode !== "original"),
+            );
+            el.querySelector(".alias")!.setAttribute(
+              "aria-hidden",
+              String(mode !== "alias"),
+            );
+            if (mode === "bar") {
+              el.setAttribute("role", "img");
+              el.setAttribute("aria-label", "Name removed");
+            } else {
+              el.removeAttribute("role");
+              el.removeAttribute("aria-label");
+            }
+          }
+        }),
+    );
+  }
+</script>
+<style>
+  .exhibit {
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #1c2331, #12161e);
+    border-radius: 20px;
+    min-width: 0;
+  }
+  .switch {
+    width: fit-content;
+    margin: 0 auto 22px;
+    background: #0f131c;
+  }
+  .switch button[aria-pressed="true"] {
+    color: #fff;
+  }
+  .fragment {
+    color: var(--ink);
+    background: var(--paper);
+    border-radius: 11px;
+    padding: 24px 26px;
+  }
+  .fragment p {
+    color: inherit;
+    font:
+      400 18px/1.85 Georgia,
+      serif;
+    text-wrap: initial;
+  }
+  .fragment[data-mode="alias"] :global(.mention) {
+    --amount: 100%;
+  }
+  .fragment[data-mode="bar"] :global(.mention) {
+    background: var(--ink);
+  }
+  .fragment[data-mode="bar"] :global(.mention > span) {
+    visibility: hidden;
+  }
+  .sample {
+    padding: 24px 12px 6px;
+  }
+  .sample h3,
+  .fragment h3,
+  .network h3 {
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+  .responses {
+    display: grid;
+    margin-top: 8px;
+  }
+  .responses p {
+    grid-area: 1/1;
+  }
+  .responses [aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .fragment h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    color: #366157;
+    margin-bottom: 10px;
+  }
+  .boundary .fragment + .fragment {
+    margin-top: 30px;
+    position: relative;
+    background: #fff4ea;
+  }
+  .boundary .fragment + .fragment:before {
+    content: "";
+    position: absolute;
+    inset: -16px 0 auto;
+    border-top: 1px dashed #ffffff55;
+  }
+  .boundary .fragment + .fragment h3 {
+    color: #894312;
+  }
+  .text-link {
+    margin-top: 18px;
+  }
+  .network {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5%;
+    margin-top: 54px;
+  }
+  .network h3 {
+    margin-bottom: 10px;
+  }
+  .network p {
+    font-size: 15px;
+  }
+  @media (max-width: 850px) {
+    .network {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .network h3 {
+      margin-bottom: 5px;
+    }
+  }
+  @media (max-width: 600px) {
+    .exhibit {
+      padding: 12px;
+    }
+    .switch {
+      margin-bottom: 12px;
+    }
+    .fragment {
+      padding: 19px 16px;
+    }
+    .fragment p {
+      font-size: 16px;
+    }
+    .sample {
+      padding: 20px 6px 6px;
+    }
+  }
+</style>

@@ -1,7 +1,10 @@
 // Deterministic technical exports from the user-supplied brand assets.
+import { folios } from "./folios.mjs";
+
 import sharp from "sharp";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 await mkdir("public/social", { recursive: true });
+await writeFile("public/folios.svg", folios);
 await sharp("logo-black-bg.png")
   .resize(32, 32)
   .png()
@@ -14,28 +17,34 @@ const wordmark = (await readFile("lawkitt-white-vector.svg", "utf8"))
   .replace(/<\?xml[^>]*>/g, "")
   .replace(
     /<svg[^>]*>/,
-    '<svg x="72" y="66" width="200" height="54" viewBox="0 0 954 256">',
+    '<svg x="513" y="76" width="174" height="47" viewBox="0 0 954 256">',
   );
 const escapeXml = (value) =>
   value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-for (const [name, label, lines, sub] of [
-  [
-    "lawkitt",
-    "FREE & OPEN-SOURCE UTILITIES",
-    ["Practical tools for", "everyday legal work."],
-    "lawkitt.com",
-  ],
+for (const [name, title, subtitle, label] of [
+  ["lawkitt", "Free, open-source tools", "for legal work.", "lawkitt.com"],
   [
     "mdoc",
-    "MDOC / DOCUMENT PREPARATION",
-    ["Legal documents.", "Ready for your next step."],
-    "PDF & DOCX → Editable Markdown",
+    "Give AI the facts.",
+    "Leave the names out.",
+    "mdoc   ·   Mac and Windows",
   ],
 ]) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><radialGradient id="glow"><stop stop-color="#263552"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs><rect width="1200" height="630" fill="#09090b"/><ellipse cx="1040" cy="60" rx="800" ry="590" fill="url(#glow)"/>${wordmark}<text x="72" y="202" fill="#89b4ff" font-family="monospace" font-size="14" letter-spacing="2">${escapeXml(label)}</text><text x="72" y="308" fill="#fafafa" font-family="Arial, sans-serif" font-weight="600" font-size="66" letter-spacing="-2">${escapeXml(lines[0])}</text><text x="72" y="388" fill="#fafafa" font-family="Arial, sans-serif" font-weight="600" font-size="66" letter-spacing="-2">${escapeXml(lines[1])}</text><path d="M72 475h1056" stroke="#ffffff" stroke-opacity=".15"/><text x="72" y="536" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="22">${escapeXml(sub)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <defs><radialGradient id="glow"><stop stop-color="#1e2d50"/><stop offset="1" stop-color="#090b10"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="#090b10"/>
+  <ellipse cx="600" cy="470" rx="720" ry="440" fill="url(#glow)"/>
+  ${folios.replace("<svg ", '<svg x="-90" y="46" width="1380" height="630" ')}
+  ${wordmark}
+  <g text-anchor="middle">
+   <text x="600" y="290" fill="#f5f6fb" font-family="Arial, sans-serif" font-size="78" letter-spacing="-3">${escapeXml(title)}</text>
+   <text x="600" y="390" fill="#aabfff" font-family="Georgia, serif" font-size="86" font-style="italic" letter-spacing="-3">${escapeXml(subtitle)}</text>
+   <text x="600" y="528" fill="#ccd4e3" font-family="Arial, sans-serif" font-size="28">${escapeXml(label)}</text>
+  </g>
+</svg>`;
   await writeFile(`public/social/${name}.svg`, svg);
   await sharp(Buffer.from(svg)).png().toFile(`public/social/${name}.png`);
 }

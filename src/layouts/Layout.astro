@@ -1,10 +1,14 @@
 ---
 import wordmark from "../assets/lawkitt-wordmark.svg?url";
 import dmSansLatinUrl from "../assets/fonts/dm-sans-latin.woff2?url";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import { SITE } from "../lib/site";
+import Icon from "../components/Icon.astro";
 import GitHubStars from "../components/GitHubStars.astro";
+const product = Astro.url.pathname === "/mdoc/";
+const download = Astro.url.pathname === "/mdoc/download/";
 interface Props {
   title?: string;
   description?: string;
@@ -27,7 +31,7 @@ const preview =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#090b10" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
@@ -56,7 +60,7 @@ const preview =
       property="og:image:alt"
       content={
         socialImage.includes("mdoc")
-          ? "mdoc by Lawkitt. Use AI on client documents without sending client names."
+          ? "mdoc by Lawkitt. Give AI the facts. Leave the names out."
           : "Lawkitt. Free, open-source tools for legal work."
       }
     />
@@ -75,21 +79,29 @@ const preview =
           <img src={wordmark} alt="Lawkitt" width="119" height="32" />
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a
-            href="/mdoc/"
-            aria-current={Astro.url.pathname === "/mdoc/" ? "page" : undefined}
-          >
-            mdoc
-          </a>
-          <a
-            href="/mdoc/download/"
-            aria-current={
-              Astro.url.pathname === "/mdoc/download/" ? "page" : undefined
-            }
-          >
-            Download
-          </a>
+          {product ? (
+            <>
+              <a href="#demo">Demo</a>
+              <a class="hide-small" href="#privacy">
+                Privacy
+              </a>
+              <a class="hide-small" href="#questions">
+                FAQ
+              </a>
+            </>
+          ) : (
+            <a href="/mdoc/">mdoc</a>
+          )}
           <GitHubStars />
+          {download ? (
+            <a class="nav-cta" href="#verify">
+              Verify file
+            </a>
+          ) : (
+            <a class="nav-cta" href="/mdoc/download/">
+              Download <Icon name="download" size={16} />
+            </a>
+          )}
         </nav>
       </div>
     </header>
@@ -97,9 +109,9 @@ const preview =
       <slot />
     </main>
     <footer class="footer">
-      <div class="container footer-inner">
-        <div>
-          <a class="brand footer-brand" href="/" aria-label="Lawkitt home">
+      <div class="container">
+        <div class="footer-inner">
+          <a class="brand" href="/" aria-label="Lawkitt home">
             <img
               src={wordmark}
               alt="Lawkitt"
@@ -108,25 +120,18 @@ const preview =
               loading="lazy"
             />
           </a>
-          <p>Small tools. Useful work.</p>
-          <p class="footer-legal">
-            ChatGPT and Claude are trademarks of their respective owners.
-            Lawkitt is not affiliated with OpenAI or Anthropic.
-          </p>
+          <nav aria-label="Footer navigation">
+            <a href="/mdoc/">mdoc</a>
+            <a href="/mdoc/download/">Download</a>
+            <a href="/mdoc/#questions">FAQ</a>
+            <a href="https://github.com/lawkitt/mdoc/issues">Support</a>
+            <a href={SITE.github}>GitHub</a>
+            <a href={SITE.linkedin}>LinkedIn</a>
+          </nav>
         </div>
-        <nav aria-label="Footer navigation">
-          <a href="/mdoc/">mdoc</a>
-          <a href="/mdoc/download/">Download</a>
-          <a href={SITE.github}>GitHub</a>
-          <a href={SITE.linkedin}>LinkedIn</a>
-          <a href="https://github.com/lawkitt/mdoc/issues">
-            Support & contributions
-          </a>
-        </nav>
-        <p class="footer-note">
-          Free & open source.
-          <br />
-          Built by Lawkitt.
+        <p class="footer-legal">
+          ChatGPT and Claude are trademarks of their respective owners. Lawkitt
+          is independent of OpenAI and Anthropic.
         </p>
       </div>
     </footer>

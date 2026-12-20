@@ -1,10 +1,39 @@
 # Website redesign, December 2026: prototypes and handoff
 
-Written 2026-12-20. This folder is a design record and a handoff for whoever
-continues the work. **Nothing in `src/` has changed**; the live site is still the
-October 2026 design.
+**Updated 2026-12-21.** A · Workbench is implemented in Astro on
+`mac/redesign-prototypes`. The ten findings below were addressed in the site.
+The canvas files and their viewer preserve the original design review.
+See [ADR 0009](../../adr/0009-workbench.md) for the decision.
 
-## What this is
+## Review the implementation
+
+From the repository root run `npm ci` and `npm run dev`. Open
+[home](http://127.0.0.1:4173/), [mdoc](http://127.0.0.1:4173/mdoc/),
+[the demo](http://127.0.0.1:4173/mdoc/#demo) and
+[downloads](http://127.0.0.1:4173/mdoc/download/). Run `npm run check:motion`
+against that server with Chrome installed. Set `PORT` for a different local port.
+
+| Findings | Implemented behavior |
+| --- | --- |
+| 1 | At 88% visibility the demo waits 750 ms before starting. It freezes below half visibility or on a hidden tab. Reduced motion starts in manual mode. |
+| 2–3 | A single clock stops and settles on edits. For AI previews only. Successful clipboard writes get a confirmation. |
+| 4, 8 | Each original and alias share one fixed space. The home loop fades through the paper at the reset. |
+| 5 | The sample chat covers the whole workspace and hides the review list. The question and answer keep their positions when names return. |
+| 6–7 | Both comparison panels change together. The two sides of the privacy example stay put. Network notes are separate from the example. |
+| 9–10 | Highlights, a short pointer cue and one active progress line pace the tour. Secondary hints recede. The full tour stops on the answer. |
+
+The current files are `src/components/Workbench.astro`, `src/scripts/workbench.ts`,
+`src/styles/workbench.css`, `src/components/Examples.astro` and `src/lib/letter.ts`.
+The three public pages live under `src/pages/`. The Word download is a longer
+version of the example in `public/letter-before-claim.docx`.
+
+The local review covered Chrome and Playwright WebKit, including 1024 × 662,
+narrow layouts, interruption, clipboard simulation, and reduced motion. Chrome
+also covered keyboard use, accessibility scans and the local Workers preview.
+Physical phones and screen readers remain untested. No production deployment
+is part of this review.
+
+## Historical canvas handoff
 
 Prototypes for a new lawkitt.com home page and a new mdoc page
 (`/mdoc/`, with `/mdoc/download/`). They were made on a private design canvas and
@@ -47,7 +76,7 @@ The direction names A to F are fixed. Do not rename or renumber them.
 
 B to F stay here only for comparison.
 
-## Where A stands
+## A in the original canvas
 
 ### mdoc page (`Main.dc.html`), top to bottom
 
@@ -98,13 +127,11 @@ All of it is in the `Component` class at the bottom of `Main.dc.html`.
 The home page (`home-workbench.dc.html`) has a smaller panel that loops
 Letter → For AI → Answer with the same wipe, and stops when a step is picked.
 
-## Open work: the motion recheck of 2026-12-20
+## Original motion recheck of 2026-12-20
 
 A reviewer watched A in the canvas's full-window mode at 1024 × 662. Autoplay,
 Pause, Resume, Replay and chapter jumps all worked, and the story read clearly.
-These findings are **not started**. The maintainer stopped the work here, and
-the report itself was "a recheck, not a request to change the designs", so
-confirm which of them to do before changing anything.
+These findings describe the original canvas. The table above records their resolution.
 
 1. **Autoplay starts too early.** It began with only the top of the demo in
    view, so the scan was half over by the time the reader got there. Start when
@@ -152,7 +179,7 @@ from copying (items 2, 3); (2) stable text geometry in both demos (4, 8);
 (3) a legible chat boundary and autoplay entry (5, 1); (4) the delayed
 comparison and competing chrome (6, 7, 9, 10).
 
-## What was and was not checked
+## Original canvas coverage
 
 Checked on 2026-12-20, on the canvas's own runtime run locally:
 
@@ -186,8 +213,9 @@ anything ships.
   Hugging Face), and a version check at startup that carries no document data
   and can be turned off. The table of names is saved encrypted, with the key in
   the macOS Keychain or Windows data protection.
-- **Open point:** the live download page says "macOS 11 or later"; the app's
-  `Info.plist` and README say macOS 12. The prototypes say 12.
+- **Resolved.** Use macOS 12 or later per the v0.4.0 app deployment target.
+- The optional AI connector is off by default. Reviewed text can also leave
+  the computer through that connector when enabled.
 - The letter, the reply and every name in the demos are fictional.
 
 ## How to look at the prototypes
@@ -223,17 +251,3 @@ Each `.dc.html` file is one page for the design canvas:
   Layout that depends on width uses `@container`, not media queries.
 - `<script src="./support.js">` and the `/_blob/…` image address belong to the
   canvas; leave them as they are.
-
-## Suggested next steps
-
-1. Decide with the maintainer which recheck findings to act on. Items 2, 3 and
-   the label gap in item 7 are plain bugs; item 4 is the one that changes how
-   the wipe is built.
-2. Fix them in the prototype, or go straight to building A in `src/` and fix
-   them there. For the build, the three A files map to `src/pages/index.astro`,
-   `src/pages/mdoc/index.astro` and `src/pages/mdoc/download.astro`; the demo is
-   the only part that needs client-side script.
-3. Before shipping: settle the macOS 11 / 12 point, and re-read the records
-   this redesign would replace in part: `docs/adr/` (0004 repositioning, 0005
-   hero workflow animation and 0006 mdoc URL in particular) and
-   `docs/design/marketing-site.md`. A new ADR should record the change.
