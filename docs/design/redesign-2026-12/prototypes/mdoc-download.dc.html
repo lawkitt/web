@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc download page, direction A: Workbench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0b0d}
+a{color:#eceef1;text-decoration:none}a:hover{color:#9cc6ff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.card{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#0f1114;overflow:hidden}
+.card.you{border-color:rgba(90,162,255,.55)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#111317;color:#eceef1;font-weight:600}
+.btn.main{border-color:#5aa2ff;background:#5aa2ff;color:#06101f}.btn.main:hover{color:#06101f;background:#7bb5ff}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#c9ced6}
+.tag.ok{border-color:rgba(111,221,139,.4);color:#9be3bf}.tag.warn{border-color:rgba(232,176,74,.45);color:#f3cd84}.tag.you{border-color:rgba(90,162,255,.55);color:#a9cdff}
+.link{color:#c9ced6;border-bottom:1px solid #5a6270}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;color:#c9ced6}
+ol.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:#1c1f25;color:#a4abb5;font:500 12px/24px 'JetBrains Mono',monospace;text-align:center}
+a,button,summary{transition:background-color .16s,color .16s,box-shadow .16s,filter .16s,transform .16s}
+.nl{border-radius:999px}
+.nl:hover{background:rgba(255,255,255,.08);filter:brightness(1.28)}
+.cta:hover,.act:hover{filter:brightness(1.09)}
+.bp:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 10px 26px rgba(90,162,255,.26)}
+.bs:hover{filter:brightness(1.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+.gb:hover{filter:brightness(1.4)}
+.ul:hover,.ulb:hover,.ftl:hover{filter:brightness(1.35)}
+.ftl:hover{text-decoration:underline;text-underline-offset:4px}
+.bp:active,.bs:active,.cta:active,.act:active,.gb:active{transform:scale(.98);box-shadow:none}
+.bp:focus-visible,.cta:focus-visible,.act:focus-visible{outline-color:#ffffff}
+.ftl{display:inline-block;padding:12px 0}
+.link.blk{display:inline-block;padding:11px 0;border-bottom:0;text-decoration:underline;text-decoration-color:#5a6270;text-underline-offset:6px}
+.link.blk:hover{text-decoration-color:#9cc6ff}
+summary{border-radius:6px}summary:hover{color:#ffffff}
+.btn:hover{background:#181c22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);color:#ffffff}
+.btn.main:hover{box-shadow:0 10px 26px rgba(90,162,255,.26);transform:translateY(-1px)}
+.btn:active{transform:scale(.98);box-shadow:none}
+.btn.main:focus-visible{outline-color:#ffffff}
+.link:hover{color:#ffffff;border-bottom-color:#9cc6ff}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #0a0b0d; color: #eceef1; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(255,255,255,.035) 39px 40px); background-size: 100% 440px; background-repeat: no-repeat">
+
+<nav aria-label="Site" style="display: flex; justify-content: center; padding: 20px 16px 0">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px 4px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 28px; background: rgba(17,19,23,.9)">
+    <a href="home-workbench.dc.html" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; padding-right: 10px">
+      <svg viewBox="0 0 954 256" style="height: 19px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nl" style="padding: 10px 12px; color: #c9ced6">mdoc</a>
+    <a href="#verify" class="nl" style="padding: 10px 12px; color: #c9ced6">Verify</a>
+    <a href="#requirements" class="nl" style="padding: 10px 12px; color: #c9ced6">Requirements</a>
+    <a href="https://github.com/lawkitt/mdoc" class="nl" style="padding: 10px 12px; color: #c9ced6">GitHub</a>
+  </div>
+</nav>
+
+<header style="max-width: 860px; margin: 0 auto; padding: 64px 24px 44px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; animation: rise .6s ease-out">
+  <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 64px; height: 64px; border-radius: 16px">
+  <h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance">Download mdoc 0.4.0</h1>
+  <p style="margin: 0; max-width: 600px; font-size: 18px; color: #a4abb5; text-wrap: pretty">Free and open source. No account, no subscription. Published 1 December 2026 · <a class="link" href="https://github.com/lawkitt/mdoc/releases/tag/v0.4.0">release notes</a></p>
+</header>
+
+<section aria-label="Installers" style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px">
+  <article class="card {{ mac.card }}" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+      <h2 style="margin: 0 auto 0 0; font-size: 26px; letter-spacing: -0.02em; font-weight: 500">macOS</h2>
+      <sc-if value="{{ mac.you }}" hint-placeholder-val="{{ true }}"><span class="tag you">Your computer</span></sc-if>
+      <span class="tag ok">Signed</span>
+    </div>
+    <p style="margin: 0; color: #a4abb5">Mac with Apple silicon (M1 or later), macOS 12 or later.</p>
+    <a class="btn {{ mac.btn }}" href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg>
+      Download .dmg
+    </a>
+    <ol class="steps">
+      <li><span>Open the downloaded <span class="mono" style="font-size: 14px">mdoc_0.4.0_arm64.dmg</span>.</span></li>
+      <li><span>Drag mdoc into Applications.</span></li>
+      <li><span>Open mdoc and drop a document on it.</span></li>
+    </ol>
+  </article>
+  <article class="card {{ win.card }}" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+      <h2 style="margin: 0 auto 0 0; font-size: 26px; letter-spacing: -0.02em; font-weight: 500">Windows</h2>
+      <sc-if value="{{ win.you }}" hint-placeholder-val="{{ false }}"><span class="tag you">Your computer</span></sc-if>
+      <span class="tag warn">Not signed yet</span>
+    </div>
+    <p style="margin: 0; color: #a4abb5">Windows PC (x64). The installer adds the Microsoft Visual C++ runtime if it is missing.</p>
+    <a class="btn {{ win.btn }}" href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg>
+      Download installer (.exe)
+    </a>
+    <ol class="steps">
+      <li><span>Run <span class="mono" style="font-size: 14px">mdoc_0.4.0_x64-setup.exe</span>.</span></li>
+      <li><span>If Microsoft Defender SmartScreen appears, choose <strong style="color: #eceef1; font-weight: 600">More info</strong>, then <strong style="color: #eceef1; font-weight: 600">Run anyway</strong>.</span></li>
+      <li><span>Open mdoc and drop a document on it.</span></li>
+    </ol>
+  </article>
+</section>
+
+<section id="verify" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-wrap: wrap; gap: 28px 64px">
+  <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Check what you downloaded.</h2>
+    <p style="margin: 0; color: #a4abb5; font-size: 17px">Run one command. The line it prints must match the line below it, character for character.</p>
+  </div>
+  <div style="flex: 2.2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+    <div class="card">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid rgba(255,255,255,.08)"><span class="mono" style="font-size: 13px; color: #a4abb5">macOS · Terminal</span><button class="gb" onClick="{{ copy.mac }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #1c1f25; color: #eceef1; font-weight: 500">{{ copyLabel.mac }}</button></div>
+      <div class="mono" style="padding: 16px 20px 20px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere"><span><span style="color: #8b93a0">$ </span>shasum -a 256 ~/Downloads/mdoc_0.4.0_arm64.dmg</span><span style="color: #a4abb5">b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f</span></div>
+    </div>
+    <div class="card">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid rgba(255,255,255,.08)"><span class="mono" style="font-size: 13px; color: #a4abb5">Windows · Command Prompt, in the Downloads folder</span><button class="gb" onClick="{{ copy.win }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #1c1f25; color: #eceef1; font-weight: 500">{{ copyLabel.win }}</button></div>
+      <div class="mono" style="padding: 16px 20px 20px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere"><span><span style="color: #8b93a0">&gt; </span>certutil -hashfile mdoc_0.4.0_x64-setup.exe SHA256</span><span style="color: #a4abb5">f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="requirements" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-wrap: wrap; gap: 28px 64px">
+  <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">What it needs.</h2>
+    <p style="margin: 0; color: #a4abb5; font-size: 17px">And the one time it asks to go online.</p>
+  </div>
+  <ul style="flex: 2.2 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden">
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6"><strong style="display: block; color: #eceef1; font-weight: 600; margin-bottom: 4px">Mac</strong>Apple silicon (M1 or later), macOS 12 or later.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6"><strong style="display: block; color: #eceef1; font-weight: 600; margin-bottom: 4px">Windows PC</strong>x64. Scanned-page recognition needs the Microsoft Visual C++ runtime, which the installer adds.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6"><strong style="display: block; color: #eceef1; font-weight: 600; margin-bottom: 4px">One-time setup</strong>For scans and pseudonymization, mdoc asks before downloading its local models. After that it works offline.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6"><strong style="display: block; color: #eceef1; font-weight: 600; margin-bottom: 4px">Other computers</strong>Developers can build mdoc for Intel Macs, Windows on ARM and Linux, without scan recognition or automatic pseudonymization.</li>
+  </ul>
+</section>
+
+<section aria-label="More" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+  <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+    <h3 style="margin: 0; font-size: 18px; font-weight: 600">Build it yourself</h3>
+    <p style="margin: 0; color: #a4abb5">The code and its dependencies, including the <span class="mono" style="font-size: 14px">lawkitt/anydoc</span> conversion library, are public under GPL-3.0-or-later.</p>
+    <a class="link blk" href="https://github.com/lawkitt/mdoc#run" style="align-self: flex-start; margin-top: auto">Build requirements ↗</a>
+  </div>
+  <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+    <h3 style="margin: 0; font-size: 18px; font-weight: 600">Earlier versions</h3>
+    <p style="margin: 0; color: #a4abb5">Every release, with its notes and installers, stays on GitHub. The previous one is 0.3.0, from 1 November 2026.</p>
+    <a class="link blk" href="https://github.com/lawkitt/mdoc/releases" style="align-self: flex-start; margin-top: auto">All releases ↗</a>
+  </div>
+  <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+    <h3 style="margin: 0; font-size: 18px; font-weight: 600">Something broke?</h3>
+    <p style="margin: 0; color: #a4abb5">A question or a bug you can reproduce goes to the issue tracker. Never attach a client document.</p>
+    <a class="link blk" href="https://github.com/lawkitt/mdoc/issues" style="align-self: flex-start; margin-top: auto">Open the issue tracker ↗</a>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #a4abb5">
+    <span>Availability checked 11 December 2026. mdoc is licensed GPL-3.0-or-later.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="Main.dc.html" class="ftl" style="color: #c9ced6">Back to mdoc</a><a href="https://github.com/lawkitt" class="ftl" style="color: #c9ced6">GitHub</a><a href="https://www.linkedin.com/company/lawkitt" class="ftl" style="color: #c9ced6">LinkedIn</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2100}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/win/i.test(p)) this.setState({ os: 'win' });
+    else if (/mac/i.test(p)) this.setState({ os: 'mac' });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const os = st.os || 'mac';
+    const copied = st.copied || '';
+    const cmdText = { mac: 'shasum -a 256 ~/Downloads/mdoc_0.4.0_arm64.dmg', win: 'certutil -hashfile mdoc_0.4.0_x64-setup.exe SHA256' };
+    const copyFn = (k) => () => {
+      try { if (navigator.clipboard) navigator.clipboard.writeText(cmdText[k]).catch(() => {}); } catch (e) {}
+      this.setState({ copied: k });
+    };
+    const side = (k) => ({ you: os === k, card: os === k ? 'you' : '', btn: os === k ? 'main' : '' });
+    return {
+      mac: side('mac'), win: side('win'),
+      copy: { mac: copyFn('mac'), win: copyFn('win') },
+      copyLabel: { mac: copied === 'mac' ? 'Copied' : 'Copy', win: copied === 'win' ? 'Copied' : 'Copy' }
+    };
+  }
+}
+</script>
+</body>
+</html>

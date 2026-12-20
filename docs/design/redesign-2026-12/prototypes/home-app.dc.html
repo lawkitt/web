@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lawkitt home, direction E: Inside the app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d1d1f}
+:focus-visible{outline:2px solid #2f6fdb;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.doc{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:44px;padding:0 12px;border-radius:9px;color:#1d1d1f;font-size:15px;text-decoration:none}
+.doc:hover{background:#e4e4e7}.doc.on{background:#dcdce0;font-weight:500}
+.doc small{font:500 11px 'JetBrains Mono',monospace;color:#68686d}
+.pri{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;background:#141414;color:#ffffff;font-weight:600;text-decoration:none}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d5d5d9;border-radius:10px;background:#ffffff;color:#1d1d1f;font-weight:500;font-size:15px;text-decoration:none}
+.chip:hover{background:#f4f4f6}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #e3e3e6;border-radius:14px;background:#ffffff;text-decoration:none}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1220px; background: #ffffff; color: #1d1d1f; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<nav aria-label="Library" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; background: #eeeff1; border-right: 1px solid #e3e3e6; padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 4px">
+  <a href="home-app.dc.html" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px"><svg viewBox="0 0 954 256" style="height: 18px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg></a>
+  <a class="doc on" href="home-app.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"></path></svg>Home</a>
+  <p style="margin: 14px 12px 4px; font-size: 13px; color: #68686d">Projects</p>
+  <a class="doc" href="mdoc-app.dc.html"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2f6fdb"></span>mdoc<span style="margin-left: auto; font-size: 13px; color: #68686d">6</span></a>
+  <p style="margin: 14px 12px 4px; font-size: 13px; color: #68686d">Unfiled</p>
+  <a class="doc" href="#principles"><small>MD</small>How we build</a>
+  <div style="margin-top: auto; padding: 20px 12px 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px">
+    <a href="https://github.com/lawkitt" style="padding: 10px 0">GitHub</a>
+    <a href="https://www.linkedin.com/company/lawkitt" style="padding: 10px 0">LinkedIn</a>
+  </div>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; min-height: 60px; padding: 0 24px; border-bottom: 1px solid #e3e3e6; font-size: 14px; font-weight: 500">Home</div>
+  <main style="box-sizing: border-box; width: 100%; max-width: 960px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 56px) 72px">
+    <h1 style="margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance">Free, open-source tools for legal work.</h1>
+    <p style="margin: 12px 0 0; font-size: 19px; color: #68686d">What would you like to prepare for AI?</p>
+
+    <div style="margin-top: 32px; padding: clamp(24px, 4vw, 44px); border: 1.5px dashed #b9b9bf; border-radius: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 72px; height: 72px; border-radius: 18px">
+      <h2 style="margin: 0; font-size: 26px; letter-spacing: -0.02em; font-weight: 600">mdoc</h2>
+      <p style="margin: 0; max-width: 520px; font-size: 18px">Use AI on client documents without sending client names.</p>
+      <a class="pri" href="mdoc-app.dc.html" style="margin-top: 6px">Open mdoc</a>
+      <p style="margin: 6px 0 0; max-width: 560px; font-size: 14px; color: #68686d">Opens PDF, scanned PDF, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB, CSV and Markdown.<br>0.4.0 · macOS (Apple silicon), Windows · GPL-3.0-or-later</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px">
+      <a class="chip" href="https://github.com/lawkitt/mdoc/releases/tag/v0.4.0">Release notes</a>
+      <a class="chip" href="https://github.com/lawkitt/mdoc">View source</a>
+      <a class="chip" href="https://github.com/lawkitt/mdoc/issues">Report a problem</a>
+    </div>
+    <p style="margin: 14px 0 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #68686d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Our tools run on your computer. Documents stay there.</p>
+
+    <h2 id="principles" style="margin: 56px 0 16px; font-size: 14px; font-weight: 500; color: #68686d">How we build</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px">
+      <div class="card"><span class="mono" style="font-size: 11px; color: #68686d">MD</span><h3 style="margin: 0; font-size: 18px; font-weight: 600">Made for working with AI</h3><p style="margin: 0; color: #55555a; font-size: 15px">Our tools prepare your work for the assistants you already use, such as ChatGPT or Claude. They don’t replace them.</p></div>
+      <div class="card"><span class="mono" style="font-size: 11px; color: #68686d">MD</span><h3 style="margin: 0; font-size: 18px; font-weight: 600">Confidential by design</h3><p style="margin: 0; color: #55555a; font-size: 15px">Nothing leaves your computer until you copy text out yourself, and what you copy carries aliases, not names.</p></div>
+      <div class="card"><span class="mono" style="font-size: 11px; color: #68686d">MD</span><h3 style="margin: 0; font-size: 18px; font-weight: 600">Free and open source</h3><p style="margin: 0; color: #55555a; font-size: 15px">No subscription and no account. The code is public: check it, report an issue or contribute on GitHub.</p></div>
+    </div>
+    <p style="margin: 14px 0 0; padding: 18px 20px; border: 1px dashed #b9b9bf; border-radius: 14px; color: #55555a; font-size: 15px">One tool so far. What comes next is decided in the open. <a href="https://github.com/lawkitt">Follow Lawkitt on GitHub</a></p>
+  </main>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

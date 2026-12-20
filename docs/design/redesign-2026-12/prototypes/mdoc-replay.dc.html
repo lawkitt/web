@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc page, direction B: Replay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0c}
+a{color:#f4f4f5;text-decoration:none}a:hover{color:#ffffff;text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;font:500 14px 'JetBrains Mono',monospace;color:#e4e4e7;border-radius:7px;background:#232326;box-shadow:inset 0 -1.5px 0 #000,inset 0 0 0 1px rgba(255,255,255,.1)}
+.nm{padding:1px 5px;border-radius:5px}
+.nm.orig{background:rgba(232,176,74,.14);color:#f3cd84;box-shadow:inset 0 -1.5px #e8b04a}
+.nm.alias{background:rgba(138,180,255,.16);color:#b4cfff;font-family:'JetBrains Mono',monospace;font-size:.86em}
+.nm.real{background:rgba(88,196,140,.15);color:#9be3bf}
+.seg{flex:1 1 90px;min-height:44px;border:0;background:transparent;color:#a1a1aa;text-align:left;padding:8px 0 0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.seg b{display:block;height:3px;border-radius:2px;background:#2a2a2e;overflow:hidden}.seg i{display:block;height:100%;width:0;background:#f4f4f5}
+.seg.done i,.seg.cur i{width:100%}.seg.cur{color:#f4f4f5}.seg.cur.run i{animation:fill 3.4s linear}
+.card{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:#111113;overflow:hidden}
+.pic{height:190px;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.07);background:#0d0d0f}
+.ln{height:6px;border-radius:3px;background:#3a3a40}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="background: #0b0b0c; color: #f4f4f5; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<nav aria-label="Site" style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+  <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 19px; font-weight: 600">
+    <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 30px; height: 30px; border-radius: 8px">mdoc
+  </a>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px">
+    <a href="#how" style="padding: 10px 12px; color: #c4c4cc">How it works</a>
+    <a href="#keys" style="padding: 10px 12px; color: #c4c4cc">Keys</a>
+    <a href="#install" style="padding: 10px 12px; color: #c4c4cc">Install</a>
+    <a href="https://github.com/lawkitt/mdoc" style="padding: 10px 12px; color: #c4c4cc">GitHub</a>
+    <a href="#install" style="padding: 9px 16px; border-radius: 999px; background: #232326; font-weight: 500">Download</a>
+  </div>
+</nav>
+
+<header style="max-width: 900px; margin: 0 auto; padding: 56px 24px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; animation: rise .5s ease-out">
+  <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.6)">
+  <h1 style="margin: 8px 0 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; text-wrap: balance">Ask the AI. Keep the names.</h1>
+  <p style="margin: 0; font-size: 20px; color: #a1a1aa; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 7px">
+    <span>Press</span><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">P</span><span>to swap client names for aliases, copy, ask, and paste the reply back.</span>
+  </p>
+  <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg" style="margin-top: 10px; padding: 14px 26px; border-radius: 999px; background: #f4f4f5; color: #0b0b0c; font-weight: 600; font-size: 17px">Download for Mac</a>
+  <p style="margin: 0; font-size: 15px; color: #a1a1aa">Version 0.4.0 · Apple silicon · macOS 12 or later · free</p>
+  <button onClick="{{ flipOther }}" aria-expanded="{{ other }}" style="min-height: 44px; border: 0; background: transparent; color: #c4c4cc; font-size: 15px">Other platforms {{ otherMark }}</button>
+  <sc-if value="{{ other }}" hint-placeholder-val="{{ false }}">
+    <div class="card" style="width: 100%; max-width: 560px; text-align: left">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07)"><span><strong style="font-weight: 600">Windows</strong> <span style="color: #a1a1aa">· x64 · installer not signed yet</span></span><a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe" style="padding: 8px 14px; border-radius: 999px; background: #232326; font-weight: 500">Download</a></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 18px"><span><strong style="font-weight: 600">Linux, Intel Mac</strong> <span style="color: #a1a1aa">· build it yourself, without scan reading or automatic aliases</span></span><a href="https://github.com/lawkitt/mdoc" style="padding: 8px 14px; border-radius: 999px; background: #232326; font-weight: 500">Source</a></div>
+    </div>
+  </sc-if>
+</header>
+
+<section aria-label="Replay of one round trip" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 88px">
+  <div style="border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: #111113; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6)">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.07)">
+      <span class="mono" style="font-size: 13px; color: #a1a1aa">{{ where }}</span>
+      <span class="mono" style="font-size: 12px; color: #8e8e98">Fictional letter and reply</span>
+    </div>
+    <div style="min-height: 400px; padding: 40px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1.7; color: #d9d9de">
+      <sc-if value="{{ is.open }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 48px; width: 100%">
+          <div aria-hidden="true" style="flex: 0 0 210px; height: 280px; padding: 26px 22px; box-sizing: border-box; background: #dcdce0; border-radius: 4px; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: 11px; filter: contrast(.9)">
+            <div style="height: 12px; width: 62%; background: #55555c"></div><div style="height: 5px; width: 80%; background: #8a8a92"></div><div style="height: 5px; width: 0"></div>
+            <div style="height: 5px; background: #8a8a92"></div><div style="height: 5px; background: #8a8a92"></div><div style="height: 5px; width: 72%; background: #8a8a92"></div><div style="height: 5px; width: 0"></div>
+            <div style="height: 5px; background: #8a8a92"></div><div style="height: 5px; width: 90%; background: #8a8a92"></div><div style="height: 5px; width: 44%; background: #8a8a92"></div>
+          </div>
+          <div style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 12px">
+            <span class="mono" style="font-size: 13px; color: #9be3bf">Recognizing 2 pages on this computer</span>
+            <p style="margin: 0; font-size: 24px; font-weight: 600; color: #f4f4f5; letter-spacing: -0.02em">Marsh &amp; Cole LLP</p>
+            <p style="margin: 0">We act for Brightwater Foods Ltd in connection with the haulage agreement dated 12 March 2026 between our client and Northgate Logistics Ltd.</p>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ is.doc }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width: 720px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0">We act for <span class="nm {{ c }}">{{ n.o2 }}</span> in connection with the haulage agreement dated 12 March 2026 between our client and <span class="nm {{ c }}">{{ n.o1 }}</span>.</p>
+          <p style="margin: 0">Our client’s quality manager, <span class="nm {{ c }}">{{ n.p2 }}</span>, rejected the load on arrival. <span class="nm {{ c }}">{{ n.o1 }}</span> has not responded to her complaint of 25 September 2026.</p>
+          <p class="mono" style="margin: 8px 0 0; font-size: 13px; color: #a1a1aa">{{ docNote }}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ is.ask }}" hint-placeholder-val="{{ false }}">
+        <div style="width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+          <p style="margin: 0; align-self: flex-end; max-width: 85%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: #232326">Summarise the claim. Keep every alias as written. <span class="nm alias">ORG_2</span> claims against <span class="nm alias">ORG_1</span> …</p>
+          <p style="margin: 0; align-self: flex-start; max-width: 85%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; border: 1px solid rgba(255,255,255,.1)">The strongest evidence is the same-day record made by <span class="nm alias">PERSON_2</span>. Check whether <span class="nm alias">ORG_1</span> replied to the complaint.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ is.restore }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width: 720px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0">The strongest evidence is the same-day record made by <span class="nm real">Priya Raman</span>. Check whether <span class="nm real">Northgate Logistics Ltd</span> replied to the complaint.</p>
+          <p class="mono" style="margin: 8px 0 0; font-size: 13px; color: #a1a1aa">2 aliases restored on this computer</p>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; margin-top: 20px">
+    <div style="display: flex; gap: 8px">
+      <button onClick="{{ flipPlay }}" style="min-width: 88px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #232326; color: #f4f4f5; font-weight: 500">{{ playLabel }}</button>
+      <button onClick="{{ restart }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #232326; color: #f4f4f5; font-weight: 500">Restart</button>
+    </div>
+    <div style="flex: 999 1 420px; display: flex; flex-wrap: wrap; gap: 4px 10px">
+      <sc-for list="{{ segs }}" as="seg" hint-placeholder-count="5">
+        <button class="seg {{ seg.cls }}" aria-current="{{ seg.cur }}" onClick="{{ seg.go }}"><b><i></i></b><span>{{ seg.label }}</span></button>
+      </sc-for>
+    </div>
+  </div>
+  <p style="margin: 18px 0 0; font-size: 19px; color: #e4e4e7; min-height: 60px; max-width: 760px; text-wrap: pretty">{{ caption }}</p>
+</section>
+
+<section id="how" style="border-top: 1px solid rgba(255,255,255,.07)">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+    <h2 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">How it works</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 20px">
+      <div class="card">
+        <div class="pic" aria-hidden="true"><div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="nm orig">Priya Raman</span><span class="nm orig">Ms Raman</span><span class="nm orig">P. Raman</span></div><svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="#6b6b75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h50m0 0l-8-7m8 7l-8 7"></path></svg><span class="nm alias" style="font-size: 15px; padding: 5px 10px">PERSON_2</span></div>
+        <div style="padding: 22px 24px 26px"><h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">One person, one alias</h3><p style="margin: 0; color: #a1a1aa">People, companies, emails, phone numbers, addresses and bank details get consistent aliases, so the AI can still follow who did what.</p></div>
+      </div>
+      <div class="card">
+        <div class="pic" aria-hidden="true"><div style="width: 260px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #8ab4ff"></span><span style="flex: 1">Northgate Logistics Ltd</span><span class="mono" style="color: #a1a1aa; font-size: 12px">ORG_1</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #6b6b75"></span><span style="flex: 1; color: #a1a1aa">Business and Property Courts</span><span class="mono" style="color: #8e8e98; font-size: 12px">kept</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #8ab4ff"></span><span style="flex: 1">Priya Raman</span><span class="mono" style="color: #a1a1aa; font-size: 12px">PERSON_2</span></div></div></div>
+        <div style="padding: 22px 24px 26px"><h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">You review every replacement</h3><p style="margin: 0; color: #a1a1aa">mdoc proposes, you decide. Untick what should stay and add what detection missed before anything is copied.</p></div>
+      </div>
+      <div class="card">
+        <div class="pic" aria-hidden="true"><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); font-size: 13px; display: flex; flex-direction: column; gap: 6px"><span class="mono" style="color: #8e8e98; font-size: 11px">YOUR COMPUTER</span><span>Originals</span><span>Who is who, encrypted</span></div><svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="#6b6b75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h50m0 0l-8-7m8 7l-8 7"></path></svg><div style="padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.2); font-size: 13px; display: flex; flex-direction: column; gap: 6px"><span class="mono" style="color: #8e8e98; font-size: 11px">AI CHAT</span><span class="nm alias">PERSON_2</span><span class="nm alias">ORG_1</span></div></div>
+        <div style="padding: 22px 24px 26px"><h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Only aliases leave, and only when you paste</h3><p style="margin: 0; color: #a1a1aa">There is no upload and no account. The list of who is who stays on your computer, encrypted under a key your operating system holds.</p></div>
+      </div>
+      <div class="card">
+        <div class="pic" aria-hidden="true"><div style="width: 120px; height: 140px; padding: 16px 14px; box-sizing: border-box; background: #dcdce0; border-radius: 3px; transform: rotate(-2deg); display: flex; flex-direction: column; gap: 9px"><div style="height: 9px; width: 60%; background: #55555c"></div><div style="height: 4px; background: #8a8a92"></div><div style="height: 4px; background: #8a8a92"></div><div style="height: 4px; width: 70%; background: #8a8a92"></div><div style="height: 4px; background: #8a8a92"></div><div style="height: 4px; width: 50%; background: #8a8a92"></div></div><svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="#6b6b75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h50m0 0l-8-7m8 7l-8 7"></path></svg><div style="width: 150px; display: flex; flex-direction: column; gap: 10px"><div class="ln" style="width: 60%; height: 9px; background: #e4e4e7"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width: 70%"></div><div class="ln"></div></div></div>
+        <div style="padding: 22px 24px 26px"><h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Scans are read on your computer</h3><p style="margin: 0; color: #a1a1aa">Scanned PDFs are recognized locally in English, or in English and Russian, at about 40 pages a minute, with the original page beside the text.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keys" style="border-top: 1px solid rgba(255,255,255,.07)">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; gap: 28px 64px">
+    <div style="flex: 1 1 220px"><h2 style="margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Keys</h2><p style="margin: 0; color: #a1a1aa; font-size: 15px">On Windows, Ctrl takes the place of ⌘.</p></div>
+    <div style="flex: 3 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 48px">
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌘</span><span class="kbd">O</span></span><span style="color: #c4c4cc">Open a file</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">P</span></span><span style="color: #c4c4cc">Propose aliases</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌘</span><span class="kbd">↵</span></span><span style="color: #c4c4cc">Apply every ticked name</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">C</span></span><span style="color: #c4c4cc">Copy for AI</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌥</span><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">V</span></span><span style="color: #c4c4cc">Paste the AI reply</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌘</span><span class="kbd">\</span></span><span style="color: #c4c4cc">Original beside the text</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌘</span><span class="kbd">K</span></span><span style="color: #c4c4cc">Search every action</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 116px; display: flex; gap: 5px"><span class="kbd">⌘</span><span class="kbd">.</span></span><span style="color: #c4c4cc">Focus on the document</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-top: 1px solid rgba(255,255,255,.07)">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; gap: 28px 64px">
+    <div style="flex: 1 1 220px"><h2 style="margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Limits</h2><p style="margin: 0; color: #a1a1aa; font-size: 15px">Stated before you rely on it.</p></div>
+    <ul style="flex: 3 1 560px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 48px; color: #c4c4cc">
+      <li>Detection finds most identifying details, not all: about 84% in our tests on synthetic English legal documents.</li>
+      <li>Dates, amounts and context are not replaced, and may still identify the parties.</li>
+      <li>Text and structure are kept, not the page layout. Embedded images are not carried over.</li>
+      <li>Handwriting is not read, and Russian names are detected less reliably than English ones.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="install" style="border-top: 1px solid rgba(255,255,255,.07)">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 88px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+    <div style="flex: 1 1 260px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+      <h2 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Install</h2>
+      <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg" style="padding: 13px 22px; border-radius: 999px; background: #f4f4f5; color: #0b0b0c; font-weight: 600">Download for Mac</a>
+      <p style="margin: 0; font-size: 15px; color: #a1a1aa">Version 0.4.0 · Apple silicon · macOS 12 or later</p>
+      <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe" style="color: #c4c4cc; padding: 10px 0">Windows installer (x64)</a>
+    </div>
+    <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.07)"><span class="mono" style="font-size: 13px; color: #a1a1aa">Check the download on a Mac</span><button onClick="{{ copy.mac }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #232326; color: #f4f4f5; font-weight: 500">{{ copyLabel.mac }}</button></div>
+        <div class="mono" style="padding: 16px 18px; font-size: 14px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere"><span><span style="color: #8e8e98">$ </span>shasum -a 256 ~/Downloads/mdoc_0.4.0_arm64.dmg</span><span style="color: #a1a1aa">b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f</span></div>
+      </div>
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.07)"><span class="mono" style="font-size: 13px; color: #a1a1aa">Check the download on Windows</span><button onClick="{{ copy.win }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #232326; color: #f4f4f5; font-weight: 500">{{ copyLabel.win }}</button></div>
+        <div class="mono" style="padding: 16px 18px; font-size: 14px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere"><span><span style="color: #8e8e98">&gt; </span>certutil -hashfile mdoc_0.4.0_x64-setup.exe SHA256</span><span style="color: #a1a1aa">f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a</span></div>
+        <p style="margin: 0; padding: 0 18px 18px; font-size: 15px; color: #a1a1aa">The Windows installer is not signed yet. If Microsoft Defender SmartScreen appears, select More info, then Run anyway.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,.07)">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 15px; color: #a1a1aa">
+    <span style="display: flex; align-items: center; gap: 10px"><img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 22px; height: 22px; border-radius: 6px">mdoc, by Lawkitt · GPL-3.0-or-later</span>
+    <span style="display: flex; gap: 22px"><a href="#" style="color: #c4c4cc">Lawkitt</a><a href="https://github.com/lawkitt/mdoc" style="color: #c4c4cc">GitHub</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3440}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.still = mq.matches;
+    this.onMq = (e) => { this.still = e.matches; if (e.matches) this.setState({ playing: false }); };
+    if (mq.addEventListener) mq.addEventListener('change', this.onMq);
+    this.mq = mq;
+    if (!this.still) this.setState({ playing: true });
+    this.timer = setInterval(() => {
+      const st = this.state || {};
+      if (!st.playing) return;
+      const step = st.step || 0;
+      if (step >= 4) this.setState({ playing: false });
+      else this.setState({ step: step + 1 });
+    }, 3400);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 0;
+    const playing = !!st.playing;
+    const other = !!st.other;
+    const copied = st.copied || '';
+    const names = ['Open', 'Review', 'Copy', 'Ask', 'Restore'];
+    const captions = [
+      'Open a PDF, a scan or a Word file. Scanned pages are read on your computer, and your file is never changed.',
+      'mdoc underlines what identifies people. You tick, untick and add what it missed.',
+      'Copy for AI puts aliases on your clipboard, with a note asking the AI to keep each one as written.',
+      'Paste into ChatGPT, Claude or any AI chat. It reasons about PERSON_2 and ORG_1 without learning who they are.',
+      'Paste the reply back. The real names return in a new tab, on your computer.'
+    ];
+    const where = ['Letter before claim.pdf', 'Letter before claim.md', 'On your clipboard', 'Any AI chat', 'AI reply, restored in mdoc'];
+    const alias = step === 2;
+    const cmdText = {
+      mac: 'shasum -a 256 ~/Downloads/mdoc_0.4.0_arm64.dmg',
+      win: 'certutil -hashfile mdoc_0.4.0_x64-setup.exe SHA256'
+    };
+    const copyFn = (k) => () => {
+      try { if (navigator.clipboard) navigator.clipboard.writeText(cmdText[k]).catch(() => {}); } catch (e) {}
+      this.setState({ copied: k });
+    };
+    return {
+      is: { open: step === 0, doc: step === 1 || step === 2, ask: step === 3, restore: step === 4 },
+      n: alias ? { o1: 'ORG_1', o2: 'ORG_2', p2: 'PERSON_2' } : { o1: 'Northgate Logistics Ltd', o2: 'Brightwater Foods Ltd', p2: 'Priya Raman' },
+      c: alias ? 'alias' : 'orig',
+      docNote: alias ? 'Copied for AI as Markdown' : '3 names proposed · review before you share',
+      where: where[step], caption: captions[step],
+      segs: names.map((label, i) => ({
+        label: (i + 1) + '  ' + label,
+        cls: i < step ? 'done' : i === step ? (playing ? 'cur run' : 'cur') : '',
+        cur: i === step ? 'step' : false,
+        go: () => this.setState({ step: i, playing: false })
+      })),
+      playLabel: playing ? 'Pause' : 'Play',
+      flipPlay: () => this.setState(step >= 4 && !playing ? { step: 0, playing: true } : { playing: !playing }),
+      restart: () => this.setState({ step: 0, playing: !this.still }),
+      other, otherMark: other ? '−' : '+', flipOther: () => this.setState({ other: !other }),
+      copy: { mac: copyFn('mac'), win: copyFn('win') },
+      copyLabel: { mac: copied === 'mac' ? 'Copied' : 'Copy', win: copied === 'win' ? 'Copied' : 'Copy' }
+    };
+  }
+}
+</script>
+</body>
+</html>

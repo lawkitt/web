@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc page, direction F: Redaction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3efe6}
+a{color:#121212}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #121212;outline-offset:2px}
+.ty{font-family:'Courier Prime','Courier New',monospace}
+.cap{font:600 12px 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.bar{background:#121212;color:transparent;border-radius:2px;user-select:none}
+.al{background:#ffe14d;padding:0 .18em;font-weight:700}
+.og{box-shadow:inset 0 -2px #b3261e}
+.md{min-height:48px;padding:0 18px;border:2px solid #121212;margin-left:-2px;background:transparent;color:#121212;font-weight:600}
+.md:first-child{margin-left:0}
+.md.on{background:#121212;color:#f3efe6}
+.dk .md{border-color:#f3efe6;color:#f3efe6}.dk .md.on{background:#f3efe6;color:#121212}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:2px solid #121212;font-weight:600;text-decoration:none}
+.btn.k{background:#121212;color:#f3efe6}
+h2{margin:0;font-size:clamp(30px,4vw,52px);line-height:1;letter-spacing:-0.03em;font-weight:800;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:20px 0;border-top:2px solid #121212}
+.line>.cap{flex:0 0 130px}.line>.ty{flex:999 1 420px;min-width:0;font-size:clamp(18px,2.2vw,28px);line-height:1.35}.line>small{flex:1 1 200px;font-size:15px;color:#54504a}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));border-top:2px solid #121212}
+.cmp>div{padding:20px 20px 24px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="background: #f3efe6; color: #121212; font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+
+<nav aria-label="Site" class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-top: 18px; padding-bottom: 18px">
+  <a href="home-redaction.dc.html" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; margin-right: auto"><svg viewBox="0 0 954 256" style="height: 20px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg></a>
+  <a href="#ask" style="padding: 10px 0">Try it</a>
+  <a href="#how" style="padding: 10px 0">How</a>
+  <a href="#limits" style="padding: 10px 0">Limits</a>
+  <a href="https://github.com/lawkitt/mdoc" style="padding: 10px 0">GitHub</a>
+  <a class="btn k" href="#get" style="min-height: 44px; padding: 0 18px">Download</a>
+</nav>
+
+<header class="wrap" style="padding-top: 56px; padding-bottom: 72px">
+  <p class="cap" style="margin: 0 0 20px">mdoc 0.4.0 · free and open source</p>
+  <h1 style="margin: 0; font-size: clamp(48px, 9vw, 132px); line-height: .9; letter-spacing: -0.045em; font-weight: 800">Don’t black it out. <span class="al" style="padding: 0 .08em">Rename it.</span></h1>
+  <p style="margin: 32px 0 0; max-width: 640px; font-size: 21px; line-height: 1.45">Black out the names and an AI can no longer tell who did what. mdoc gives every name a stand-in, and puts the real names back into the answer. On your Mac or PC. Nothing is uploaded.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 56px">
+    <a class="btn k" href="{{ dl.href }}">{{ dl.label }}</a>
+    <a class="btn" href="{{ alt.href }}">{{ alt.label }}</a>
+  </div>
+  <div class="line"><span class="cap">Original</span><span class="ty"><span class="og">Priya Raman</span> rejected the load from <span class="og">Northgate Logistics Ltd</span>.</span><small>The one you are trying not to send.</small></div>
+  <div class="line"><span class="cap">Blacked out</span><span class="ty"><span class="bar">xxxxxxxxxxx</span> rejected the load from <span class="bar">xxxxxxxxxxxxxxxxxxxxxxx</span>.</span><small>Who rejected what?</small></div>
+  <div class="line" style="border-bottom: 2px solid #121212"><span class="cap">Renamed</span><span class="ty"><span class="al">PERSON_2</span> rejected the load from <span class="al">ORG_1</span>.</span><small>The AI can follow. You get the names back.</small></div>
+</header>
+
+<section id="ask" style="background: #121212; color: #f3efe6">
+  <div class="wrap" style="padding-top: 88px; padding-bottom: 88px">
+    <h2>Ask the same question three ways.</h2>
+    <div class="dk" role="group" aria-label="Version of the letter" style="display: flex; flex-wrap: wrap; margin: 32px 0 20px">
+      <button class="md {{ on.orig }}" aria-pressed="{{ is.orig }}" onClick="{{ set.orig }}">Original</button>
+      <button class="md {{ on.bars }}" aria-pressed="{{ is.bars }}" onClick="{{ set.bars }}">Blacked out</button>
+      <button class="md {{ on.alias }}" aria-pressed="{{ is.alias }}" onClick="{{ set.alias }}">Renamed by mdoc</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 20px">
+      <div class="ty" style="background: #f3efe6; color: #121212; padding: clamp(22px, 3vw, 40px); font-size: 17px; line-height: 1.7; display: flex; flex-direction: column; gap: 16px">
+        <span class="cap" style="font-family: 'Archivo', sans-serif">Letter before claim</span>
+        <span>We act for <span class="{{ k }}">{{ v.o2 }}</span> in connection with the haulage agreement dated 12 March 2026 between our client and <span class="{{ k }}">{{ v.o1 }}</span>.</span>
+        <span>On 22 September 2026 a refrigerated consignment was delivered two days late. Our client’s quality manager, <span class="{{ k }}">{{ v.p2 }}</span>, rejected the load on arrival.</span>
+        <span><span class="{{ k }}">{{ v.o2 }}</span> therefore claims £22,575.50 from <span class="{{ k }}">{{ v.o1 }}</span>.</span>
+      </div>
+      <div style="border: 2px solid #f3efe6; padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px">
+        <p style="margin: 0"><span class="cap" style="display: block; margin-bottom: 6px; color: #c9c4b8">You ask</span><span style="font-size: 21px; font-weight: 600">Who rejected the load, and who is claiming from whom?</span></p>
+        <p style="margin: 0"><span class="cap" style="display: block; margin-bottom: 6px; color: #c9c4b8">{{ ansLabel }}</span><span class="ty" style="font-size: 17px; line-height: 1.65">{{ ans }}</span></p>
+        <sc-if value="{{ is.alias }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; padding-top: 18px; border-top: 2px dashed #f3efe6"><span class="cap" style="display: block; margin-bottom: 6px; color: #ffe14d">Pasted back into mdoc</span><span class="ty" style="font-size: 17px; line-height: 1.65">Priya Raman, the client’s quality manager, rejected the load. Brightwater Foods Ltd is claiming £22,575.50 from Northgate Logistics Ltd.</span></p>
+        </sc-if>
+        <p style="margin: auto 0 0; font-size: 14px; color: #c9c4b8">An illustration with a fictional letter. Real answers vary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top: 96px">
+  <h2>What a black bar throws away.</h2>
+  <div style="margin-top: 36px">
+    <div class="cmp"><div><span class="cap">Who is who</span></div><div><span class="ty"><span class="bar">xxxxxx</span> and <span class="bar">xxxxxx</span> look the same.</span><br><span style="color: #54504a; font-size: 15px">Two parties or one? The AI has to guess.</span></div><div><span class="ty"><span class="al">ORG_1</span> is always <span class="al">ORG_1</span>.</span><br><span style="color: #54504a; font-size: 15px">The same name gets the same alias wherever it appears.</span></div></div>
+    <div class="cmp"><div><span class="cap">The answer</span></div><div><span class="ty">Comes back with holes.</span><br><span style="color: #54504a; font-size: 15px">You fill in the names yourself.</span></div><div><span class="ty">Comes back whole.</span><br><span style="color: #54504a; font-size: 15px">Paste AI reply restores every alias mdoc knows.</span></div></div>
+    <div class="cmp" style="border-bottom: 2px solid #121212"><div><span class="cap">Next week</span></div><div><span class="ty">Black it out again.</span><br><span style="color: #54504a; font-size: 15px">A blacked-out copy cannot be un-blacked.</span></div><div><span class="ty">Open the matter.</span><br><span style="color: #54504a; font-size: 15px">The table of names is saved encrypted on your computer.</span></div></div>
+  </div>
+</section>
+
+<section id="how" class="wrap" style="padding-top: 96px">
+  <h2>Four keystrokes.</h2>
+  <ol class="ty" style="margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0 28px">
+    <li style="padding: 18px 0; border-top: 2px solid #121212"><strong style="font-size: 22px">1. Open</strong> <span class="al">⌘O</span><br>A PDF, a scan or a Word file becomes editable text.</li>
+    <li style="padding: 18px 0; border-top: 2px solid #121212"><strong style="font-size: 22px">2. Rename</strong> <span class="al">⇧⌘P</span><br>mdoc proposes a stand-in for each name. Untick what should stay.</li>
+    <li style="padding: 18px 0; border-top: 2px solid #121212"><strong style="font-size: 22px">3. Copy</strong> <span class="al">⇧⌘C</span><br>Paste into ChatGPT or Claude, with a note asking it to keep each alias.</li>
+    <li style="padding: 18px 0; border-top: 2px solid #121212"><strong style="font-size: 22px">4. Restore</strong> <span class="al">⌥⇧⌘V</span><br>Paste the reply back. The real names return, on your computer.</li>
+  </ol>
+</section>
+
+<section id="limits" class="wrap" style="padding-top: 96px; display: flex; flex-wrap: wrap; gap: 28px 64px">
+  <div style="flex: 1 1 300px; min-width: 0">
+    <h2>What mdoc leaves in plain ink.</h2>
+    <p style="margin: 18px 0 0; color: #54504a">Read this before you rely on it.</p>
+  </div>
+  <ul class="ty" style="flex: 1.6 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none">
+    <li style="padding: 16px 0; border-top: 2px solid #121212">Dates, amounts and context. “£22,575.50” and “12 March 2026” are not renamed, and may still identify the parties.</li>
+    <li style="padding: 16px 0; border-top: 2px solid #121212">The names it misses. It finds about 84% of identifying details in synthetic English legal documents, fewer in Russian. You review every name before you copy.</li>
+    <li style="padding: 16px 0; border-top: 2px solid #121212">Handwriting. It is not read, and recognition can misread a character.</li>
+    <li style="padding: 16px 0; border-top: 2px solid #121212; border-bottom: 2px solid #121212">Anonymity. Renaming helps you prepare a document. It does not make it anonymous.</li>
+  </ul>
+</section>
+
+<section class="wrap" style="padding-top: 96px; display: flex; flex-wrap: wrap; gap: 28px 64px">
+  <div style="flex: 1 1 300px; min-width: 0">
+    <h2>Where the names go: <span class="bar" style="font-size: .8em">xxxxxxx</span></h2>
+    <p style="margin: 18px 0 0; color: #54504a">Nowhere. mdoc goes online on three occasions.</p>
+  </div>
+  <ul class="ty" style="flex: 1.6 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none">
+    <li style="padding: 16px 0; border-top: 2px solid #121212"><strong>Once.</strong> To download its local models from GitHub and Hugging Face, after you approve.</li>
+    <li style="padding: 16px 0; border-top: 2px solid #121212"><strong>At startup.</strong> A version check with no document data. You can turn it off.</li>
+    <li style="padding: 16px 0; border-top: 2px solid #121212; border-bottom: 2px solid #121212"><strong>Never by itself to an AI.</strong> Text reaches one only when you paste it there.</li>
+  </ul>
+</section>
+
+<section id="get" class="wrap" style="padding-top: 112px; padding-bottom: 96px">
+  <h2 style="font-size: clamp(44px, 8vw, 112px); line-height: .92; letter-spacing: -0.045em">Start with one <span class="al" style="padding: 0 .08em">document.</span></h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 14px">
+    <a class="btn k" href="{{ dl.href }}">{{ dl.label }}</a>
+    <a class="btn" href="{{ alt.href }}">{{ alt.label }}</a>
+  </div>
+  <p style="margin: 0 0 40px; font-size: 15px; color: #54504a">Version 0.4.0, 1 December 2026 · Apple silicon, macOS 12 or later · Windows x64 · no account</p>
+  <div class="ty" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0 28px; font-size: 14px; overflow-wrap: anywhere">
+    <p style="margin: 0; padding: 16px 0; border-top: 2px solid #121212"><strong>mdoc_0.4.0_arm64.dmg</strong> · signed<br>sha256 b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f</p>
+    <p style="margin: 0; padding: 16px 0; border-top: 2px solid #121212"><strong>mdoc_0.4.0_x64-setup.exe</strong> · not signed yet<br>sha256 f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a</p>
+  </div>
+</section>
+
+<footer style="border-top: 2px solid #121212">
+  <div class="wrap" style="padding-top: 24px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px">
+    <span>Lawkitt builds free, open-source tools for legal work. mdoc is licensed GPL-3.0-or-later.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://github.com/lawkitt">GitHub</a><a href="https://www.linkedin.com/company/lawkitt">LinkedIn</a><a href="https://github.com/lawkitt/mdoc/issues">Report a problem</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":4370}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/win/i.test(p)) this.setState({ win: true });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'alias';
+    const win = !!st.win;
+    const names = { o2: 'Brightwater Foods Ltd', o1: 'Northgate Logistics Ltd', p2: 'Priya Raman' };
+    const alias = { o2: 'ORG_2', o1: 'ORG_1', p2: 'PERSON_2' };
+    const v = {};
+    Object.keys(names).forEach((id) => {
+      v[id] = mode === 'alias' ? alias[id] : mode === 'bars' ? 'x'.repeat(names[id].length) : names[id];
+    });
+    const answers = {
+      orig: ['Not sent', 'This version names your client, the other side and a witness. It stays where it is.'],
+      bars: ['The AI answers', 'The client’s quality manager rejected the load, but the name is blacked out. One blacked-out party claims £22,575.50 from another. I can’t tell which of them is your client.'],
+      alias: ['The AI answers', 'PERSON_2, the client’s quality manager, rejected the load. ORG_2 is claiming £22,575.50 from ORG_1.']
+    };
+    const modes = ['orig', 'bars', 'alias'];
+    const on = {}, is = {}, set = {};
+    modes.forEach((m) => {
+      is[m] = m === mode;
+      on[m] = m === mode ? 'on' : '';
+      set[m] = () => this.setState({ mode: m });
+    });
+    const dmg = 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg';
+    const exe = 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe';
+    return {
+      v, k: mode === 'alias' ? 'al' : mode === 'bars' ? 'bar' : 'og',
+      on, is, set,
+      ansLabel: answers[mode][0], ans: answers[mode][1],
+      dl: win ? { href: exe, label: 'Download for Windows' } : { href: dmg, label: 'Download for macOS' },
+      alt: win ? { href: dmg, label: 'macOS download' } : { href: exe, label: 'Windows installer' }
+    };
+  }
+}
+</script>
+</body>
+</html>

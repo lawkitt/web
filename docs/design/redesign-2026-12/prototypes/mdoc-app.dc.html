@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc page, direction E: Inside the app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d1d1f}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #2f6fdb;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.doc{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#1d1d1f;text-align:left;font-size:15px}
+.doc:hover{background:#e4e4e7}.doc.on{background:#dcdce0;font-weight:500}
+.doc small{font:500 11px 'JetBrains Mono',monospace;color:#68686d}
+.sg{border:3px solid transparent;background-clip:padding-box;min-height:44px;padding:0 14px;border-radius:10px;background-color:transparent;color:#68686d;font-weight:500;font-size:14px}
+.sg.on{background-color:#ffffff;color:#1d1d1f;font-weight:600}
+.pri{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#141414;color:#ffffff;font-weight:600;font-size:14px;text-decoration:none}
+.sec{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d5d5d9;border-radius:10px;background:#ffffff;color:#1d1d1f;font-weight:500;font-size:14px;text-decoration:none}
+.nm{border:0;background:transparent;padding:0 1px;border-radius:4px;color:inherit;line-height:inherit;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+button.nm:hover{background:#f0f0f2}
+.k-p{text-decoration-color:#a65a47}.k-o{text-decoration-color:#1f7a72}.k-e{text-decoration-color:#2f7a3f}
+.nm.kept{text-decoration-style:dotted;text-decoration-color:#8a8a90;color:#55555a}
+.nm.alias{font-family:'JetBrains Mono',monospace;font-size:.88em;padding:2px 5px;background:#f0f0f2;text-decoration-thickness:1px}
+.nm.leak{text-decoration-style:wavy;text-decoration-color:#c0392b;color:#a3271c}
+.ck{width:18px;height:18px;flex:none;border-radius:5px;box-shadow:inset 0 0 0 1.5px #8a8a90;display:grid;place-items:center;color:transparent}
+.ck.on{background:#141414;box-shadow:none;color:#ffffff}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 16px;border:0;background:transparent;color:#1d1d1f;text-align:left;font-size:14px}
+.row:hover{background:#f4f4f6}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}.d-p{background:#a65a47}.d-o{background:#1f7a72}.d-e{background:#2f7a3f}
+.pt{border:0;background:transparent;min-height:44px;padding:0;margin-right:18px;color:#68686d;font-size:14px;border-bottom:2px solid transparent}
+.pt.on{color:#1d1d1f;font-weight:600;border-bottom-color:#1d1d1f}
+.kbd{font:500 12px 'JetBrains Mono',monospace;color:#3a3a3e;padding:3px 7px;border:1px solid #d5d5d9;border-radius:6px;background:#f6f6f7;white-space:nowrap}
+.page h1{margin:0 0 16px;font-size:clamp(28px,3.4vw,38px);line-height:1.12;letter-spacing:-0.025em;font-weight:700;text-wrap:balance}
+.page h2{margin:30px 0 8px;font-size:21px;letter-spacing:-0.01em;font-weight:700}
+.page p{margin:0 0 14px}.page li{margin-bottom:10px}.page ol,.page ul{margin:0 0 14px;padding-left:22px}
+.page blockquote{margin:0 0 14px;padding:16px 20px;border-left:3px solid #1d1d1f;background:#f7f7f8;border-radius:0 10px 10px 0}
+.page .dim{color:#68686d}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 960px; background: #ffffff; color: #1d1d1f; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<nav aria-label="Library" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; background: #eeeff1; border-right: 1px solid #e3e3e6; padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 4px">
+  <a href="home-app.dc.html" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px"><svg viewBox="0 0 954 256" style="height: 18px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg></a>
+  <a class="doc" href="home-app.dc.html" style="text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"></path></svg>Home</a>
+  <p style="margin: 14px 12px 4px; font-size: 13px; color: #68686d">Projects</p>
+  <p style="margin: 0; padding: 0 12px; min-height: 36px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2f6fdb"></span>mdoc<span style="margin-left: auto; font-size: 13px; color: #68686d; font-weight: 400">6</span></p>
+  <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+    <button class="doc {{ d.cls }}" aria-current="{{ d.cur }}" onClick="{{ d.go }}"><small>MD</small>{{ d.title }}</button>
+  </sc-for>
+  <div style="margin-top: auto; padding: 20px 12px 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px">
+    <a href="https://github.com/lawkitt/mdoc" style="padding: 11px 0">GitHub</a>
+    <a href="https://github.com/lawkitt/mdoc/releases/tag/v0.4.0" style="padding: 11px 0">0.4.0 release notes</a>
+  </div>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 12px 8px 24px; border-bottom: 1px solid #e3e3e6; position: sticky; top: 0; z-index: 2; background: #ffffff">
+    <span style="font-size: 14px; font-weight: 500">{{ fileName }}</span>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+      <div role="group" aria-label="View" style="display: flex; border-radius: 10px; background: #ececee">
+        <button class="sg {{ sg.text }}" aria-pressed="{{ isText }}" onClick="{{ setText }}">Text</button>
+        <button class="sg {{ sg.ai }}" aria-pressed="{{ isAi }}" onClick="{{ setAi }}">For AI</button>
+      </div>
+      <button class="pri" onClick="{{ goDownload }}">Download mdoc</button>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+    <main class="page" style="flex: 999 1 460px; min-width: 0; box-sizing: border-box; padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 72px) 56px; font-size: 17px">
+      <div style="max-width: 660px">
+        <sc-if value="{{ is.readme }}" hint-placeholder-val="{{ true }}">
+          <h1>Use AI on client documents without sending client names.</h1>
+          <p>mdoc replaces names with aliases before you paste a document into ChatGPT or Claude, and puts the real names back into the reply. It runs on your Mac or PC. Nothing is uploaded.</p>
+          <p class="dim" style="font-size: 15px"><strong style="color: #1d1d1f">You are already using it.</strong> This site is laid out like mdoc. The underlined words are names it found in a fictional letter: click one to keep it, or switch to <strong style="color: #1d1d1f">For AI</strong> in the bar above.</p>
+          <blockquote>
+            <p>We act for <button class="nm {{ c.o2 }}" onClick="{{ t.o2 }}">{{ n.o2 }}</button> in connection with the haulage agreement dated 12 March 2026 between our client and <button class="nm {{ c.o1 }}" onClick="{{ t.o1 }}">{{ n.o1 }}</button>.</p>
+            <p>Our client’s quality manager, <button class="nm {{ c.p2 }}" onClick="{{ t.p2 }}">{{ n.p2 }}</button>, rejected the load on arrival.</p>
+            <p style="margin: 0">This letter goes to <button class="nm {{ c.p1 }}" onClick="{{ t.p1 }}">{{ n.p1 }}</button>, Head of Legal, at <button class="nm {{ c.e1 }}" onClick="{{ t.e1 }}">{{ n.e1 }}</button>.</p>
+          </blockquote>
+          <p class="dim" style="font-size: 14px">{{ viewNote }}</p>
+          <p style="display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 6px"><a class="pri" href="{{ dl.href }}">{{ dl.label }}</a><a class="sec" href="{{ alt.href }}">{{ alt.label }}</a></p>
+          <p class="dim" style="font-size: 14px">Free and open source · Apple silicon and Windows x64 · no account</p>
+        </sc-if>
+
+        <sc-if value="{{ is.trip }}" hint-placeholder-val="{{ false }}">
+          <h1>The round trip</h1>
+          <p>Four steps, each one keystroke.</p>
+          <h2>1. Open <span class="kbd">⌘O</span></h2>
+          <p>Drop in a PDF, a scan, a Word file or another office document. It becomes editable text, and the original page sits beside it. A 100-page PDF converts in 0.12 seconds.</p>
+          <h2>2. Review <span class="kbd">⇧⌘P</span></h2>
+          <p>mdoc proposes an alias for every name it finds, such as <button class="nm {{ c.p2 }}" onClick="{{ t.p2 }}">{{ n.p2 }}</button> and <button class="nm {{ c.o1 }}" onClick="{{ t.o1 }}">{{ n.o1 }}</button>. Untick what should stay, add what it missed, then apply all with <span class="kbd">⌘↵</span>.</p>
+          <h2>3. Copy for AI <span class="kbd">⇧⌘C</span></h2>
+          <p>Paste into any AI chat. The text carries a short note asking the AI to keep each alias as written.</p>
+          <h2>4. Paste AI reply <span class="kbd">⌥⇧⌘V</span></h2>
+          <p>The answer opens in a new tab with the real names restored. An alias mdoc does not know is highlighted, never guessed.</p>
+        </sc-if>
+
+        <sc-if value="{{ is.privacy }}" hint-placeholder-val="{{ false }}">
+          <h1>When mdoc goes online</h1>
+          <p>Opening, reading, recognizing scans and replacing names all happen on your computer. mdoc goes online on three occasions, and each is yours to allow.</p>
+          <h2>Once, for its models</h2>
+          <p>Recognizing scans and finding names need local models. mdoc asks before downloading them from GitHub and Hugging Face, then works offline.</p>
+          <h2>At startup, for a version check</h2>
+          <p>The check carries no document data, and you can turn it off.</p>
+          <h2>When you paste</h2>
+          <p>mdoc never talks to an AI service. Text reaches one only when you paste it there yourself, with aliases in place of the names.</p>
+          <h2>What is kept, and where</h2>
+          <p>Save a matter and the table of names and aliases is stored encrypted on this computer. The key sits in the macOS Keychain or Windows data protection.</p>
+        </sc-if>
+
+        <sc-if value="{{ is.limits }}" hint-placeholder-val="{{ false }}">
+          <h1>What mdoc does not promise</h1>
+          <p>Read this before you rely on it.</p>
+          <ul>
+            <li><strong>It does not find everything.</strong> In our tests on synthetic English legal documents it finds about 84% of identifying details, and fewer in Russian. That is why you approve every replacement.</li>
+            <li><strong>Dates, amounts and context are not replaced.</strong> Together they may still identify the parties.</li>
+            <li><strong>Text and structure are kept, not the page layout.</strong> Embedded images are not carried over.</li>
+            <li><strong>Handwriting is not read.</strong> Recognition can misread a character: check figures and names against the original.</li>
+            <li><strong>Pseudonymized is not anonymous.</strong> mdoc helps you prepare a document. It does not make it anonymous.</li>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{ is.questions }}" hint-placeholder-val="{{ false }}">
+          <h1>Questions lawyers ask</h1>
+          <h2>Does mdoc send my documents anywhere?</h2>
+          <p>No. It goes online only for the one-time model download you approve and for a version check that carries no document data and can be turned off.</p>
+          <h2>Which documents can I open?</h2>
+          <p>PDF, including scanned PDFs, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV, as well as Markdown and plain text. Your file is never changed.</p>
+          <h2>Will the result match my original?</h2>
+          <p>mdoc keeps the text and its structure, such as headings, lists and tables, rather than the page layout. Keep the original in view.</p>
+          <h2>Which computers does it run on?</h2>
+          <p>Macs with Apple silicon (M1 or later) and Windows PCs (x64).</p>
+          <h2>Is it really free?</h2>
+          <p>Yes. mdoc is free and open-source software under GPL-3.0-or-later. There is no account and no subscription.</p>
+        </sc-if>
+
+        <sc-if value="{{ is.download }}" hint-placeholder-val="{{ false }}">
+          <h1>Download mdoc 0.4.0</h1>
+          <p>Published 1 December 2026. Free and open source, with no account.</p>
+          <h2>macOS</h2>
+          <p>Mac with Apple silicon (M1 or later), macOS 12 or later. Signed.</p>
+          <p><a class="{{ btn.mac }}" href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg">Download .dmg</a></p>
+          <p class="mono dim" style="font-size: 12.5px; overflow-wrap: anywhere">sha256 b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f</p>
+          <h2>Windows</h2>
+          <p>Windows PC (x64). The installer is not signed yet: if Microsoft Defender SmartScreen appears, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+          <p><a class="{{ btn.win }}" href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe">Download installer (.exe)</a></p>
+          <p class="mono dim" style="font-size: 12.5px; overflow-wrap: anywhere">sha256 f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a</p>
+          <h2>Build it yourself</h2>
+          <p>The code is public at <a href="https://github.com/lawkitt/mdoc">github.com/lawkitt/mdoc</a>.</p>
+        </sc-if>
+
+        <p style="margin: 36px 0 0; padding-top: 20px; border-top: 1px solid #e3e3e6"><button class="sec" onClick="{{ next.go }}">Next: {{ next.title }} →</button></p>
+      </div>
+    </main>
+
+    <aside aria-label="Review" style="flex: 1 1 280px; min-width: 0; border-left: 1px solid #e3e3e6; display: flex; flex-direction: column">
+      <div style="padding: 6px 16px 0; border-bottom: 1px solid #e3e3e6">
+        <button class="pt {{ pt.review }}" aria-pressed="{{ isReview }}" onClick="{{ setReview }}">Review · {{ total }}</button><button class="pt {{ pt.keys }}" aria-pressed="{{ isKeys }}" onClick="{{ setKeys }}">Keys</button>
+      </div>
+      <sc-if value="{{ showNames }}" hint-placeholder-val="{{ true }}">
+        <div style="padding: 6px 0">
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="8">
+            <sc-if value="{{ row.head }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 12px 16px 4px; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600"><span class="dot {{ row.dot }}"></span>{{ row.label }}</p>
+            </sc-if>
+            <sc-if value="{{ row.item }}" hint-placeholder-val="{{ true }}">
+              <button class="row" role="checkbox" aria-checked="{{ row.on }}" onClick="{{ row.toggle }}">
+                <span class="ck {{ row.ck }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ row.orig }}</span>
+                <span class="mono" style="font-size: 12px; color: #68686d">{{ row.alias }}</span>
+              </button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 20px 16px; font-size: 14px; color: #68686d">No names in this document. Nothing here would be replaced.</p>
+      </sc-if>
+      <sc-if value="{{ isKeys }}" hint-placeholder-val="{{ false }}">
+        <ul style="margin: 0; padding: 10px 16px; list-style: none; font-size: 14px">
+          <sc-for list="{{ keys }}" as="k" hint-placeholder-count="8">
+            <li style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px"><span>{{ k.name }}</span><span class="kbd">{{ k.keys }}</span></li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <div style="margin-top: auto; padding: 14px 16px 16px; border-top: 1px solid #e3e3e6; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px">{{ status }}</span>
+        <span style="font-size: 13px; color: #68686d">Review for missed identifiers before sharing.</span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/win/i.test(p)) this.setState({ win: true });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const doc = st.doc || 'readme';
+    const ai = !!st.ai;
+    const tab = st.tab || 'review';
+    const off = st.off || {};
+    const win = !!st.win;
+    const list = [
+      ['readme', 'Read me first', ['p1', 'p2', 'o1', 'o2', 'e1']],
+      ['trip', 'The round trip', ['p2', 'o1']],
+      ['privacy', 'Going online', []],
+      ['limits', 'Limits', []],
+      ['questions', 'Questions lawyers ask', []],
+      ['download', 'Download', []]
+    ];
+    const at = list.findIndex((d) => d[0] === doc);
+    const open = (id) => () => this.setState({ doc: id });
+    const here = list[at][2];
+    const groups = [
+      ['People', 'p', [['p1', 'Daniel Okafor', 'PERSON_1'], ['p2', 'Priya Raman', 'PERSON_2']]],
+      ['Organizations', 'o', [['o1', 'Northgate Logistics Ltd', 'ORG_1'], ['o2', 'Brightwater Foods Ltd', 'ORG_2']]],
+      ['Email addresses', 'e', [['e1', 'd.okafor@northgate-logistics.example', 'EMAIL_1']]]
+    ];
+    const n = {}, c = {}, t = {};
+    const rows = [];
+    let total = 0, replaced = 0;
+    groups.forEach(([label, kind, items]) => {
+      const mine = items.filter((it) => here.includes(it[0]));
+      if (mine.length) rows.push({ head: true, item: false, label, dot: 'd-' + kind });
+      items.forEach(([id, orig, alias]) => {
+        const on = !off[id];
+        const toggle = () => this.setState({ off: Object.assign({}, off, { [id]: on }) });
+        const k = 'k-' + kind;
+        n[id] = ai && on ? alias : orig;
+        c[id] = ai ? (on ? k + ' alias' : 'leak') : (on ? k : k + ' kept');
+        t[id] = toggle;
+        if (here.includes(id)) {
+          total += 1;
+          if (on) replaced += 1;
+          rows.push({ head: false, item: true, orig, alias, on, toggle, ck: on ? 'on' : '' });
+        }
+      });
+    });
+    const is = {};
+    list.forEach((d) => { is[d[0]] = d[0] === doc; });
+    const nx = list[(at + 1) % list.length];
+    const dmg = 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg';
+    const exe = 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe';
+    return {
+      docs: list.map((d) => ({ title: d[1], cls: d[0] === doc ? 'on' : '', cur: d[0] === doc ? 'page' : false, go: open(d[0]) })),
+      is, n, c, t, rows, total,
+      fileName: list[at][1] + '.md',
+      isText: !ai, isAi: ai,
+      sg: { text: ai ? '' : 'on', ai: ai ? 'on' : '' },
+      setText: () => this.setState({ ai: false }),
+      setAi: () => this.setState({ ai: true }),
+      goDownload: open('download'),
+      next: { title: nx[1], go: open(nx[0]) },
+      viewNote: ai ? 'This is what you would paste. A name you kept is marked in red.' : 'Fictional letter. Nothing you click here leaves this page.',
+      isReview: tab === 'review', isKeys: tab === 'keys',
+      pt: { review: tab === 'review' ? 'on' : '', keys: tab === 'keys' ? 'on' : '' },
+      setReview: () => this.setState({ tab: 'review' }),
+      setKeys: () => this.setState({ tab: 'keys' }),
+      showNames: tab === 'review' && total > 0,
+      showEmpty: tab === 'review' && total === 0,
+      keys: [
+        { name: 'Open a file', keys: '⌘O' }, { name: 'Pseudonymize', keys: '⇧⌘P' },
+        { name: 'Apply all', keys: '⌘↵' }, { name: 'Copy for AI', keys: '⇧⌘C' },
+        { name: 'Paste AI reply', keys: '⌥⇧⌘V' }, { name: 'Side by side', keys: '⌘\\' },
+        { name: 'Focus', keys: '⌘.' }, { name: 'Command palette', keys: '⌘K' }
+      ],
+      status: total ? replaced + ' to replace, ' + (total - replaced) + ' kept' : 'Nothing to replace',
+      dl: win ? { href: exe, label: 'Download for Windows' } : { href: dmg, label: 'Download for macOS' },
+      alt: win ? { href: dmg, label: 'macOS download' } : { href: exe, label: 'Windows installer' },
+      btn: { mac: win ? 'sec' : 'pri', win: win ? 'pri' : 'sec' }
+    };
+  }
+}
+</script>
+</body>
+</html>
