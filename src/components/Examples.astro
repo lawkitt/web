@@ -17,9 +17,7 @@ const answers = [
 >
   <div>
     <p class="eyebrow">Keeping the thread</p>
-    <h2 id="why-aliases">
-      Why not just <em>black the names out?</em>
-    </h2>
+    <h2 id="why-aliases">Why not just black the names out?</h2>
     <p>
       A black bar looks the same every time. An alias lets a reader follow each
       party through the file, even when the order of the names changes.
@@ -61,9 +59,7 @@ const answers = [
   <div class="split">
     <div>
       <p class="eyebrow">Privacy</p>
-      <h2 id="local">
-        Your original file <em>stays on your computer.</em>
-      </h2>
+      <h2 id="local">Your original file stays on your computer.</h2>
       <p>
         mdoc reads the file and replaces names locally. When you paste text into
         an AI chat, the provider receives everything you paste. Check for missed
@@ -173,36 +169,36 @@ const answers = [
   .exhibit {
     padding: 22px;
     border: 1px solid var(--border);
-    background: linear-gradient(135deg, #1c2331, #12161e);
+    background: var(--paper);
+    box-shadow: 0 4px 15px var(--hover);
     border-radius: 20px;
     min-width: 0;
   }
   .switch {
     width: fit-content;
     margin: 0 auto 22px;
-    background: #0f131c;
+    background: var(--selected);
   }
   .switch button[aria-pressed="true"] {
-    color: #fff;
+    color: var(--fg);
   }
   .fragment {
-    color: var(--ink);
+    color: var(--fg);
     background: var(--paper);
+    border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 24px 26px;
+    padding: 22px;
   }
   .fragment p {
     color: inherit;
-    font:
-      400 18px/1.85 Georgia,
-      serif;
+    font: 400 17px/1.75 var(--font);
     text-wrap: initial;
   }
   .fragment[data-mode="alias"] :global(.mention) {
     --amount: 100%;
   }
   .fragment[data-mode="bar"] :global(.mention) {
-    background: var(--ink);
+    background: var(--fg);
   }
   .fragment[data-mode="bar"] :global(.mention > span) {
     visibility: hidden;
@@ -232,22 +228,22 @@ const answers = [
     align-items: center;
     gap: 9px;
     font-size: 14px;
-    color: #366157;
+    color: var(--fg);
     margin-bottom: 10px;
   }
   .boundary .fragment + .fragment {
     margin-top: 30px;
     position: relative;
-    background: #fff4ea;
+    background: var(--bg);
   }
   .boundary .fragment + .fragment:before {
     content: "";
     position: absolute;
     inset: -16px 0 auto;
-    border-top: 1px dashed #ffffff55;
+    border-top: 1px dashed var(--border-strong);
   }
   .boundary .fragment + .fragment h3 {
-    color: #894312;
+    color: var(--muted);
   }
   .text-link {
     margin-top: 18px;

@@ -1,10 +1,7 @@
 // Deterministic technical exports from the user-supplied brand assets.
-import { folios } from "./folios.mjs";
-
 import sharp from "sharp";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 await mkdir("public/social", { recursive: true });
-await writeFile("public/folios.svg", folios);
 await sharp("logo-black-bg.png")
   .resize(32, 32)
   .png()
@@ -14,6 +11,7 @@ await sharp("logo-black-bg.png")
   .png()
   .toFile("public/apple-touch-icon.png");
 const wordmark = (await readFile("lawkitt-white-vector.svg", "utf8"))
+  .replace("#FFFFFF", "#171717")
   .replace(/<\?xml[^>]*>/g, "")
   .replace(
     /<svg[^>]*>/,
@@ -25,7 +23,7 @@ const escapeXml = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 for (const [name, title, subtitle, label] of [
-  ["lawkitt", "Free, open-source tools", "for legal work.", "lawkitt.com"],
+  ["lawkitt", "Free, open-source", "tools for legal work.", "lawkitt.com"],
   [
     "mdoc",
     "Give AI the facts.",
@@ -34,15 +32,34 @@ for (const [name, title, subtitle, label] of [
   ],
 ]) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs><radialGradient id="glow"><stop stop-color="#1e2d50"/><stop offset="1" stop-color="#090b10"/></radialGradient></defs>
-  <rect width="1200" height="630" fill="#090b10"/>
-  <ellipse cx="600" cy="470" rx="720" ry="440" fill="url(#glow)"/>
-  ${folios.replace("<svg ", '<svg x="-90" y="46" width="1380" height="630" ')}
-  ${wordmark}
-  <g text-anchor="middle">
-   <text x="600" y="290" fill="#f5f6fb" font-family="Arial, sans-serif" font-size="78" letter-spacing="-3">${escapeXml(title)}</text>
-   <text x="600" y="390" fill="#aabfff" font-family="Georgia, serif" font-size="86" font-style="italic" letter-spacing="-3">${escapeXml(subtitle)}</text>
-   <text x="600" y="528" fill="#ccd4e3" font-family="Arial, sans-serif" font-size="28">${escapeXml(label)}</text>
+  <defs>
+    <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fbfbfb"/><stop offset="1" stop-color="#eff0f1"/></linearGradient>
+    <g id="letter">
+      <rect x="18" y="15" width="245" height="345" rx="5" fill="white" stroke="#dfdfe0" transform="rotate(5 120 170)"/>
+      <rect width="245" height="345" rx="5" fill="white" stroke="#d8d8d9"/>
+      <path stroke="#dfdfe0" stroke-width="6" stroke-dasharray="23 4 41 4 13 4" d="M26 74h193M26 90h193M26 106h168M26 165h193M26 181h174M26 237h193M26 253h178M26 269h193M26 285h146"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ground)"/>
+  <g font-family="Arial, sans-serif" fill="#1f2225">
+   <g transform="translate(-95 200) rotate(-12)">
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#letter"/><g text-anchor="end" font-size="16">
+    <text x="218" y="45" font-weight="bold">Marsh &amp; Cole</text>
+    <text x="218" y="141">Brightwater Foods</text><text x="218" y="216">Priya Raman</text>
+    </g>
+   </g>
+   <g transform="translate(1050 148) rotate(12)">
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#letter"/><text x="27" y="45" font-size="16" font-weight="bold">Summary</text>
+    <g fill="#1d4ed8" font-size="15" font-family="monospace"><text x="27" y="141">ORG_2</text><text x="27" y="216">PERSON_2</text></g>
+   </g>
+   ${wordmark}
+   <g text-anchor="middle">
+    <g font-size="76" font-weight="bold" letter-spacing="-3">
+     <text x="600" y="292">${escapeXml(title)}</text>
+     <text x="600" y="377">${escapeXml(subtitle)}</text>
+    </g>
+    <text x="600" y="510" fill="#5c5e62" font-size="28">${escapeXml(label)}</text>
+   </g>
   </g>
 </svg>`;
   await writeFile(`public/social/${name}.svg`, svg);

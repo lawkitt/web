@@ -29,8 +29,13 @@ ADRs 0004–0007. The release and signing rules in ADR 0008 still apply.
 - The external chat takes the full work area. A separate comparison shows
   what a user pastes. Explain the optional connector, local storage and missed
   detections. The default example replaces all seven details.
-- Keep the shared page artwork, fonts and scripts local. Rebuild the page
-  illustration and social cards with `npm run assets:brand`.
+- Use mdoc’s light and dark desktop palettes and the system typefaces. Keep
+  the interface neutral, with category underlines, blue aliases and an amber
+  review badge. Start in the system appearance. The header control saves a
+  local override until the visitor switches back to the system appearance.
+  No web fonts are loaded.
+- Render the two sample pages in `Papers.astro` from the fictional letter.
+  Rebuild the matching social cards with `npm run assets:brand`.
 - Display macOS 12 or later for the Apple silicon build, matching the
   v0.4.0 app's deployment target. List the Windows x64 installer with unsigned
   status. Verification commands and hashes follow the selected release.

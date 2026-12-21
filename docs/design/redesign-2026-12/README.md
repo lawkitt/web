@@ -22,6 +22,10 @@ against that server with Chrome installed. Set `PORT` for a different local port
 | 6–7 | Both comparison panels change together. The two sides of the privacy example stay put. Network notes are separate from the example. |
 | 9–10 | Highlights, a short pointer cue and one active progress line pace the tour. Secondary hints recede. The full tour stops on the answer. |
 
+The visual design uses mdoc’s light and dark grays, system type and colored
+underlines for the details in the letter. The sun or moon in the header switches
+the whole site. Check both appearances and the transition on a live demo.
+
 The current files are `src/components/Workbench.astro`, `src/scripts/workbench.ts`,
 `src/styles/workbench.css`, `src/components/Examples.astro` and `src/lib/letter.ts`.
 The three public pages live under `src/pages/`. The Word download is a longer

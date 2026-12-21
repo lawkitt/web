@@ -74,12 +74,13 @@ and [custom domains](https://developers.cloudflare.com/workers/configuration/rou
   targets, GitHub release URLs, duplicate entries and SHA-256 checksums at build time.
 - `src/lib/releases.ts`: typed access to the validated manifest.
 - `src/components/Workbench.astro` and `src/scripts/workbench.ts` implement the home and product demos.
+- `public/appearance.js` follows the system appearance and remembers an override on this device.
 - `src/components/Examples.astro` contains the privacy and alias comparisons.
 - `src/lib/letter.ts` holds fictional names. Keep them aligned with `public/letter-before-claim.docx`.
 - `videos/mdoc/`: mdoc explainer videos made with fframes (a separate Rust
   project, not part of the site build); see its README.
 - `src/layouts/Layout.astro`: shared navigation, metadata and footer.
-- `src/styles/global.css`: shared typography, color and layout.
+- `src/styles/global.css`: shared mdoc light and dark palettes, system typography and layout.
 
 mdoc's latest public release is **v0.4.0**, published on 2026-12-01 and checked
 on 2026-12-20 (the first stable release was v0.1.0). The manifest lists only stable releases
@@ -99,7 +100,7 @@ packaging links. Re-run the checks and inspect the download page before publishi
 
 The social-card sources and technical exports are checked in. Regenerate the
 favicon, touch icon and social PNG/SVG cards from supplied brand assets with
-`npm run assets:brand` when branding changes. The same command generates `public/folios.svg` from `scripts/folios.mjs`.
+`npm run assets:brand` when branding changes. The document illustration in `src/components/Papers.astro` uses the same names and aliases as the demo.
 
 ## Checks and maintainability
 

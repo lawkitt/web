@@ -16,7 +16,8 @@ same reference (`apps/marketing/public/harnesses/`). They are the ChatGPT
 are trademarks of their owners and are not covered by the MIT license. Lawkitt is
 not affiliated with OpenAI or Anthropic.
 
-DM Sans, JetBrains Mono and Instrument Serif font licenses are retained in `public/fonts/`.
+Workbench uses the system typefaces. The licenses for the original DM Sans and
+JetBrains Mono assets remain in `public/fonts/`.
 The Lawkitt wordmark and square mark were supplied in the project root. mdoc's
 icon comes from `../mdoc/resources/icons/icon.png`. The product screenshot is a
 real local mdoc capture with the synthetic DOCX in `docs/evidence/stage2/fixtures/`.

@@ -138,9 +138,7 @@ function command(asset: DownloadAsset) {
     <section class="section" id="verify">
       {release && (
         <>
-          <h2>
-            Check your <em>download.</em>
-          </h2>
+          <h2>Check your download.</h2>
           <p>
             With the file in your Downloads folder, run the command for your
             system. Compare the result with the SHA-256 checksum below. If they
@@ -250,10 +248,9 @@ function command(asset: DownloadAsset) {
     gap: 22px;
   }
   article {
-    background: linear-gradient(130deg, #1b2334, #131722);
-    border-radius: 22px;
-    border: 1px solid #cbd9ff33;
-    box-shadow: 0 18px 48px -25px #0009;
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--lift);
     padding: clamp(25px, 3vw, 42px);
   }
   .platform {
@@ -264,7 +261,7 @@ function command(asset: DownloadAsset) {
   .platform h2,
   .setup h2,
   .source h2 {
-    font-size: 30px;
+    font-size: 28px;
     letter-spacing: -0.025em;
   }
   .platform p {
@@ -316,13 +313,13 @@ function command(asset: DownloadAsset) {
   }
   summary span {
     font: 12px var(--mono);
-    color: var(--dim);
+    color: var(--muted);
     margin-left: auto;
   }
   summary:after {
     content: "+";
     font-size: 24px;
-    color: var(--accent);
+    color: var(--fg);
   }
   [open] summary:after {
     content: "−";
@@ -344,7 +341,7 @@ function command(asset: DownloadAsset) {
     justify-content: space-between;
     gap: 12px;
     border: 1px solid var(--border);
-    background: var(--bg-card);
+    background: var(--paper);
     border-radius: 12px;
     padding: 10px 14px 10px 20px;
     margin-bottom: 24px;
@@ -354,18 +351,18 @@ function command(asset: DownloadAsset) {
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    color: var(--accent);
+    color: var(--fg);
     font-size: 14px;
     padding: 0 12px;
-    background: var(--bg-elev);
+    background: var(--selected);
     border-radius: 8px;
   }
   .command button:hover {
-    color: white;
+    background: var(--border-strong);
   }
   #verify .checked {
     font-size: 14px;
-    color: var(--dim);
+    color: var(--muted);
     margin: 25px 0 0;
   }
   .source .actions {

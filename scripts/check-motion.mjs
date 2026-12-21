@@ -10,6 +10,7 @@ const errors = [];
 async function open(path, width = 1024, height = 662, reduced = false) {
   const page = await browser.newPage({
     viewport: { width, height },
+    colorScheme: "light",
     reducedMotion: reduced ? "reduce" : "no-preference",
   });
   page.on("pageerror", (err) => errors.push(err.message));
@@ -183,13 +184,33 @@ async function layouts() {
   }
   await p.close();
 }
+async function appearance() {
+  const p = await open("/mdoc/", 1024, 662, true);
+  const paper = () =>
+    p
+      .locator(".workspace")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+  const initial = await geometry(p);
+  assert.equal(await paper(), "rgb(255, 255, 255)");
+  await click(p, ".appearance");
+  assert.equal(await paper(), "rgb(28, 28, 28)");
+  assert.deepEqual(await geometry(p), initial);
+  await p.goto(site + "/");
+  assert.equal(await paper(), "rgb(28, 28, 28)");
+  await click(p, ".appearance");
+  assert.equal(await paper(), "rgb(255, 255, 255)");
+  await p.emulateMedia({ colorScheme: "dark" });
+  assert.equal(await paper(), "rgb(28, 28, 28)");
+  await p.close();
+}
 try {
+  await appearance();
   await tour();
   await home();
   await layouts();
   assert.deepEqual(errors, []);
   console.log(
-    "Verified Workbench playback, interruption, layout, clipboard and reduced motion.",
+    "Verified appearance, Workbench playback, interruption, layout, clipboard and reduced motion.",
   );
 } finally {
   await browser.close();

@@ -85,7 +85,7 @@ function mount(root: HTMLElement) {
     else
       status.textContent =
         stage === 0
-          ? "Select a highlighted detail to keep it."
+          ? "Select an underlined detail to keep it."
           : "Check the whole text before sharing.";
   }
   // The layers share a grid cell. Only their clipping changes, so the
