@@ -74,7 +74,7 @@ and [custom domains](https://developers.cloudflare.com/workers/configuration/rou
   targets, GitHub release URLs, duplicate entries and SHA-256 checksums at build time.
 - `src/lib/releases.ts`: typed access to the validated manifest.
 - `src/components/Workbench.astro` and `src/scripts/workbench.ts` implement the home and product demos.
-- `public/appearance.js` follows the system appearance and remembers an override on this device.
+- `public/appearance.js` defaults to System and remembers a Light or Dark override on this device. Choosing System clears it.
 - `src/components/Examples.astro` contains the privacy and alias comparisons.
 - `src/lib/letter.ts` holds fictional names. Keep them aligned with `public/letter-before-claim.docx`.
 - `videos/mdoc/`: mdoc explainer videos made with fframes (a separate Rust
