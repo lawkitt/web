@@ -190,17 +190,29 @@ async function appearance() {
     p
       .locator(".workspace")
       .evaluate((el) => getComputedStyle(el).backgroundColor);
+  const theme = p.getByRole("combobox", { name: "Theme" });
+  const light = "rgb(255, 255, 255)";
+  const dark = "rgb(28, 28, 28)";
   const initial = await geometry(p);
-  assert.equal(await paper(), "rgb(255, 255, 255)");
-  await click(p, ".appearance");
-  assert.equal(await paper(), "rgb(28, 28, 28)");
-  assert.deepEqual(await geometry(p), initial);
-  await p.goto(site + "/");
-  assert.equal(await paper(), "rgb(28, 28, 28)");
-  await click(p, ".appearance");
-  assert.equal(await paper(), "rgb(255, 255, 255)");
+  assert.equal(await theme.inputValue(), "system");
+  assert.equal(await paper(), light);
   await p.emulateMedia({ colorScheme: "dark" });
-  assert.equal(await paper(), "rgb(28, 28, 28)");
+  assert.equal(await paper(), dark);
+  assert.deepEqual(await geometry(p), initial);
+  await theme.selectOption("light");
+  assert.equal(await paper(), light);
+  await p.goto(site + "/");
+  assert.equal(await theme.inputValue(), "light");
+  assert.equal(await paper(), light);
+  await theme.selectOption("dark");
+  await p.emulateMedia({ colorScheme: "light" });
+  assert.equal(await paper(), dark);
+  await theme.selectOption("system");
+  assert.equal(await paper(), light);
+  await p.emulateMedia({ colorScheme: "dark" });
+  await p.reload();
+  assert.equal(await theme.inputValue(), "system");
+  assert.equal(await paper(), dark);
   await p.close();
 }
 try {

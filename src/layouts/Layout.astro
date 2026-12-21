@@ -84,10 +84,16 @@ const preview =
             <a href="/mdoc/">mdoc</a>
           )}
           <GitHubStars />
-          <button class="appearance" aria-label="Switch appearance" hidden>
-            <Icon name="sun" size={18} />
-            <Icon name="moon" size={18} />
-          </button>
+          <div class="appearance" hidden>
+            <Icon name="monitor" />
+            <Icon name="sun" />
+            <Icon name="moon" />
+            <select aria-label="Theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
           {download ? (
             <a class="nav-cta" href="#verify">
               Verify file
