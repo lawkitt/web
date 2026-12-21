@@ -4,9 +4,9 @@ import Icon from "./Icon.astro";
 import Arrow from "./Arrow.astro";
 import { mdoc } from "../lib/catalog";
 const answers = [
-  "Brightwater Foods brought the claim. Northgate Logistics delivered the goods.",
-  "The names are missing. I can’t tell which company did what.",
-  "ORG_2 brought the claim. ORG_3 delivered the goods.",
+  "No. Priya Raman sent it to the interviewer.",
+  "I can’t tell which person sent the correction.",
+  "No. PERSON_2 sent it to the interviewer.",
 ];
 ---
 
@@ -16,18 +16,18 @@ const answers = [
   data-example
 >
   <div>
-    <p class="eyebrow">Keeping the thread</p>
+    <p class="eyebrow">Interview notes</p>
     <h2 id="why-aliases">Why not just black the names out?</h2>
     <p>
-      A black bar looks the same every time. An alias lets a reader follow each
-      party through the file, even when the order of the names changes.
+      If you black out both names, it’s hard to tell who did what. A consistent
+      alias lets you follow each person through the interview.
     </p>
   </div>
   <div class="exhibit">
     <div
       class="switch"
       role="group"
-      aria-label="Compare ways to share the letter"
+      aria-label="Compare ways to share interview notes"
     >
       {["Original", "Blacked out", "Renamed"].map((s, i) => (
         <button aria-pressed={i === 0 ? "true" : "false"}>{s}</button>
@@ -35,13 +35,13 @@ const answers = [
     </div>
     <div class="fragment" data-change>
       <p>
-        <Mention id="client" /> brought a claim against <Mention id="carrier" />
-        . The goods were delivered by <Mention id="carrier" /> to{" "}
-        <Mention id="client" />.
+        <Mention id="addressee" /> interviewed <Mention id="witness" />. Later,{" "}
+        <Mention id="witness" /> sent a correction to <Mention id="addressee" />
+        .
       </p>
     </div>
     <div class="sample">
-      <h3>Who brought the claim, and who delivered?</h3>
+      <h3>Did the interviewer send the correction?</h3>
       <div class="responses" aria-live="polite">
         {answers.map((a, i) => (
           <p aria-hidden={i !== 0 ? "true" : "false"}>{a}</p>
