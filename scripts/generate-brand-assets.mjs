@@ -23,7 +23,7 @@ const escapeXml = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 for (const [name, title, subtitle, label] of [
-  ["lawkitt", "Free, open-source", "tools for legal work.", "lawkitt.com"],
+  ["lawkitt", "Open-source tools", "for lawyers using AI.", "lawkitt.com"],
   [
     "mdoc",
     "Give AI the facts.",

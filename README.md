@@ -1,7 +1,7 @@
 # Lawkitt marketing catalog
 
-English-only, static Astro website for Lawkitt-developed free OSS legal utilities.
-The [Workbench design](docs/adr/0009-workbench.md) demonstrates mdoc with a fictional client letter.
+Static Astro site for Lawkitt’s free, open-source tools for lawyers using AI.
+The [Workbench design](docs/adr/0009-workbench.md) demonstrates mdoc with a fictional delivery dispute.
 Live: **Cloudflare Workers Static Assets** at [lawkitt.com](https://lawkitt.com).
 Public source: [lawkitt/web](https://github.com/lawkitt/web).
 

@@ -34,6 +34,6 @@
 </details>
 
 <details>
-<summary>Is mdoc free for my practice?</summary>
+<summary>Is mdoc free to use?</summary>
 <p>Yes. There’s no subscription or account. The <a href="https://github.com/lawkitt/mdoc">source code</a> is available under GPL-3.0-or-later. Any AI service you choose has its own pricing.</p>
 </details>
