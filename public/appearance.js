@@ -15,15 +15,24 @@
   }
   readChoice();
   document.addEventListener("DOMContentLoaded", () => {
-    const picker = document.querySelector(".appearance select");
+    const toggle = document.querySelector(".appearance");
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const systemTheme = () => (system.matches ? "dark" : "light");
+    const current = () => root.dataset.theme || systemTheme();
+    const next = () => (current() === "dark" ? "light" : "dark");
+
     function update() {
-      picker.value = root.dataset.theme || "system";
-      picker.title = `Theme (${picker.selectedOptions[0].text})`;
+      const theme = next();
+      const hint = theme === systemTheme() ? " and follow the system" : "";
+      toggle.title = `Switch to ${theme} mode${hint}`;
+      toggle.setAttribute("aria-label", toggle.title);
+      toggle.dataset.dark = String(current() === "dark");
     }
-    picker.onchange = () => {
-      apply(picker.value);
+    toggle.onclick = () => {
+      const theme = next();
+      apply(theme === systemTheme() ? null : theme);
       try {
-        if (root.dataset.theme) localStorage.setItem(key, picker.value);
+        if (root.dataset.theme) localStorage.setItem(key, theme);
         else localStorage.removeItem(key);
       } catch {
         /* Use the selection for this page. */
@@ -31,7 +40,8 @@
       update();
     };
     update();
-    picker.parentElement.hidden = false;
+    toggle.hidden = false;
+    system.addEventListener("change", update);
     const sync = () => {
       readChoice();
       update();
