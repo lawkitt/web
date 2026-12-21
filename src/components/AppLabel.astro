@@ -1,0 +1,29 @@
+---
+import { mdoc } from "../lib/catalog";
+---
+
+<div class="app-label">
+  <img src={mdoc.icon.src} alt="" width="44" height="44" />
+  <span>mdoc</span>
+  {mdoc.release && (
+    <a
+      class="version"
+      href={mdoc.release.notesUrl}
+      aria-label={"mdoc v" + mdoc.release.version + " release notes"}
+    >
+      v{mdoc.release.version}
+    </a>
+  )}
+  <span class="visually-hidden">{mdoc.availability}</span>
+</div>
+<style>
+  .version {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    margin-left: 2px;
+  }
+  .version:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import { names, type Name } from "../lib/letter";
+interface Props {
+  id: Name;
+  interactive?: boolean;
+  masked?: boolean;
+}
+const { id, interactive = false, masked = false } = Astro.props;
+const [text, alias] = names[id];
+const Tag = interactive ? "button" : "span";
+---
+
+<Tag
+  class="mention"
+  data-id={id}
+  aria-label={interactive ? text + " " + alias + " replacement" : undefined}
+  aria-pressed={interactive ? "true" : undefined}
+>
+  <span class="real" aria-hidden={masked ? "true" : "false"}>
+    {text}
+  </span>{" "}
+  <span class="alias" aria-hidden={masked ? "false" : "true"}>
+    {alias}
+  </span>
+</Tag>

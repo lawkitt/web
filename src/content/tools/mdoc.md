@@ -1,87 +1,39 @@
-## Questions lawyers ask
-
 <details>
-<summary>Can I download mdoc today?</summary>
-<p>Yes, for Macs with Apple silicon and Windows PCs. Get it from the
-<a href="/mdoc/download/">download page</a>. mdoc tells you when a newer version is
-out, and on a Mac it can download and install it for you.</p>
+<summary>Can I rely on automatic detection?</summary>
+<p>Always review the text before sharing. In one <a href="https://github.com/lawkitt/mdoc/blob/f368e436cd2d3e70789d51879b9f54f379900e1e/docs/evidence/pseudonymization/2026-10-01/measurements.md">early test on fictional English text</a>, the detector found 26 of 31 identifying details. Results vary and detection is less reliable in Russian. Mark anything missed and check whether dates, amounts or other facts could still identify someone.</p>
 </details>
 
 <details>
-<summary>Does mdoc send my documents anywhere?</summary>
-<p>No. Opening, reading, recognizing scans and pseudonymizing all happen on your
-computer. mdoc connects to the internet only when you approve the one-time download of
-its recognition and pseudonymization models, from GitHub and Hugging Face.
-After that it works offline. It also checks GitHub for a newer version when it starts,
-without sending any document data; you can turn that off in Settings. Text reaches an
-AI tool only when you copy it and paste it there yourself, and that tool’s own data
-terms then apply.</p>
+<summary>How do I put names back in a reply?</summary>
+<p>Copy the answer from your AI assistant and choose <strong>Paste AI reply</strong> in mdoc. It replaces known aliases on your computer. Check the result for any aliases the assistant changed.</p>
 </details>
 
 <details>
-<summary>How do the real names get back into the AI’s answer?</summary>
-<p>Copy the answer from ChatGPT or Claude and choose <strong>Paste AI reply</strong> in
-mdoc. It opens the answer in a new tab with every alias it knows replaced by the
-original wording, on your computer. Aliases it does not recognize are highlighted
-rather than guessed. To come back to a matter later, save it as a case: the mapping
-is stored encrypted on this computer, with its key protected by the operating system
-(the macOS keychain or Windows data protection).</p>
+<summary>What does mdoc keep on my computer?</summary>
+<p>mdoc stores imported files, extracted text and replacements in an encrypted Vault until you delete them. The macOS Keychain or Windows data protection holds the key. Your original file stays unchanged.</p>
 </details>
 
 <details>
-<summary>How reliable is pseudonymization?</summary>
-<p>It catches most names and identifiers, but not all of them. In our tests on
-synthetic English legal documents it found about 84% of identifying details;
-Russian text is detected less reliably. That is why mdoc only <em>proposes</em>
-replacements: you review each one, add anything it missed, and apply them before
-copying. Dates, amounts and other context are not replaced automatically and
-may still identify the parties. Pseudonymization helps you prepare a document;
-it does not guarantee that the result is anonymous.</p>
+<summary>Can an AI assistant read my files directly?</summary>
+<p>The optional AI connector is off by default. If you enable it, ChatGPT or Claude Desktop can read reviewed text from the Project you share. This can include details you kept or missed. Check the whole Project before you share it. The AI provider’s terms apply to shared text.</p>
 </details>
 
 <details>
-<summary>Which documents can I open?</summary>
-<p>PDF (including scanned PDFs), Word (DOC and DOCX), Excel (XLS and XLSX),
-PowerPoint (PPT and PPTX), OpenDocument (ODT, ODS and ODP), RTF, EPUB and CSV,
-as well as Markdown and plain text. The side-by-side view of the original is available
-for PDF and Word files. Your original file is never changed.</p>
+<summary>Which files can I open?</summary>
+<p>PDF, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB, CSV, Markdown and plain text. You can view PDF and Word files alongside the extracted text. Check complex tables and formatting after conversion. Embedded images are left out.</p>
 </details>
 
 <details>
-<summary>Will the result match my original document?</summary>
-<p>mdoc keeps the text and its structure, such as headings, lists and tables,
-rather than the page layout. Embedded images are not carried over, and complex
-tables or unusual Word features may need a quick correction. Keep the original in
-view and check the result before you rely on it.</p>
+<summary>Does it read handwriting?</summary>
+<p>No. Scan recognition works on printed PDF pages in English or a combination of English and Russian. Check figures and names against the original. Images inside Word documents are skipped.</p>
 </details>
 
 <details>
-<summary>How well does it read scanned documents?</summary>
-<p>Scanned PDF pages are recognized locally in English, or in English and
-Russian. Clean, printed scans work best. Handwriting is not supported, and
-recognition can misread characters, so check figures and names against the
-original. Recognition applies to PDFs; images inside Word files are not read.</p>
+<summary>Can I work offline?</summary>
+<p>Yes. Once you have downloaded the models, you can read scans and replace names offline. You need a connection to use an online AI assistant.</p>
 </details>
 
 <details>
-<summary>Which computers does it run on?</summary>
-<p>mdoc is made for Macs with Apple silicon (M1 or later) and Windows PCs (x64).
-On Windows, the installer adds the Microsoft Visual C++ runtime that scanned-page
-recognition needs, if it is missing. Developers can build mdoc for Intel Macs, Windows on ARM and Linux;
-there it reads documents with built-in text, but scan recognition and automatic
-pseudonymization are not available.</p>
-</details>
-
-<details>
-<summary>Is it really free?</summary>
-<p>Yes. mdoc is free and open-source software under the GPL-3.0-or-later license.
-Its code, including the <code>lawkitt/anydoc</code> conversion library it uses,
-is public on GitHub. There is no account and no subscription.</p>
-</details>
-
-<details>
-<summary>Where do I report a problem or suggest an improvement?</summary>
-<p>Use the <a href="https://github.com/lawkitt/mdoc/issues">mdoc issue tracker</a>.
-Please describe your computer, the steps that led to the problem, and, if possible,
-a made-up example document rather than a real client file.</p>
+<summary>Is mdoc free for my practice?</summary>
+<p>Yes. There’s no subscription or account. The <a href="https://github.com/lawkitt/mdoc">source code</a> is available under GPL-3.0-or-later. Any AI service you choose has its own pricing.</p>
 </details>

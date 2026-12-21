@@ -1,7 +1,7 @@
 ---
 // Four short films of mdoc 0.1.0-beta.11, cut from scripted screen recordings
 // (videos/mdoc: capture/take.sh records, src/scenes.rs is the scene library,
-// export-web.sh picks and orders the scenes). Played as one looping sequence,
+// export-web.sh picks and orders the scenes). Played on demand,
 // muted, only while on screen; under reduced motion nothing plays by itself.
 // Native controls remain available in both modes. Files: public/videos/mdoc/.
 const steps = [
@@ -66,7 +66,7 @@ const steps = [
           controls
           muted
           playsinline
-          preload={i === 0 ? "metadata" : "none"}
+          preload="none"
           poster={`/videos/mdoc/${step.id}-poster.webp`}
           width="1920"
           height="1080"
@@ -123,9 +123,10 @@ const steps = [
       });
     });
     videos.forEach((video, i) => {
-      // One sequence: each video hands over to the next, and the last loops.
+      // One sequence: each video hands over to the next, and stops at the last.
       video.addEventListener("ended", () => {
-        if (i === active && !reduce.matches) select(active + 1);
+        if (i === active && active < tabs.length - 1 && !reduce.matches)
+          select(active + 1);
       });
       video.addEventListener("timeupdate", () => {
         if (video.duration)
@@ -139,18 +140,16 @@ const steps = [
     const applyMotion = () => {
       demo.classList.toggle("still", reduce.matches);
       if (reduce.matches) videos[active]!.pause();
-      else play();
     };
     reduce.addEventListener("change", applyMotion);
     applyMotion();
 
     new IntersectionObserver(
       ([entry]) => {
-        visible = entry!.isIntersecting;
-        if (visible) play();
-        else videos[active]!.pause();
+        visible = entry!.intersectionRatio >= 0.5;
+        if (!visible) videos[active]!.pause();
       },
-      { threshold: 0.35 },
+      { threshold: 0.5 },
     ).observe(demo);
   }
 </script>
@@ -159,7 +158,7 @@ const steps = [
   .demo {
     border: 1px solid var(--border);
     border-radius: 16px;
-    background: var(--bg-card);
+    background: var(--paper);
     overflow: hidden;
   }
   .tabs {
@@ -176,7 +175,7 @@ const steps = [
     padding: 16px 12px;
     border: 0;
     background: none;
-    color: var(--dim);
+    color: var(--muted);
     font: 500 15px/1.2 var(--font);
     cursor: pointer;
   }
@@ -185,10 +184,10 @@ const steps = [
   }
   .tabs button[aria-selected="true"] {
     color: var(--fg);
-    background: var(--bg-elev);
+    background: var(--selected);
   }
   .tabs button:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--fg);
     outline-offset: -2px;
   }
   .num {
@@ -201,8 +200,8 @@ const steps = [
     font-size: 12px;
   }
   [aria-selected="true"] .num {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--fg);
+    color: var(--fg);
   }
   .progress {
     position: absolute;
@@ -210,7 +209,7 @@ const steps = [
     bottom: -1px;
     height: 2px;
     width: 100%;
-    background: var(--accent);
+    background: var(--fg);
     transform: scaleX(var(--p, 0));
     transform-origin: left;
     opacity: 0;

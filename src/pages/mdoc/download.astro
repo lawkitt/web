@@ -1,362 +1,415 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Arrow from "../../components/Arrow.astro";
+import Icon from "../../components/Icon.astro";
 import { mdoc } from "../../lib/catalog";
-import {
-  latestMdocRelease,
-  mdocAvailability,
-  releaseStatusCheckedAt,
-} from "../../lib/releases";
+import { releaseStatusCheckedAt, type DownloadAsset } from "../../lib/releases";
+const { release } = mdoc;
+const date = (value: string) =>
+  new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+function command(asset: DownloadAsset) {
+  const file = new URL(asset.url).pathname.split("/").at(-1)!;
+  // Only interpolate simple filenames into copyable shell commands.
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(file)) return;
+  if (asset.platform === "Windows")
+    return 'Get-FileHash -Algorithm SHA256 "$HOME\\Downloads\\' + file + '"';
+  return (
+    (asset.platform === "macOS" ? "shasum -a 256" : "sha256sum") +
+    " ~/Downloads/" +
+    file
+  );
+}
 ---
 
 <Layout
-  title="mdoc downloads & availability | Lawkitt"
-  description={
-    latestMdocRelease
-      ? "Download verified mdoc installers and check platform capabilities, release details and source build requirements."
-      : "Check mdoc installer availability, platform feature limits and source build requirements. Public downloads are coming soon."
-  }
+  title="Download mdoc for Mac and Windows | Lawkitt"
+  description="Get mdoc for your computer. Find system requirements, installation guidance, checksums and source code."
   socialImage="/social/mdoc.png"
 >
-  <section class="hero download-page">
-    <div class="container narrow">
-      <a class="back-link" href="/mdoc/">
-        <span aria-hidden="true">←</span> Back to mdoc
-      </a>
-      <div class="app-label">
-        <img src={mdoc.icon.src} alt="" width="48" height="48" />
-        <span>mdoc</span>
-      </div>
-      <p class="eyebrow">Availability</p>
-      <h1>{mdocAvailability}.</h1>
-      {latestMdocRelease ? (
+  <div class="container narrow">
+    <header class="hero">
+      <img src={mdoc.icon.src} alt="" width="72" height="72" />
+      <h1>{release ? "Download mdoc" : "mdoc downloads"}</h1>
+      <span class="visually-hidden">{mdoc.availability}</span>
+      {release ? (
         <>
-          <p class="download-intro">
-            Version {latestMdocRelease.version} — choose a verified installer
-            for your platform.
+          <p class="release">
+            Version {release.version} ·{" "}
+            <time datetime={release.publishedAt}>
+              {date(release.publishedAt)}
+            </time>{" "}
+            <span aria-hidden="true">·</span>{" "}
+            <a href={release.notesUrl}>
+              Release notes <Arrow diagonal />
+            </a>
           </p>
-          {latestMdocRelease.version === "0.1.0" && (
-            <p class="stable-note">The first stable release of mdoc.</p>
+          {release.prerelease && (
+            <p>Public beta. Try a fictional document first.</p>
           )}
-          {latestMdocRelease.prerelease && (
-            <p class="beta-note">
-              <span class="tag tag-accent">Public beta</span> Try it with
-              made-up or non-confidential documents first, and tell us what
-              breaks.
-            </p>
-          )}
-          <p class="release-date">
-            Published{" "}
-            <time datetime={latestMdocRelease.publishedAt}>
-              {new Date(
-                `${latestMdocRelease.publishedAt}T00:00:00Z`,
-              ).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-                timeZone: "UTC",
-              })}
-            </time>
-          </p>
-          <div class="downloads">
-            {latestMdocRelease.assets.map((asset) => (
-              <article>
-                <h2>
-                  {asset.platform} <span>{asset.architecture}</span>
-                </h2>
-                <a
-                  class="btn btn-primary"
-                  href={asset.url}
-                  aria-label={`${asset.label} for ${asset.platform} (${asset.architecture})`}
-                >
-                  {asset.label} <Arrow />
-                </a>
-                {!asset.signed && asset.platform === "macOS" && (
-                  <p class="first-launch">
-                    Not yet notarized by Apple. On first launch, open mdoc once,
-                    then go to{" "}
-                    <strong>System Settings → Privacy & Security</strong> and
-                    click <strong>Open Anyway</strong>.
-                  </p>
-                )}
-                {!asset.signed && asset.platform === "Windows" && (
-                  <p class="first-launch">
-                    Not yet signed. If Windows SmartScreen warns you, choose{" "}
-                    <strong>More info → Run anyway</strong>.
-                  </p>
-                )}
-                <details>
-                  <summary>SHA-256 checksum</summary>
-                  <code>{asset.sha256}</code>
-                </details>
-              </article>
-            ))}
-          </div>
-          <a class="text-link" href={latestMdocRelease.notesUrl}>
-            Release notes <Arrow diagonal />
-          </a>
         </>
       ) : (
         <>
-          <p class="download-intro">
-            The first public release of mdoc is being prepared. To hear when
-            it’s out, watch the repository on GitHub: choose{" "}
-            <strong>Watch → Custom → Releases</strong>. GitHub then notifies you
-            about new releases only.
-          </p>
+          <p class="lead">Public downloads are coming soon.</p>
           <div class="actions">
             <a class="btn btn-primary" href={mdoc.source}>
               Watch releases on GitHub <Arrow diagonal />
             </a>
-            <a class="btn btn-ghost" href="/mdoc/">
-              See what mdoc does <Arrow />
-            </a>
           </div>
         </>
       )}
-      <p class="checked-date">
+    </header>
+    {release && (
+      <>
+        <section class="downloads" aria-label="Installers">
+          {release.assets.map((asset) => (
+            <article>
+              <div class="platform">
+                <Icon
+                  name={
+                    asset.platform === "macOS"
+                      ? "apple"
+                      : asset.platform === "Windows"
+                        ? "windows"
+                        : "monitor"
+                  }
+                  size={35}
+                />
+                <div>
+                  <h2>{asset.platform}</h2>
+                  <p>
+                    {asset.platform === "macOS" ? "macOS 12 or later · " : ""}
+                    {asset.architecture}
+                  </p>
+                </div>
+              </div>
+              <a
+                class="btn btn-primary"
+                href={asset.url}
+                aria-label={
+                  asset.label +
+                  " for " +
+                  asset.platform +
+                  " (" +
+                  asset.architecture +
+                  ")"
+                }
+              >
+                <Icon name="download" />
+                {asset.label}
+              </a>
+              {asset.signed ? (
+                <p>
+                  {asset.platform === "macOS"
+                    ? "Signed and notarized. Open the disk image and drag mdoc to Applications."
+                    : "Signed installer."}
+                </p>
+              ) : (
+                <p>
+                  Unsigned installer. <a href="#verify">Check the file</a>{" "}
+                  before opening it.
+                  {asset.platform === "macOS" &&
+                    " If you trust the file, use System Settings → Privacy & Security → Open Anyway."}
+                  {asset.platform === "Windows" &&
+                    " If SmartScreen appears and you trust the file, choose More info → Run anyway."}
+                </p>
+              )}
+            </article>
+          ))}
+        </section>
+        <section class="setup">
+          <h2>On first use</h2>
+          <p>
+            mdoc asks before downloading models for scan recognition and name
+            detection. After setup, both work offline. On Windows the installer
+            adds the Visual C++ runtime if needed.{" "}
+            <a href="/letter-before-claim.docx" download>
+              Try the sample letter (.docx)
+            </a>
+            .
+          </p>
+        </section>
+      </>
+    )}
+    <section class="section" id="verify">
+      {release && (
+        <>
+          <h2>Check your download.</h2>
+          <p>
+            With the file in your Downloads folder, run the command for your
+            system. Compare the result with the SHA-256 checksum below. If they
+            differ, don’t open the file.
+          </p>
+          {release.assets.map((asset) => (
+            <details>
+              <summary>
+                {asset.platform} · {asset.architecture} <span>SHA-256</span>
+              </summary>
+              {command(asset) && (
+                <>
+                  <h3>
+                    {asset.platform === "Windows" ? "PowerShell" : "Terminal"}
+                  </h3>
+                  <div class="command">
+                    <code>{command(asset)}</code>
+                    <button aria-live="polite">
+                      <Icon name="copy" size={16} />
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </>
+              )}
+              <h3>Expected SHA-256</h3>
+              <code>{asset.sha256}</code>
+            </details>
+          ))}
+        </>
+      )}
+      <p class="checked">
         Availability checked{" "}
         <time datetime={releaseStatusCheckedAt}>
-          {new Date(`${releaseStatusCheckedAt}T00:00:00Z`).toLocaleDateString(
-            "en-US",
-            { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
-          )}
+          {date(releaseStatusCheckedAt)}
         </time>
         .
       </p>
-      <div class="source-note">
-        <span class="tag tag-accent">For developers</span>
-        <h2>A note about source builds</h2>
-        <p>
-          The code is public and licensed under {mdoc.license}. Its
-          dependencies, including the <code>lawkitt/anydoc</code> conversion
-          library, are public too, so anyone can build mdoc from source.
-        </p>
-        <a class="text-link" href={`${mdoc.source}#run`}>
-          Read the build requirements <Arrow diagonal />
+    </section>
+    <section class="section source">
+      <h2>A note about source builds</h2>
+      <p>
+        mdoc is free software under {mdoc.license}. Its dependencies, including{" "}
+        <a href="https://github.com/lawkitt/anydoc">lawkitt/anydoc</a>, are
+        public. Scan recognition and automatic name detection require a
+        supported platform.
+      </p>
+      <div class="actions">
+        <a
+          class="text-link"
+          href={
+            mdoc.source + "/blob/main/docs/development.md#build-from-source"
+          }
+        >
+          Build from source <Arrow diagonal />
         </a>
-      </div>
-      <div class="platform-section">
-        <h2>System requirements</h2>
-        <ul class="requirements">
-          <li>
-            <strong>Mac</strong> with Apple silicon (M1 or later), macOS 11 or
-            later.
-          </li>
-          <li>
-            <strong>Windows PC</strong> (x64). The installer adds the Microsoft
-            Visual C++ runtime that scanned-page recognition needs, if it is
-            missing.
-          </li>
-          <li>
-            <strong>One-time setup</strong> for scan recognition and
-            pseudonymization: mdoc asks before downloading its local models,
-            then works offline.
-          </li>
-        </ul>
-        <p class="platform-footnote">
-          Developers can build mdoc for Intel Macs, Windows on ARM and Linux.
-          Those builds read documents with built-in text, but scan recognition
-          and automatic pseudonymization are not available there.
-        </p>
-      </div>
-      <div class="help-row">
-        <p>A question or a reproducible bug?</p>
         <a class="text-link" href={mdoc.issues}>
-          Open the issue tracker <Arrow diagonal />
+          Report a problem <Arrow diagonal />
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Layout>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".command button",
+  )) {
+    const label = button.querySelector("span")!;
+    const code = button.previousElementSibling!;
+    let timeout = 0;
+    button.onclick = async () => {
+      clearTimeout(timeout);
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        label.textContent = "Copied";
+      } catch {
+        const selection = getSelection();
+        selection?.selectAllChildren(code);
+        label.textContent = "Copy manually";
+      }
+      timeout = window.setTimeout(() => (label.textContent = "Copy"), 2400);
+    };
+  }
+</script>
 <style>
-  .beta-note,
-  .stable-note {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 12px;
+  .hero {
+    padding-block: clamp(30px, 3.8vw, 60px) clamp(30px, 3vw, 46px);
   }
-  .beta-note .tag {
-    margin-right: 6px;
+  .hero img {
+    margin: 0 auto 24px;
+    border-radius: 22%;
+    box-shadow:
+      0 0 0 1px #ffffff40,
+      0 15px 30px #0003;
   }
-  .first-launch {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 12px;
+  .release {
+    margin-top: 14px;
   }
-  .requirements {
-    list-style: none;
-    margin: 20px 0 0;
-    padding: 0;
-  }
-  .requirements li {
-    padding: 14px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  .requirements strong {
-    color: var(--fg);
-    font-weight: 600;
-  }
-  .download-intro strong {
-    color: var(--fg);
-    font-weight: 600;
-  }
-  .checked-date,
-  .release-date {
-    color: var(--dim);
-    font-size: 11px;
-    margin-top: 18px;
-  }
-  .download-page {
-    padding: 40px 0 100px;
-  }
-  .back-link {
-    color: var(--dim);
-    font: 11px var(--mono);
+  .release a {
     display: inline-flex;
-    gap: 8px;
-  }
-  .back-link:hover {
-    color: var(--fg);
-  }
-  .app-label {
-    display: flex;
     align-items: center;
-    gap: 14px;
-    margin: 52px 0 32px;
-    font-size: 26px;
-    font-weight: 600;
-  }
-  .app-label img {
-    border-radius: 10px;
-  }
-  h1 {
-    margin-top: 18px;
-    font-size: clamp(44px, 5.2vw, 64px);
-    max-width: 700px;
-  }
-  .download-intro {
-    font-size: 17px;
-    color: var(--muted);
-    line-height: 1.8;
-    max-width: 680px;
-    margin: 24px 0 28px;
-  }
-  .source-note {
-    padding: 32px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    margin-top: 48px;
-  }
-  .source-note h2 {
-    font-size: 24px;
-    margin: 20px 0 14px;
-  }
-  .source-note p {
-    max-width: 680px;
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.85;
-  }
-  code {
-    font: 12px var(--mono);
-    color: #c9c9d2;
-    overflow-wrap: anywhere;
-  }
-  .source-note .text-link {
-    margin-top: 22px;
-  }
-  .platform-section {
-    margin-top: 60px;
-  }
-  .platform-section h2 {
-    font-size: 30px;
-  }
-  .platform-section > p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 16px;
-    max-width: 720px;
-  }
-  .platform-section .platform-footnote {
-    font-size: 11px;
-    line-height: 1.9;
-  }
-  .help-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding-top: 28px;
-    margin-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  .help-row p {
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    gap: 4px;
+    min-height: 44px;
   }
   .downloads {
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+    gap: 22px;
+  }
+  article {
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--lift);
+    padding: clamp(25px, 3vw, 42px);
+  }
+  .platform {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+  }
+  .platform h2,
+  .setup h2,
+  .source h2 {
+    font-size: 28px;
+    letter-spacing: -0.025em;
+  }
+  .platform p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  article .btn {
+    width: 100%;
+    margin: 31px 0 18px;
+  }
+  article > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .setup {
+    margin: 48px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: 12px;
+  }
+  .section {
+    padding-block: 64px;
+  }
+  #verify {
+    margin-top: 52px;
+    border-top: 1px solid var(--border);
+  }
+  .section > p {
+    max-width: 70ch;
+    margin: 15px 0 28px;
+  }
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+  details[open] {
+    padding: 0 0 28px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    list-style: none;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 21px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    font: 12px var(--mono);
+    color: var(--muted);
+    margin-left: auto;
+  }
+  summary:after {
+    content: "+";
+    font-size: 24px;
+    color: var(--fg);
+  }
+  [open] summary:after {
+    content: "−";
+  }
+  h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-block: 14px 8px;
+    letter-spacing: 0;
+  }
+  code {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .command {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 10px 14px 10px 20px;
     margin-bottom: 24px;
   }
-  .downloads article {
-    border: 1px solid var(--border-strong);
-    padding: 24px;
-    border-radius: 12px;
+  .command button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--fg);
+    font-size: 14px;
+    padding: 0 12px;
+    background: var(--selected);
+    border-radius: 8px;
   }
-  .downloads h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
+  .command button:hover {
+    background: var(--border-strong);
   }
-  .downloads h2 span {
+  #verify .checked {
+    font-size: 14px;
     color: var(--muted);
-    font-size: 16px;
+    margin: 25px 0 0;
   }
-  .downloads details {
-    margin-top: 18px;
-  }
-  .downloads summary {
-    cursor: pointer;
-    color: var(--muted);
-    font-size: 12px;
+  .source .actions {
+    gap: 0 24px;
   }
   @media (max-width: 700px) {
-    .download-page {
-      padding: 28px 0 64px;
+    .hero img {
+      width: 56px;
+      height: 56px;
     }
-    .app-label {
-      margin-top: 36px;
+    .release {
+      font-size: 14px;
+      margin-top: 6px;
     }
-    h1 {
-      font-size: 44px;
+    .downloads {
+      gap: 16px;
     }
-    .download-intro {
+    article .btn {
+      margin: 22px 0 14px;
+    }
+    .setup {
+      grid-template-columns: 1fr;
+    }
+    .section {
+      padding-block: 42px;
+    }
+    .command {
+      align-items: start;
+      flex-direction: column;
+    }
+    summary {
       font-size: 15px;
     }
-    .source-note {
-      padding: 24px;
+    summary span {
+      display: none;
     }
-    .platform-section {
-      margin-top: 44px;
+    summary:after {
+      margin-left: auto;
     }
-    .platform-section h2 {
-      font-size: 28px;
+  }
+  @media (max-width: 370px) {
+    .release span {
+      display: none;
     }
-    .help-row {
-      display: grid;
-      gap: 10px;
+    .release a {
+      display: flex;
+      justify-content: center;
     }
   }
 </style>

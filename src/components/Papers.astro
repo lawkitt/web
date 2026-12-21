@@ -1,0 +1,227 @@
+---
+import { names } from "../lib/letter";
+---
+
+<div class="papers" aria-hidden="true">
+  {([0, 1] as const).map((side) => (
+    <div class:list={["bundle", side ? "after" : "before"]}>
+      <div class="page">
+        {side === 0 && (
+          <svg class="clip" viewBox="0 0 24 64" fill="none">
+            <defs>
+              <linearGradient id="silver" x2="1" y2=".07">
+                <stop stop-color="#707276" />
+                <stop offset=".17" stop-color="#d2d3d5" />
+                <stop offset=".35" stop-color="#85888d" />
+                <stop offset=".7" stop-color="#e0e1e3" />
+                <stop offset="1" stop-color="#7c7f82" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M3 12v39a9 9 0 0 0 18 0V10a7 7 0 0 0-14 0v36a5 5 0 0 0 10 0V14"
+              stroke="url(#silver)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        )}
+        <div class="letterhead">{side ? "Summary" : names.firm[0]}</div>
+        <div class="line" />
+        <div class="lines">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div class="example">
+          <span>{names.client[side]}</span>
+          <i />
+        </div>
+        <div class="lines">
+          <i />
+          <i />
+        </div>
+        <div class="example">
+          <span>{names.witness[side]}</span>
+          <i />
+        </div>
+        <div class="lines">
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .papers {
+    position: absolute;
+    z-index: -1;
+    inset: 68px 0 auto;
+    height: 480px;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 12%, black 56%, transparent);
+  }
+  .bundle {
+    width: 292px;
+    position: absolute;
+    top: 100px;
+    transform-origin: center;
+    color: var(--muted);
+  }
+  .bundle.before {
+    right: calc(50% + min(32.5vw, 505px));
+    transform: rotate(-12deg);
+  }
+  .bundle.after {
+    left: calc(50% + min(32.5vw, 505px));
+    transform: rotate(12deg);
+    top: 88px;
+  }
+  .page,
+  .bundle:before,
+  .bundle:after {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    box-shadow:
+      0 1px 3px var(--hover),
+      0 10px 32px -6px var(--shadow);
+  }
+  .bundle:before,
+  .bundle:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: rotate(6deg) translate(12px, 17px);
+    z-index: -1;
+  }
+  .bundle:before {
+    transform: rotate(-4deg) translate(-6px, 14px);
+  }
+  .after:after {
+    transform: rotate(-6deg) translate(-12px, 14px);
+  }
+  .after:before {
+    transform: rotate(5deg) translate(8px, 15px);
+  }
+  .page {
+    min-height: 410px;
+    padding: 32px 28px;
+  }
+  .letterhead {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 610;
+    letter-spacing: -0.034em;
+    margin-bottom: 11px;
+  }
+  .clip {
+    position: absolute;
+    top: -10px;
+    right: 145px;
+    height: 56px;
+    transform: rotate(-4deg);
+    filter: drop-shadow(1px 2px 1px #0002);
+  }
+  .before .letterhead {
+    text-align: right;
+  }
+  .line {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 24px;
+  }
+  .lines {
+    display: grid;
+    gap: 11px;
+  }
+  i {
+    height: 5px;
+    background: var(--border);
+    border-radius: 1px;
+    mask-image: repeating-linear-gradient(
+      90deg,
+      black 0 19px,
+      transparent 19px 23px,
+      black 23px 57px,
+      transparent 57px 61px,
+      black 61px 76px,
+      transparent 76px 80px,
+      black 80px 104px,
+      transparent 104px 108px,
+      black 108px 150px,
+      transparent 150px 154px
+    );
+  }
+  .lines i:nth-child(2) {
+    mask-position: 41px;
+  }
+  .lines i:nth-child(3) {
+    mask-position: 110px;
+  }
+  .lines i:nth-child(2) {
+    width: 95%;
+  }
+  .lines i:last-child {
+    width: 73%;
+  }
+  .before .lines i:last-child {
+    width: 91%;
+  }
+  .example {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 10px 0;
+    font-size: 16px;
+    letter-spacing: -0.012em;
+    line-height: 1.45;
+    color: var(--fg);
+  }
+  .example i {
+    flex: 1;
+  }
+  .before .example {
+    flex-direction: row-reverse;
+  }
+  .before .example span {
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+  }
+  .after .example span {
+    font: 500 14px/1.65 var(--mono);
+    color: var(--accent);
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    padding: 0 5px;
+    border-radius: 3px;
+  }
+  @media (max-width: 1199px) {
+    .bundle.before {
+      right: 82%;
+      transform: scale(0.84) rotate(-12deg);
+      transform-origin: top right;
+    }
+    .bundle.after {
+      left: 82%;
+      transform: scale(0.84) rotate(12deg);
+      transform-origin: top left;
+    }
+    .bundle,
+    .bundle.after {
+      top: 78px;
+    }
+  }
+  @media (max-width: 950px) {
+    .papers {
+      display: none;
+    }
+  }
+  @media (min-width: 951px) and (max-height: 820px) {
+    .bundle,
+    .bundle.after {
+      top: 55px;
+    }
+  }
+</style>

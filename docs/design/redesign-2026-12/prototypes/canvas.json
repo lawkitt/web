@@ -1,0 +1,239 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 5090,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "A · Workbench",
+      "w": 1360,
+      "x": 0,
+      "y": 0
+    },
+    "home-app.dc.html": {
+      "expand": "fill",
+      "h": 1220,
+      "page": "home",
+      "title": "E · Inside the app",
+      "w": 1360,
+      "x": 5760,
+      "y": 0
+    },
+    "home-boundary.dc.html": {
+      "expand": "fill",
+      "h": 1480,
+      "page": "home",
+      "title": "D · Boundary",
+      "w": 1360,
+      "x": 4320,
+      "y": 0
+    },
+    "home-record.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "page": "home",
+      "title": "C · On the record",
+      "w": 1360,
+      "x": 2880,
+      "y": 0
+    },
+    "home-redaction.dc.html": {
+      "expand": "fill",
+      "h": 1570,
+      "page": "home",
+      "title": "F · Redaction",
+      "w": 1360,
+      "x": 7200,
+      "y": 0
+    },
+    "home-replay.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "is_interactive": true,
+      "page": "home",
+      "title": "B · Replay",
+      "w": 1360,
+      "x": 1440,
+      "y": 0
+    },
+    "home-workbench.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "is_interactive": true,
+      "page": "home",
+      "title": "A · Workbench",
+      "w": 1360,
+      "x": 0,
+      "y": 0
+    },
+    "mdoc-app.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "E · Inside the app",
+      "w": 1360,
+      "x": 5760,
+      "y": 0
+    },
+    "mdoc-boundary.dc.html": {
+      "expand": "fill",
+      "h": 3700,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "D · Boundary",
+      "w": 1360,
+      "x": 4320,
+      "y": 0
+    },
+    "mdoc-download.dc.html": {
+      "expand": "fill",
+      "h": 2100,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "A · Workbench · Download",
+      "w": 1360,
+      "x": 0,
+      "y": 5250
+    },
+    "mdoc-record.dc.html": {
+      "expand": "fill",
+      "h": 3720,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "C · On the record",
+      "w": 1360,
+      "x": 2880,
+      "y": 0
+    },
+    "mdoc-redaction.dc.html": {
+      "expand": "fill",
+      "h": 4370,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "F · Redaction",
+      "w": 1360,
+      "x": 7200,
+      "y": 0
+    },
+    "mdoc-replay.dc.html": {
+      "expand": "fill",
+      "h": 3440,
+      "is_interactive": true,
+      "page": "mdoc",
+      "title": "B · Replay",
+      "w": 1360,
+      "x": 1440,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-20T00:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "mdoc",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "note-zkyinb",
+    "note-f0xj1g",
+    "note-fhdi71",
+    "note-kzeg6m",
+    "note-u82og2",
+    "note-21i8jo",
+    "note-sq7ck7",
+    "note-zki6r5"
+  ],
+  "notes": {
+    "note-21i8jo": {
+      "page": "home",
+      "size": 16,
+      "text": "D · Lawkitt home — The local/outside split is an unusually clear brand promise. Keep it as a concept: the orange boundary can animate only when something crosses. Below the hero, the strict two-column rhythm leaves too much dead space; break the grid selectively.",
+      "w": 240,
+      "x": 4746,
+      "y": 1873
+    },
+    "note-f0xj1g": {
+      "size": 16,
+      "text": "D · mdoc — Strongest new concept: the boundary makes privacy spatial, and With/Without changes the name count immediately. Keep the idea; bring this contrast into A. The long two-column split becomes empty and rigid below the hero; vary the rhythm and animate only the crossings.",
+      "w": 240,
+      "x": 4789,
+      "y": 3916
+    },
+    "note-fhdi71": {
+      "size": 16,
+      "text": "E · mdoc — The site-as-app conceit is memorable and the underlined names really toggle. But it reads like documentation before it sells the value; the two persistent rails crowd the central story. For AI did not visibly respond to repeated clicks in the full-window preview. Retain this as an interactive explainer, not the main landing page.",
+      "w": 240,
+      "x": 6353,
+      "y": 1224
+    },
+    "note-kzeg6m": {
+      "size": 16,
+      "text": "A · mdoc — The three-step live workbench is the right base: selection, AI view and restored reply are meaningful. Start over returned to Text but retained my unchecked Daniel (6 to replace, 1 kept). Reset all demo state or rename the action. The swaps feel instantaneous; borrow Scrawl's visible chapters, replay and paced causal handoff.",
+      "w": 240,
+      "x": -435,
+      "y": 629
+    },
+    "note-sq7ck7": {
+      "page": "home",
+      "size": 16,
+      "text": "F · Lawkitt home — The yellow editorial voice has real punch and the blacked-out versus renamed line teaches in an instant. Steal that comparison for A; make it interactive and stage the change, rather than adopting the entire highlighter skin by default.",
+      "w": 240,
+      "x": 7832,
+      "y": 1873
+    },
+    "note-u82og2": {
+      "page": "home",
+      "size": 16,
+      "text": "A · Lawkitt home — The names/aliases switch is a useful, immediate proof, but the hard cut feels static. Stage the substitutions and carry the causal round trip through to the mdoc demo; distinguish the two states with more than colour.",
+      "w": 240,
+      "x": 602,
+      "y": 1901
+    },
+    "note-zki6r5": {
+      "size": 16,
+      "text": "A · mdoc download — Platform cards are clear: the detected Mac, signing state, requirements and three next steps are easy to scan. Keep that practical hierarchy. The page feels very still; use a small purposeful hover/focus response, not a theatrical download animation. Preserve the Windows signing disclosure.",
+      "w": 240,
+      "x": 1702,
+      "y": 6059
+    },
+    "note-zkyinb": {
+      "size": 16,
+      "text": "F · mdoc — Keep the redaction/renaming comparison: it explains why aliases matter in one glance. The three-way question is persuasive; give the swap a brief, staged transition rather than a hard cut. Steal this teaching device for A, not necessarily the whole yellow editorial skin.",
+      "w": 240,
+      "x": 9016,
+      "y": 163
+    }
+  },
+  "order": [
+    "home-workbench.dc.html",
+    "home-replay.dc.html",
+    "home-record.dc.html",
+    "home-boundary.dc.html",
+    "home-app.dc.html",
+    "home-redaction.dc.html",
+    "Main.dc.html",
+    "mdoc-download.dc.html",
+    "mdoc-replay.dc.html",
+    "mdoc-record.dc.html",
+    "mdoc-boundary.dc.html",
+    "mdoc-app.dc.html",
+    "mdoc-redaction.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "mdoc",
+      "name": "mdoc page"
+    },
+    {
+      "id": "home",
+      "name": "Lawkitt home"
+    }
+  ],
+  "title": "Lawkitt and mdoc website prototypes"
+}

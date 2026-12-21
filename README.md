@@ -1,7 +1,7 @@
 # Lawkitt marketing catalog
 
 English-only, static Astro website for Lawkitt-developed free OSS legal utilities.
-T3's reviewed styling and Artcraft's catalog organization, starting with mdoc.
+The [Workbench design](docs/adr/0009-workbench.md) demonstrates mdoc with a fictional client letter.
 Live: **Cloudflare Workers Static Assets** at [lawkitt.com](https://lawkitt.com).
 Public source: [lawkitt/web](https://github.com/lawkitt/web).
 
@@ -66,28 +66,29 @@ and [custom domains](https://developers.cloudflare.com/workers/configuration/rou
 
 ## Content and release updates
 
-- `src/lib/catalog.ts`: typed catalog metadata, icon, screenshot, maturity,
-  installer availability, platform targets and source links.
+- `src/lib/catalog.ts`: app metadata, icon, release availability and source links.
 - `src/content/tools/mdoc.md`: mdoc FAQ, including limitations (served at `/mdoc/`).
 - `public/_redirects`: 301s from the old `/tools/mdoc/*` URLs.
 - `src/data/mdoc-releases.json`: manually maintained release manifest.
 - `src/lib/release-manifest.mjs`: validates dates, release ordering, installer
   targets, GitHub release URLs, duplicate entries and SHA-256 checksums at build time.
 - `src/lib/releases.ts`: typed access to the validated manifest.
-- `src/components/ToolCard.astro`: reusable app card.
+- `src/components/Workbench.astro` and `src/scripts/workbench.ts` implement the home and product demos.
+- `public/appearance.js` follows the system appearance and remembers an override on this device.
+- `src/components/Examples.astro` contains the privacy and alias comparisons.
+- `src/lib/letter.ts` holds fictional names. Keep them aligned with `public/letter-before-claim.docx`.
 - `videos/mdoc/`: mdoc explainer videos made with fframes (a separate Rust
   project, not part of the site build); see its README.
 - `src/layouts/Layout.astro`: shared navigation, metadata and footer.
-- `src/styles/global.css`: T3-inspired tokens and shared styles.
+- `src/styles/global.css`: shared mdoc light and dark palettes, system typography and layout.
 
 mdoc's latest public release is **v0.4.0**, published on 2026-12-01 and checked
-on 2026-12-11 (the first stable release was v0.1.0). The manifest lists only stable releases
+on 2026-12-20 (the first stable release was v0.1.0). The manifest lists only stable releases
 (ADR 0008), with installers for Apple Silicon Macs (`.dmg`) and Windows x64 (the
 NSIS `.exe`, which installs the Visual C++ runtime; the `.msi` is not listed).
 The macOS app is signed and notarized; the Windows installer is unsigned. Since
 2026-10-10 the pinned `lawkitt/anydoc` dependency is public, so source builds
 need no private access.
-Neither build targets nor maturity indicate installer availability.
 
 Before adding a release: verify it on the public mdoc repository, confirm every
 installer URL/platform/architecture, calculate its SHA-256, record the version,
@@ -99,17 +100,22 @@ packaging links. Re-run the checks and inspect the download page before publishi
 
 The social-card sources and technical exports are checked in. Regenerate the
 favicon, touch icon and social PNG/SVG cards from supplied brand assets with
-`npm run assets:brand` when branding changes. Product screenshots are optimized
-by Astro during the build. Capture provenance is in `docs/evidence/stage2/`.
+`npm run assets:brand` when branding changes. The document illustration in `src/components/Papers.astro` uses the same names and aliases as the demo.
 
 ## Checks and maintainability
 
-`npm run check` checks source formatting, Astro/types, six release tests, the
+`npm run check` checks source formatting, Astro/types, release tests, the
 production build and generated links/metadata. `npm run format` formats editable
 source. The installer render test builds a synthetic release in an isolated
 temporary directory; it never changes the real manifest or user preview.
 
-`.github/workflows/check.yml` runs these checks and validates the separate preview
+For the interactive checks, start `npm run dev` and run `npm run check:motion`
+with Chrome installed. This uses Playwright with a simulated clock and clipboard.
+To check WebKit, run `npx playwright-core install webkit` followed by
+`BROWSER=webkit npm run check:motion`. Set `PORT=8787` for the local Workers preview.
+The [handoff](docs/design/redesign-2026-12/README.md) lists the motion criteria.
+
+`.github/workflows/check.yml` runs the static checks and validates the separate preview
 build on pushes and pull requests. It uses read-only repository access and does
 not deploy. The workflow passed on GitHub for the initial publication of `main`.
 Deployments remain manual through `npm run deploy`; GitHub pushes only run checks.
@@ -119,7 +125,7 @@ Deployments remain manual through `npm run deploy`; GitHub pushes only run check
 The reviewed Stage 1 clone is preserved at Git tag `reference-clone-stage1`;
 its upstream pin, source hashes and QA captures remain in `docs/reference/`.
 Stage 2 decisions and implementation acceptance are in `docs/design/` and
-`docs/adr/`. Current verification: `docs/evidence/completion/verification.md`.
+`docs/adr/`. Original launch verification: `docs/evidence/completion/verification.md`.
 
 Website code: MIT (retained T3 copyright). mdoc: GPL-3.0-or-later.
 See LICENSE and NOTICE.md for source, asset and font attribution.

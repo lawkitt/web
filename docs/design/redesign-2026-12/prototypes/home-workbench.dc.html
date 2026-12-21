@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lawkitt home, direction A: Workbench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0b0d}
+a{color:#eceef1;text-decoration:none}a:hover{color:#9cc6ff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.nm{padding:1px 5px;border-radius:5px;transition:background .3s,color .3s}
+.nm.orig{background:rgba(232,176,74,.14);color:#f3cd84;box-shadow:inset 0 -1.5px #e8b04a}
+.nm.alias{background:rgba(90,162,255,.17);color:#a9cdff;font-family:'JetBrains Mono',monospace;font-size:.86em;box-shadow:inset 0 0 0 1px rgba(90,162,255,.5)}
+.nm.back{background:rgba(111,221,139,.15);color:#b9efcd;box-shadow:inset 0 -1.5px #6fdd8b}
+.nm.fx{transition:none}.nm.fx.fw{color:#7db6ff}.nm.fx.bk{color:#7fe39a}
+.rp{animation:rise .4s ease-out}
+.sg{border:3px solid transparent;background-clip:padding-box;min-height:44px;padding:0 12px;border-radius:10px;background-color:transparent;color:#a4abb5;font-weight:500;font-size:14px}
+.sg:hover{color:#ffffff}
+.sg.on{background-color:#2b3038;color:#ffffff;font-weight:600}
+a,button,summary{transition:background-color .16s,color .16s,box-shadow .16s,filter .16s,transform .16s}
+.nl{border-radius:999px}
+.nl:hover{background:rgba(255,255,255,.08);filter:brightness(1.28)}
+.cta:hover,.act:hover{filter:brightness(1.09)}
+.bp:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 10px 26px rgba(90,162,255,.26)}
+.bs:hover{filter:brightness(1.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+.gb:hover{filter:brightness(1.4)}
+.ul:hover,.ulb:hover,.ftl:hover{filter:brightness(1.35)}
+.ftl:hover{text-decoration:underline;text-underline-offset:4px}
+.bp:active,.bs:active,.cta:active,.act:active,.gb:active{transform:scale(.98);box-shadow:none}
+.bp:focus-visible,.cta:focus-visible,.act:focus-visible{outline-color:#ffffff}
+.ulb{display:inline-block;padding:12px 0;font-weight:600;text-decoration:underline;text-decoration-color:#5aa2ff;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.ftl{display:inline-block;padding:12px 0}
+summary{border-radius:6px}summary:hover{color:#ffffff}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #0a0b0d; color: #eceef1; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(255,255,255,.035) 39px 40px); background-size: 100% 560px; background-repeat: no-repeat">
+
+<nav aria-label="Site" style="display: flex; justify-content: center; padding: 20px 16px 0">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px 4px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 28px; background: rgba(17,19,23,.9)">
+    <a href="#" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; padding-right: 10px">
+      <svg viewBox="0 0 954 256" style="height: 19px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nl" style="padding: 10px 12px; color: #c9ced6">mdoc</a>
+    <a href="#why" class="nl" style="padding: 10px 12px; color: #c9ced6">What we build</a>
+    <a href="https://github.com/lawkitt" class="nl" style="padding: 10px 12px; color: #c9ced6">GitHub</a>
+    <a class="cta" href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #eceef1; color: #0a0b0d; font-weight: 600">Get mdoc</a>
+  </div>
+</nav>
+
+<header style="max-width: 860px; margin: 0 auto; padding: 80px 24px 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; animation: rise .6s ease-out">
+  <h1 style="margin: 0; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance">Free, open-source tools for legal work.</h1>
+  <p style="margin: 0; max-width: 600px; font-size: 19px; color: #a4abb5; text-wrap: pretty">Lawyers already work with AI assistants. We build the utilities around them, in the open, and they run on your own computer.</p>
+</header>
+
+<section aria-label="Tools" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(255,255,255,.11); border-radius: 18px; background: #0f1114; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5)">
+    <div style="flex: 1 1 380px; min-width: 0; padding: clamp(24px, 4vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+      <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8b93a0">Document preparation</p>
+      <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1"><img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 52px; height: 52px; border-radius: 13px">mdoc</p>
+      <h2 style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500">Use AI on client documents without sending client names.</h2>
+      <p style="margin: 0; color: #a4abb5">Open PDFs, scans and Word files, replace client names with aliases, and paste the text into any AI chat. mdoc restores the real names in the reply.</p>
+      <p class="mono" style="margin: 0; font-size: 13px; color: #c9ced6; display: flex; flex-wrap: wrap; gap: 6px 16px"><span>0.4.0 · stable</span><span>macOS (Apple silicon), Windows</span><span>GPL-3.0-or-later</span></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+        <a class="bp" href="Main.dc.html" style="padding: 13px 22px; border-radius: 12px; background: #5aa2ff; color: #06101f; font-weight: 600">Get mdoc</a>
+        <a class="bs" href="https://github.com/lawkitt/mdoc" style="padding: 13px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); font-weight: 500">View source</a>
+      </div>
+    </div>
+    <div style="flex: 1.2 1 420px; min-width: 0; border-left: 1px solid rgba(255,255,255,.08); background: #0c0e11; padding: clamp(24px, 4vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px">
+        <span class="mono" style="font-size: 13px; color: #a4abb5">{{ label }}</span>
+        <div role="group" aria-label="Step of the round trip" style="display: flex; border-radius: 12px; background: #16191e; border: 1px solid rgba(255,255,255,.1)">
+          <button class="sg {{ on.a }}" aria-pressed="{{ is.a }}" onClick="{{ go.a }}">Letter</button>
+          <button class="sg {{ on.b }}" aria-pressed="{{ is.b }}" onClick="{{ go.b }}">For AI</button>
+          <button class="sg {{ on.c }}" aria-pressed="{{ is.c }}" onClick="{{ go.c }}">Answer</button>
+        </div>
+      </div>
+      <sc-if value="{{ isLetter }}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0; font-size: 19px; line-height: 1.8; color: #d6dae0; min-height: 172px">We act for <span class="nm {{ c.o2 }}">{{ n.o2 }}</span> in connection with the haulage agreement between our client and <span class="nm {{ c.o1 }}">{{ n.o1 }}</span>. Our client’s quality manager, <span class="nm {{ c.p2 }}">{{ n.p2 }}</span>, rejected the load on arrival.</p>
+      </sc-if>
+      <sc-if value="{{ isAnswer }}" hint-placeholder-val="{{ false }}">
+        <p class="rp" style="margin: 0; font-size: 19px; line-height: 1.8; color: #d6dae0; min-height: 172px"><span class="nm {{ c.o2 }}">{{ n.o2 }}</span> is claiming from <span class="nm {{ c.o1 }}">{{ n.o1 }}</span>. The strongest evidence is the same-day record made by <span class="nm {{ c.p2 }}">{{ n.p2 }}</span>, who rejected the load.</p>
+      </sc-if>
+      <p style="margin: 0; font-size: 15px; color: #c9ced6; min-height: 24px">{{ caption }}</p>
+      <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; font-size: 13px; color: #8b93a0"><span>Fictional letter and reply.</span><a class="ulb" href="Main.dc.html" style="font-size: 14px">Try the round trip yourself</a></p>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 24px; border: 1px dashed rgba(255,255,255,.16); border-radius: 18px; color: #a4abb5">
+    <span>One tool so far. What comes next is decided in the open.</span>
+    <a class="ulb" href="https://github.com/lawkitt">Follow Lawkitt on GitHub</a>
+  </div>
+</section>
+
+<section id="why" style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; gap: 36px">
+  <h2 style="margin: 0; max-width: 640px; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Open tools for AI-native lawyers.</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+    <div style="padding: 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 13px; color: #8b93a0">01</span><h3 style="margin: 0; font-size: 20px; font-weight: 600">Made for working with AI</h3><p style="margin: 0; color: #a4abb5">Our tools prepare your work for the assistants you already use, such as ChatGPT or Claude. They don’t replace them.</p></div>
+    <div style="padding: 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 13px; color: #8b93a0">02</span><h3 style="margin: 0; font-size: 20px; font-weight: 600">Confidential by design</h3><p style="margin: 0; color: #a4abb5">mdoc runs on your computer. Nothing leaves it until you copy text out yourself, and what you copy carries aliases, not names.</p></div>
+    <div style="padding: 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 13px; color: #8b93a0">03</span><h3 style="margin: 0; font-size: 20px; font-weight: 600">Free and open source</h3><p style="margin: 0; color: #a4abb5">No subscription and no account. The code is public: check it, report an issue or contribute on GitHub.</p></div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #a4abb5">
+    <span>Lawkitt. Free, open-source tools for legal work.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://github.com/lawkitt" class="ftl" style="color: #c9ced6">GitHub</a><a href="https://www.linkedin.com/company/lawkitt" class="ftl" style="color: #c9ced6">LinkedIn</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1640}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.mq = mq;
+    this.onMq = () => {
+      if (mq.matches) { this.halt(); this.setState({ i: 3 }); }
+      else if (!(this.state || {}).manual) this.sched(1500);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', this.onMq);
+    if (!mq.matches) this.sched(2400);
+  }
+  componentWillUnmount() {
+    this.halt();
+    clearTimeout(this._fxT); this._fxT = null;
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+  names() { return { o2: 'Brightwater Foods Ltd', o1: 'Northgate Logistics Ltd', p2: 'Priya Raman' }; }
+  aliases() { return { o2: 'ORG_2', o1: 'ORG_1', p2: 'PERSON_2' }; }
+  // One changed name: a bar wipes over the old wording, then the new wording comes out of it.
+  mix(from, to, p, fromMono) {
+    // The bar glyph is twice as wide in the text face as in the alias face, so it counts double there.
+    const B = '\u2588';
+    const wa = fromMono ? 1 : 0.5, wb = fromMono ? 0.5 : 1;
+    if (p < 0.42) {
+      const k = Math.max(1, Math.ceil((p / 0.42) * from.length));
+      return B.repeat(Math.max(1, Math.round(k * wa))) + from.slice(k);
+    }
+    const q = (p - 0.42) / 0.58;
+    const len = from.length + (to.length - from.length) * q;
+    const k = Math.min(to.length, Math.floor(q * (to.length + 1)));
+    return to.slice(0, k) + B.repeat(Math.max(0, Math.round((len - k) * wb)));
+  }
+  fx(key, from, to, back) {
+    this._fx = this._fx || {};
+    this._fx[key] = { from, to, t0: Date.now(), dur: 480, back };
+    if (!this._fxT) this._fxT = setTimeout(() => this.pump(), 16);
+  }
+  pump() {
+    const now = Date.now();
+    const fxs = this._fx || {};
+    let live = false;
+    Object.keys(fxs).forEach((k) => { if (now >= fxs[k].t0 + fxs[k].dur) delete fxs[k]; else live = true; });
+    this._fxT = live ? setTimeout(() => this.pump(), 32) : null;
+    this.setState({ f: now });
+  }
+  halt() { clearTimeout(this._t); this._t = null; }
+  sched(ms) { this.halt(); this._t = setTimeout(() => this.tick(), ms); }
+  tick() {
+    const st = this.state || {};
+    const step = st.step || 0;
+    const i = st.i === undefined ? 3 : st.i;
+    this._t = null;
+    if (this.mq && this.mq.matches) return;
+    if (step > 0 && i < 3) {
+      const id = ['o2', 'o1', 'p2'][i];
+      if (step === 1) this.fx(id, this.names()[id], this.aliases()[id], false);
+      else this.fx(id, this.aliases()[id], this.names()[id], true);
+      this.setState({ i: i + 1 });
+      if (i + 1 < 3) this.sched(340);
+      else if (!st.manual) this.sched(step === 1 ? 2300 : 3200);
+      return;
+    }
+    if (st.manual) return;
+    const next = (step + 1) % 3;
+    this.setState({ step: next, i: next === 0 ? 3 : 0 });
+    this.sched(next === 0 ? 2400 : next === 1 ? 450 : 1200);
+  }
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 0;
+    const i = st.i === undefined ? 3 : st.i;
+    const names = this.names();
+    const alias = this.aliases();
+    const now = Date.now();
+    const fxs = this._fx || {};
+    const n = {}, c = {};
+    ['o2', 'o1', 'p2'].forEach((id, k) => {
+      const done = k < i;
+      if (step === 0) { n[id] = names[id]; c[id] = 'orig'; }
+      else if (step === 1) { n[id] = done ? alias[id] : names[id]; c[id] = done ? 'alias' : 'orig'; }
+      else { n[id] = done ? names[id] : alias[id]; c[id] = done ? 'back' : 'alias'; }
+      const e = fxs[id];
+      const p = e ? (now - e.t0) / e.dur : 1;
+      if (p > 0 && p < 1) {
+        n[id] = this.mix(e.from, e.to, p, e.back);
+        c[id] = (p < 0.42 ? (e.back ? 'alias' : 'orig') : c[id]) + ' fx ' + (e.back ? 'bk' : 'fw');
+      }
+    });
+    const go = (k) => () => {
+      const calm = !!(this.mq && this.mq.matches);
+      this.halt();
+      this.setState({ step: k, i: k === 0 || calm ? 3 : 0, manual: true });
+      if (k > 0 && !calm) this.sched(k === 1 ? 350 : 900);
+    };
+    const captions = [
+      '3 client names in the text.',
+      i < 3 ? 'mdoc is replacing the names.' : '0 names. The AI can still follow who did what.',
+      i < 3 ? 'The AI answers in aliases.' : 'Real names restored, on your computer.'
+    ];
+    return {
+      n, c,
+      isLetter: step < 2, isAnswer: step === 2,
+      label: ['1 of 3 · What you read', '2 of 3 · What the AI reads', '3 of 3 · What you get back'][step],
+      caption: captions[step],
+      on: { a: step === 0 ? 'on' : '', b: step === 1 ? 'on' : '', c: step === 2 ? 'on' : '' },
+      is: { a: step === 0, b: step === 1, c: step === 2 },
+      go: { a: go(0), b: go(1), c: go(2) }
+    };
+  }
+}
+</script>
+</body>
+</html>

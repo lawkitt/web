@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype viewer</title>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Local viewer for the prototype files in prototypes/. It is a stand-in for the
+// design canvas they were made on: it fills the {{ holes }}, runs <sc-if> and
+// <sc-for>, and keeps elements in place between updates (as the canvas does),
+// so CSS animations and transitions behave the same way.
+// Serve this folder over http and open preview.html?f=Main.dc.html
+(async () => {
+  const file = new URLSearchParams(location.search).get('f');
+  const root = document.getElementById('root');
+  if (!file) {
+    const names = ['Main', 'mdoc-download', 'home-workbench', 'mdoc-replay', 'home-replay', 'mdoc-record', 'home-record',
+      'mdoc-boundary', 'home-boundary', 'mdoc-app', 'home-app', 'mdoc-redaction', 'home-redaction'];
+    root.innerHTML = '<ul style="font:16px/2 system-ui;padding:32px">' +
+      names.map((n) => '<li><a href="?f=' + n + '.dc.html">' + n + '.dc.html</a></li>').join('') + '</ul>';
+    return;
+  }
+  const ICON = '/_blob/8c5a18070a04b405682dce7c72a81cee';
+  const src = await (await fetch('prototypes/' + file)).text();
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  document.title = doc.title || file;
+  const tpl = doc.querySelector('x-dc');
+  const helmet = tpl.querySelector('helmet');
+  for (const el of [...helmet.children]) {
+    const copy = document.createElement(el.tagName);
+    for (const a of el.attributes) copy.setAttribute(a.name, a.value);
+    copy.textContent = el.textContent.replaceAll(ICON, 'mdoc-icon.svg');
+    document.head.appendChild(copy);
+  }
+  helmet.remove();
+
+  const code = doc.querySelector('script[data-dc-script]').textContent;
+  class DCLogic {
+    constructor() { this.props = {}; this.state = null; }
+    setState(p) { this.state = Object.assign({}, this.state, p); render(); }
+    forceUpdate() { render(); }
+  }
+  const Component = new Function('DCLogic', code + '; return Component;')(DCLogic);
+  const inst = new Component();
+
+  const look = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  };
+  const whole = /^\s*\{\{([^}]+)\}\}\s*$/;
+  const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return v == null ? '' : v; });
+  const ids = new WeakMap();
+  let nextId = 0;
+  const idOf = (node) => { if (!ids.has(node)) ids.set(node, ++nextId); return ids.get(node); };
+
+  // Builds a fresh tree; every node carries a key made of its template node and its place in any loop.
+  function build(node, scope, out, loop) {
+    const key = loop + ':' + idOf(node);
+    if (node.nodeType === 3) { const t = document.createTextNode(fill(node.nodeValue, scope)); t.__k = key; out.appendChild(t); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-if') {
+      const m = whole.exec(node.getAttribute('value'));
+      if (look(scope, m[1])) node.childNodes.forEach((c) => build(c, scope, out, loop));
+      return;
+    }
+    if (tag === 'sc-for') {
+      const m = whole.exec(node.getAttribute('list'));
+      const as = node.getAttribute('as');
+      (look(scope, m[1]) || []).forEach((item, i) => {
+        const inner = Object.assign({}, scope, { [as]: item, $index: i });
+        node.childNodes.forEach((c) => build(c, inner, out, loop + '/' + i));
+      });
+      return;
+    }
+    const el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+    el.__k = key;
+    el.__h = {};
+    for (const a of node.attributes) {
+      const m = whole.exec(a.value);
+      if (/^on[A-Z]/.test(a.name) || /^on(click|change)$/i.test(a.name)) {
+        const fn = m && look(scope, m[1]);
+        const ev = a.name.slice(2).toLowerCase() === 'change' ? 'input' : a.name.slice(2).toLowerCase();
+        if (fn) { el.__h[ev] = fn; el.addEventListener(ev, (e) => el.__h[ev] && el.__h[ev](e)); }
+        continue;
+      }
+      let v = m ? look(scope, m[1]) : fill(a.value, scope);
+      if (a.name === 'src' && String(v) === ICON) v = 'mdoc-icon.svg';
+      if (v === false && !a.name.startsWith('aria-')) continue;
+      el.setAttribute(a.name, v);
+    }
+    node.childNodes.forEach((c) => build(c, scope, el, loop));
+    out.appendChild(el);
+  }
+
+  // Moves the fresh tree's values onto the elements already on the page.
+  function sync(oldP, newP) {
+    let cur = oldP.firstChild;
+    for (const b of [...newP.childNodes]) {
+      let a = cur;
+      while (a && a.__k !== b.__k) a = a.nextSibling;
+      if (!a) { oldP.insertBefore(b, cur); continue; }
+      while (cur !== a) { const nx = cur.nextSibling; cur.remove(); cur = nx; }
+      cur = a.nextSibling;
+      if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; continue; }
+      for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && !(at.name === 'open' && a.tagName === 'DETAILS')) a.removeAttribute(at.name);
+      for (const at of b.attributes) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+      for (const ev of Object.keys(b.__h)) if (!a.__h[ev]) a.addEventListener(ev, (e) => a.__h[ev] && a.__h[ev](e));
+      a.__h = b.__h;
+      sync(a, b);
+    }
+    while (cur) { const nx = cur.nextSibling; cur.remove(); cur = nx; }
+  }
+
+  function render() {
+    const frag = document.createDocumentFragment();
+    const vals = inst.renderVals();
+    tpl.childNodes.forEach((c) => build(c, vals, frag, ''));
+    sync(root, frag);
+  }
+  window.__inst = inst;
+  render();
+  if (inst.componentDidMount) inst.componentDidMount();
+})();
+</script>
+</body>
+</html>

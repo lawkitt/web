@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lawkitt home, direction C: On the record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f5f7}
+a{color:#15181d;text-decoration:underline;text-decoration-color:#9aa3b0;text-underline-offset:4px}a:hover{color:#1a4fb8;text-decoration-color:#1a4fb8}
+:focus-visible{outline:2px solid #1a4fb8;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.nm{padding:1px 4px;border-radius:4px}
+.nm.orig{background:#fff1cf;color:#4d3300;box-shadow:inset 0 -2px #c98a00}
+.nm.alias{background:#e1eaff;color:#1a4fb8;font-family:'JetBrains Mono',monospace;font-size:.82em}
+.num{flex:0 0 150px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#5d6573}
+.num b{font-size:15px;font-weight:500;color:#15181d}
+.clause{display:flex;flex-wrap:wrap;gap:20px 40px;padding:56px 0;border-top:1px solid #d5dae1}
+.body{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h2{margin:0;font-size:32px;line-height:1.12;letter-spacing:-0.03em;font-weight:500}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="background: #f4f5f7; color: #15181d; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<nav aria-label="Site" style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+  <a href="#" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px">
+    <svg viewBox="0 0 954 256" style="height: 22px; width: auto" aria-hidden="true"><path fill="#15181d" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg>
+  </a>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16px">
+    <a href="mdoc-record.dc.html" style="padding: 10px 10px; text-decoration: none; color: #4a5260">mdoc</a>
+    <a href="#undertakings" style="padding: 10px 10px; text-decoration: none; color: #4a5260">Undertakings</a>
+    <a href="https://github.com/lawkitt" style="padding: 10px 10px; text-decoration: none; color: #4a5260">GitHub</a>
+    <a href="mdoc-record.dc.html" style="padding: 10px 18px; border-radius: 999px; background: #15181d; color: #ffffff; text-decoration: none; font-weight: 500">Get mdoc</a>
+  </div>
+</nav>
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; animation: rise .5s ease-out">
+  <h1 style="margin: 0; max-width: 900px; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance">Free, open-source tools for legal work.</h1>
+  <p style="margin: 0; max-width: 620px; font-size: 20px; color: #4a5260; text-wrap: pretty">Lawyers already work with AI assistants. We build the utilities around them, and we say plainly what each one does and does not do.</p>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px">
+  <section class="clause">
+    <div class="num"><b>Schedule 1</b><span>The tools</span></div>
+    <div class="body">
+      <div style="display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start">
+        <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1"><img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 50px; height: 50px; border-radius: 12px">mdoc</p>
+          <h2 style="font-size: 26px">Use AI on client documents without sending client names.</h2>
+          <p style="margin: 0; color: #4a5260">Open PDFs, scans and Word files, replace client names with aliases, and paste the text into any AI chat. mdoc restores the real names in the reply. Everything runs on your Mac or PC.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+            <a href="mdoc-record.dc.html" style="padding: 13px 22px; border-radius: 999px; background: #15181d; color: #ffffff; text-decoration: none; font-weight: 600">Read about mdoc</a>
+            <a href="https://github.com/lawkitt/mdoc" style="padding: 13px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #15181d; text-decoration: none; font-weight: 600">View source</a>
+          </div>
+        </div>
+        <div style="flex: 1.1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="padding: clamp(22px, 3vw, 34px); background: #ffffff; border-radius: 4px; box-shadow: 0 1px 0 #cfd4db, 0 20px 50px rgba(21,24,29,.09); font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.75; display: flex; flex-direction: column; gap: 18px">
+            <p style="margin: 0"><span class="mono" style="display: block; margin-bottom: 4px; font-size: 12px; color: #5d6573">YOU READ</span>Our client’s quality manager, <span class="nm orig">Priya Raman</span>, rejected the load from <span class="nm orig">Northgate Logistics Ltd</span> on arrival.</p>
+            <p style="margin: 0; padding-top: 18px; border-top: 1px solid #d5dae1"><span class="mono" style="display: block; margin-bottom: 4px; font-size: 12px; color: #5d6573">THE AI READS</span>Our client’s quality manager, <span class="nm alias">PERSON_2</span>, rejected the load from <span class="nm alias">ORG_1</span> on arrival.</p>
+          </div>
+          <dl class="mono" style="margin: 0; font-size: 13px; color: #4a5260; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px"><dt>Version</dt><dd style="margin: 0; color: #15181d">0.4.0, stable, 1 December 2026</dd><dt>Runs on</dt><dd style="margin: 0; color: #15181d">macOS (Apple silicon), Windows</dd><dt>License</dt><dd style="margin: 0; color: #15181d">GPL-3.0-or-later</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="undertakings" class="clause" style="padding-bottom: 88px">
+    <div class="num"><b>Undertakings</b><span>What we hold ourselves to</span></div>
+    <div class="body">
+      <h2>Three things every Lawkitt tool keeps to.</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+        <li style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 20px 0; border-top: 1px solid #d5dae1"><span class="mono" style="flex: 0 0 40px; font-size: 14px; color: #5d6573; padding-top: 3px">1.</span><strong style="flex: 0 0 240px; font-weight: 600; font-size: 19px">Made for working with AI</strong><span style="flex: 1 1 340px; color: #4a5260">Our tools prepare your work for the assistants you already use, such as ChatGPT or Claude. They don’t replace them.</span></li>
+        <li style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 20px 0; border-top: 1px solid #d5dae1"><span class="mono" style="flex: 0 0 40px; font-size: 14px; color: #5d6573; padding-top: 3px">2.</span><strong style="flex: 0 0 240px; font-weight: 600; font-size: 19px">Confidential by design</strong><span style="flex: 1 1 340px; color: #4a5260">mdoc runs on your computer. Nothing leaves it until you copy text out yourself, and what you copy carries aliases, not names.</span></li>
+        <li style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 20px 0; border-top: 1px solid #d5dae1; border-bottom: 1px solid #d5dae1"><span class="mono" style="flex: 0 0 40px; font-size: 14px; color: #5d6573; padding-top: 3px">3.</span><strong style="flex: 0 0 240px; font-weight: 600; font-size: 19px">Free and open source</strong><span style="flex: 1 1 340px; color: #4a5260">No subscription and no account. The code is public: check it, report an issue or contribute on GitHub.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top: 1px solid #d5dae1; background: #eceef1">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px; color: #4a5260">
+    <span>Lawkitt. Free, open-source tools for legal work.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://github.com/lawkitt">GitHub</a><a href="https://www.linkedin.com/company/lawkitt">LinkedIn</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

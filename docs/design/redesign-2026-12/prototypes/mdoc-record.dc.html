@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc page, direction C: On the record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f5f7}
+a{color:#15181d;text-decoration:underline;text-decoration-color:#9aa3b0;text-underline-offset:4px}a:hover{color:#1a4fb8;text-decoration-color:#1a4fb8}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1a4fb8;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.nm{padding:1px 4px;border-radius:4px;transition:background .25s,color .25s}
+.nm.orig{background:#fff1cf;color:#4d3300;box-shadow:inset 0 -2px #c98a00}
+.nm.alias{background:#e1eaff;color:#1a4fb8;font-family:'JetBrains Mono',monospace;font-size:.82em}
+.sw{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#4a5260;font-weight:500;font-size:16px}
+.sw.on{background:#15181d;color:#ffffff}
+.num{flex:0 0 150px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#5d6573}
+.num b{font-size:15px;font-weight:500;color:#15181d}
+.clause{display:flex;flex-wrap:wrap;gap:20px 40px;padding:56px 0;border-top:1px solid #d5dae1}
+.body{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h2{margin:0;font-size:32px;line-height:1.12;letter-spacing:-0.03em;font-weight:500}
+details{border-bottom:1px solid #d5dae1}summary{cursor:pointer;padding:16px 0;min-height:24px;font-weight:500;font-size:17px}
+details p{margin:0 0 18px;color:#4a5260;max-width:720px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #f4f5f7; color: #15181d; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<nav aria-label="Site" style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+  <a href="#" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px">
+    <svg viewBox="0 0 954 256" style="height: 22px; width: auto" aria-hidden="true"><path fill="#15181d" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg>
+  </a>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16px">
+    <a href="#c1" style="padding: 10px 10px; text-decoration: none; color: #4a5260">How it works</a>
+    <a href="#c3" style="padding: 10px 10px; text-decoration: none; color: #4a5260">Limits</a>
+    <a href="#c4" style="padding: 10px 10px; text-decoration: none; color: #4a5260">Questions</a>
+    <a href="https://github.com/lawkitt/mdoc" style="padding: 10px 10px; text-decoration: none; color: #4a5260">Source</a>
+    <a href="#c5" style="padding: 10px 18px; border-radius: 999px; background: #15181d; color: #ffffff; text-decoration: none; font-weight: 500">Download</a>
+  </div>
+</nav>
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; animation: rise .5s ease-out">
+  <p class="mono" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: #4a5260"><img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 28px; height: 28px; border-radius: 7px">mdoc · version 0.4.0 · free and open source</p>
+  <h1 style="margin: 0; max-width: 900px; font-size: clamp(38px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance">Use AI on client documents without sending client names.</h1>
+  <p style="margin: 0; max-width: 640px; font-size: 20px; color: #4a5260; text-wrap: pretty">mdoc swaps names for aliases before you paste into ChatGPT or Claude, and restores them in the reply. It runs on your Mac or PC, and nothing is uploaded.</p>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px">
+    <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg" style="padding: 14px 24px; border-radius: 999px; background: #15181d; color: #ffffff; text-decoration: none; font-weight: 600">Download for macOS</a>
+    <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe" style="padding: 14px 24px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #15181d; text-decoration: none; font-weight: 600">Windows installer</a>
+    <span style="font-size: 15px; color: #5d6573">Apple silicon and Windows x64 · no account</span>
+  </div>
+</header>
+
+<section aria-label="The same letter, as you read it and as the AI reads it" style="max-width: 1120px; margin: 0 auto; padding: 8px 24px 80px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+    <div style="display: flex; padding: 4px; border-radius: 999px; background: #e4e7ec">
+      <button class="sw {{ sw.you }}" aria-pressed="{{ isYou }}" onClick="{{ setYou }}">What you read</button>
+      <button class="sw {{ sw.ai }}" aria-pressed="{{ isAi }}" onClick="{{ setAi }}">What the AI reads</button>
+    </div>
+    <p style="margin: 0; font-size: 16px; color: #4a5260">One switch, the whole product. Try it.</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+    <article style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(28px, 5vw, 64px); background: #ffffff; border-radius: 4px; box-shadow: 0 1px 0 #cfd4db, 0 24px 60px rgba(21,24,29,.1); font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.7; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em"><span class="nm {{ c }}">{{ n.o5 }}</span></p>
+      <p style="margin: 0; color: #3a414d">Solicitors, <span class="nm {{ c }}">{{ n.a1 }}</span><br>Our ref: MC/2026/0417 · 3 November 2026</p>
+      <p style="margin: 0"><span class="nm {{ c }}">{{ n.p1 }}</span>, Head of Legal, <span class="nm {{ c }}">{{ n.o1 }}</span>. By email: <span class="nm {{ c }}">{{ n.e1 }}</span></p>
+      <p style="margin: 8px 0 0; font-size: 22px; font-weight: 600">Letter before claim</p>
+      <p style="margin: 0">We act for <span class="nm {{ c }}">{{ n.o2 }}</span> in connection with the haulage agreement dated 12 March 2026 between our client and <span class="nm {{ c }}">{{ n.o1 }}</span> (the “Agreement”).</p>
+      <p style="margin: 0">On 22 September 2026 a refrigerated consignment was delivered two days late and at an unsafe temperature. Our client’s quality manager, <span class="nm {{ c }}">{{ n.p2 }}</span>, rejected the load on arrival.</p>
+      <p style="margin: 0">Our client therefore claims £22,575.50, together with interest under the Late Payment of Commercial Debts (Interest) Act 1998.</p>
+    </article>
+    <aside style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 12px">
+      <p class="mono" style="margin: 0; font-size: 13px; color: #5d6573">{{ sideLabel }}</p>
+      <p style="margin: 0; font-size: 44px; line-height: 1; letter-spacing: -0.03em; font-weight: 500">{{ sideBig }}</p>
+      <p style="margin: 0; color: #4a5260">{{ sideText }}</p>
+      <p style="margin: 0; padding-top: 16px; border-top: 1px solid #d5dae1; font-size: 15px; color: #4a5260">{{ sideNote }}</p>
+      <p style="margin: 0; font-size: 14px; color: #5d6573">Fictional letter.</p>
+    </aside>
+  </div>
+</section>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px">
+
+  <section id="c1" class="clause">
+    <div class="num"><b>§ 1</b><span>The round trip</span></div>
+    <div class="body">
+      <h2>Four steps, all of them on your computer.</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 28px 32px">
+        <li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 2px solid #15181d"><span class="mono" style="font-size: 13px; color: #5d6573">1.1</span><strong style="font-size: 19px; font-weight: 600">Find</strong><span style="color: #4a5260; font-size: 16px">Open a PDF, a scan or a Word file. mdoc proposes the people, companies, emails, phone numbers, addresses and bank details.</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 2px solid #15181d"><span class="mono" style="font-size: 13px; color: #5d6573">1.2</span><strong style="font-size: 19px; font-weight: 600">Fix</strong><span style="color: #4a5260; font-size: 16px">Review every proposal. Untick what should stay and add anything detection missed.</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 2px solid #15181d"><span class="mono" style="font-size: 13px; color: #5d6573">1.3</span><strong style="font-size: 19px; font-weight: 600">Share</strong><span style="color: #4a5260; font-size: 16px">Copy for AI puts the text on your clipboard as Markdown, with aliases such as PERSON_1 in place of names.</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 2px solid #15181d"><span class="mono" style="font-size: 13px; color: #5d6573">1.4</span><strong style="font-size: 19px; font-weight: 600">Restore</strong><span style="color: #4a5260; font-size: 16px">Paste the AI’s answer back. The real names return in a new tab; an alias mdoc does not know is highlighted, not guessed.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="c2" class="clause">
+    <div class="num"><b>§ 2</b><span>Confidentiality</span></div>
+    <div class="body">
+      <h2>What stays on your computer.</h2>
+      <dl style="margin: 0; display: flex; flex-direction: column">
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 16px 0; border-top: 1px solid #d5dae1"><dt style="flex: 0 0 200px; font-weight: 600">Your documents</dt><dd style="flex: 1 1 360px; margin: 0; color: #4a5260">Never uploaded. Opening, converting, reading scans and replacing names all run locally, and your original file is never changed.</dd></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 16px 0; border-top: 1px solid #d5dae1"><dt style="flex: 0 0 200px; font-weight: 600">Who is who</dt><dd style="flex: 1 1 360px; margin: 0; color: #4a5260">The list that links each alias to a real name is stored encrypted, its key held by the macOS keychain or Windows data protection.</dd></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 16px 0; border-top: 1px solid #d5dae1"><dt style="flex: 0 0 200px; font-weight: 600">The internet</dt><dd style="flex: 1 1 360px; margin: 0; color: #4a5260">Used for a one-time model download that you approve, and for an anonymous update check that you can turn off. After that mdoc works offline.</dd></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 16px 0; border-top: 1px solid #d5dae1; border-bottom: 1px solid #d5dae1"><dt style="flex: 0 0 200px; font-weight: 600">Your text</dt><dd style="flex: 1 1 360px; margin: 0; color: #4a5260">Reaches an AI tool only when you paste it there yourself. That tool’s own data terms then apply.</dd></div>
+      </dl>
+      <p style="margin: 0; font-size: 16px"><a href="https://github.com/lawkitt/mdoc/blob/main/docs/privacy.md">Read the full privacy and network note</a></p>
+    </div>
+  </section>
+
+  <section id="c3" class="clause">
+    <div class="num"><b>§ 3</b><span>Limits</span></div>
+    <div class="body">
+      <h2>What mdoc does not promise.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px 48px">
+        <p style="margin: 0"><strong style="display: block; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">about 84%</strong><span style="color: #4a5260">of identifying details were found in our tests on synthetic English legal documents. Russian text is detected less reliably. The rest is yours to catch in review.</span></p>
+        <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px; color: #4a5260">
+          <li>Dates, amounts and context are not replaced, and may still identify the parties.</li>
+          <li>Text and structure are kept, not the page layout. Embedded images are not carried over.</li>
+          <li>Handwriting is not read, and recognition can misread a character: check figures and names.</li>
+          <li>Pseudonymization helps you prepare a document. It does not make it anonymous.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="c4" class="clause">
+    <div class="num"><b>§ 4</b><span>Questions lawyers ask</span></div>
+    <div class="body" style="gap: 8px">
+      <h2 style="margin-bottom: 12px">Answered plainly.</h2>
+      <details><summary>Is it really free?</summary><p>Yes. mdoc is free and open-source software under the GPL-3.0-or-later license. Its code is public on GitHub. There is no account and no subscription.</p></details>
+      <details><summary>Which documents can I open?</summary><p>PDF, including scanned PDFs, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV, as well as Markdown and plain text. The original sits beside the text for PDF and Word files.</p></details>
+      <details><summary>How well does it read scans?</summary><p>Scanned PDF pages are recognized locally in English, or in English and Russian, at about 40 pages a minute on a MacBook Air (M4). Clean, printed scans work best.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>Macs with Apple silicon (M1 or later) and Windows PCs (x64). mdoc tells you when a newer version is out, and on a Mac it can download and install it for you.</p></details>
+    </div>
+  </section>
+
+  <section id="c5" class="clause" style="padding-bottom: 88px">
+    <div class="num"><b>§ 5</b><span>Get mdoc</span></div>
+    <div class="body">
+      <h2>Start with one document you know well.</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg" style="padding: 14px 24px; border-radius: 999px; background: #15181d; color: #ffffff; text-decoration: none; font-weight: 600">Download for macOS</a>
+        <a href="https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe" style="padding: 14px 24px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #15181d; text-decoration: none; font-weight: 600">Windows installer</a>
+        <a href="https://github.com/lawkitt/mdoc" style="padding: 14px 24px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #b4bbc6; text-decoration: none; font-weight: 600">Read the source</a>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #4a5260">Version 0.4.0, 1 December 2026. The macOS download is signed; the Windows installer is not signed yet.</p>
+      <p class="mono" style="margin: 0; font-size: 12px; color: #5d6573; overflow-wrap: anywhere">SHA-256 (.dmg) b63b2531b54b761a9b3ecce5f6f846ff14224a0e9fe6557a0de3421915285a1f<br>SHA-256 (.exe) f35610f5b8f81f1aa66dbc7c140a6297e691faeb783fc71ee4b7d035c3369b9a</p>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top: 1px solid #d5dae1; background: #eceef1">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px; color: #4a5260">
+    <span>Lawkitt builds free, open-source tools for legal work.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://github.com/lawkitt">GitHub</a><a href="https://www.linkedin.com/company/lawkitt">LinkedIn</a><a href="https://github.com/lawkitt/mdoc/issues">Report a problem</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ai = !!(this.state || {}).ai;
+    const orig = { p1: 'Daniel Okafor', p2: 'Priya Raman', o1: 'Northgate Logistics Ltd', o2: 'Brightwater Foods Ltd', o5: 'Marsh & Cole LLP', e1: 'd.okafor@northgate-logistics.example', a1: '14 Harbour Row, Bristol BS1 4QA' };
+    const alias = { p1: 'PERSON_1', p2: 'PERSON_2', o1: 'ORG_1', o2: 'ORG_2', o5: 'ORG_5', e1: 'EMAIL_1', a1: 'ADDRESS_1' };
+    return {
+      n: ai ? alias : orig,
+      c: ai ? 'alias' : 'orig',
+      isYou: !ai, isAi: ai,
+      sw: { you: ai ? '' : 'on', ai: ai ? 'on' : '' },
+      setYou: () => this.setState({ ai: false }),
+      setAi: () => this.setState({ ai: true }),
+      sideLabel: ai ? 'ON YOUR CLIPBOARD' : 'IN MDOC',
+      sideBig: ai ? '0 names' : '7 names',
+      sideText: ai
+        ? 'The AI can still follow who did what: every mention of the same company carries the same alias.'
+        : 'People, companies, an email and an address are underlined. You decide which of them are replaced.',
+      sideNote: ai
+        ? 'The dates and the sum are still there. Read the whole text before you share it.'
+        : 'Nothing has left your computer, and nothing will until you paste it somewhere yourself.'
+    };
+  }
+}
+</script>
+</body>
+</html>

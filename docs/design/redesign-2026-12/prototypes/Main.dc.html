@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mdoc page, direction A: Workbench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0b0d}
+a{color:#eceef1;text-decoration:none}a:hover{color:#9cc6ff}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+.nm{border:0;background:transparent;padding:0 1px;text-align:left;overflow-wrap:anywhere;border-radius:4px;color:inherit;line-height:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:background-color .35s,color .25s,text-decoration-color .35s}
+button.nm:hover{background-color:rgba(255,255,255,.09)}
+.k-p{text-decoration-color:#e7b3a3}.k-o{text-decoration-color:#63d2c6}.k-e{text-decoration-color:#6fdd8b}.k-a{text-decoration-color:#e6c65c}
+.nm.plain{text-decoration-color:transparent}
+.nm.hit{background-color:rgba(255,255,255,.2)}
+.nm.kept{text-decoration-style:dotted;text-decoration-color:#77777d;color:#b9b9be}
+.nm.alias{font-family:'JetBrains Mono',monospace;font-size:.88em;padding:2px 5px;background:rgba(255,255,255,.08);text-decoration-thickness:1px}
+.nm.leak{text-decoration-style:wavy;text-decoration-color:#ff7a66;color:#ffb9ad;animation:leak .45s ease-out}
+.nm.real{background:rgba(111,221,139,.14);padding:1px 3px;text-decoration-color:#6fdd8b;text-decoration-thickness:1px}
+.nm.fx{transition:none}.nm.fx.fw{color:#7db6ff}.nm.fx.bk{color:#7fe39a}
+.sg{border:3px solid transparent;background-clip:padding-box;min-height:44px;padding:0 13px;border-radius:10px;background-color:transparent;color:#a5a5ab;font-weight:500;font-size:14px}
+.sg.on{background-color:#3d3d40;color:#ffffff;font-weight:600}
+.ck{width:18px;height:18px;flex:none;border-radius:5px;box-shadow:inset 0 0 0 1.5px #77777d;display:grid;place-items:center;color:transparent}
+.ck.on{background:#d9d9dc;box-shadow:none;color:#1c1c1d}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 16px;border:0;background:transparent;color:#f2f2f3;text-align:left;font-size:14px}
+.row{transition:opacity .3s,background-color .35s}.row.wait{opacity:.28}.row.hit{background-color:rgba(255,255,255,.09)}
+.row:hover{background:rgba(255,255,255,.05)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}.d-p{background:#e7b3a3}.d-o{background:#63d2c6}.d-e{background:#6fdd8b}.d-a{background:#e6c65c}
+.mono{font-family:'JetBrains Mono',monospace}
+.card{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#0f1114;overflow:hidden}
+details{border-bottom:1px solid rgba(255,255,255,.09)}summary{cursor:pointer;padding:18px 0;font-size:18px;font-weight:500}
+details p{margin:0 0 20px;color:#a4abb5;max-width:680px}
+@keyframes leak{from{background:rgba(255,122,102,.55)}}
+.rp{margin:0;animation:rise .4s ease-out}
+.wh{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:9px 12px;border-radius:9px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;transition:border-color .4s,color .4s}
+.wh.out{border:1.5px dashed #ff8a5c;color:#ffb596}
+.wh.in{border:1.5px solid rgba(111,221,139,.42);color:#9be3bf;animation:homec .6s ease-out}
+@keyframes homec{from{background:rgba(111,221,139,.3)}}
+.pl{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 14px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:#16191e;color:#eceef1;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.pl:hover{border-color:#5aa2ff;background:#1a1f27}
+.chs{flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.chp{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:48px;padding:8px 10px 9px;border:0;border-radius:9px;background:transparent;color:#8b93a0;text-align:left;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.chp:hover{background:rgba(255,255,255,.06);color:#eceef1}
+.chp.done{color:#c9ced6}.chp.cur{color:#ffffff}
+.chp small{margin-left:8px;font-size:12px;font-weight:400;color:#ffb596}
+.chp .tr{display:block;height:3px;margin-top:4px;border-radius:2px;background:rgba(255,255,255,.13);overflow:hidden}
+.chp .fl{display:block;height:100%;width:0;background:#5aa2ff}
+.chp.out .fl{background:#ff8a5c}
+.chp .fl.full,.chp .fl.ra,.chp .fl.rb{width:100%}
+.chp .fl.ra{animation:fla 3s linear backwards}.chp .fl.rb{animation:flb 3s linear backwards}
+.chp .fl.d0{animation-duration:3.23s}.chp .fl.d1{animation-duration:3.27s}.chp .fl.d2{animation-duration:4.54s}.chp .fl.d3{animation-duration:2.6s}
+.chs.hold .fl{animation-play-state:paused}
+@keyframes fla{from{width:0}}
+@keyframes flb{from{width:0}}
+.stage{position:relative;overflow:hidden}
+.scanb{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(90,162,255,0),rgba(90,162,255,.1) 70%,rgba(140,190,255,.34) 97%,rgba(90,162,255,0)) no-repeat;background-size:100% 110px;background-position:0 calc(100% + 110px)}
+.scanb.sa{animation:sca 2.3s linear}.scanb.sb{animation:scb 2.3s linear}
+.scanb.hold{animation-play-state:paused}
+@keyframes sca{from{opacity:1;background-position:0 -110px}}
+@keyframes scb{from{opacity:1;background-position:0 -110px}}
+.pane{transition:transform .34s cubic-bezier(.4,0,1,1),opacity .34s cubic-bezier(.6,0,1,1)}
+.pane.leave{transform:translateX(72px);opacity:0}
+.pane.come{animation:come .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes come{from{opacity:0;transform:translateX(44px)}}
+.dots{display:flex;gap:5px;margin:2px 0;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#a5a5ab;animation:blink .55s ease-in-out infinite alternate}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{from{opacity:.2;transform:translateY(2px)}}
+.act{position:relative}
+.act.pressed{transform:scale(.95);filter:brightness(.88)}
+.act.pressed::after{content:'';position:absolute;inset:-7px;border-radius:16px;border:2px solid #5aa2ff;opacity:0;animation:ring .5s ease-out}
+@keyframes ring{from{opacity:.95;inset:0}}
+.ptr{position:absolute;right:8px;top:24px;z-index:3;width:22px;height:22px;opacity:0;transform:translate(-120px,76px);transition:transform .46s cubic-bezier(.2,.7,.2,1),opacity .18s;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.ptr.in{opacity:1;transform:translate(0,0)}
+.ptr.in.tap{transform:scale(.8)}
+.lab{margin:0;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8b93a0}
+.tk{border-radius:4px}
+.tk.og{text-decoration:underline wavy #ff7a66 1px;text-underline-offset:4px;animation:tko .4s ease-out backwards}
+.tk.bar{display:inline-block;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);color:transparent;border-radius:3px;line-height:1.15;user-select:none;transform-origin:left center;animation:tkb .4s ease-out backwards}
+.tk.al{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.86em;line-height:1.3;padding:1px 6px;background:rgba(90,162,255,.17);color:#cfe3ff;animation:tka .4s ease-out backwards}
+.tk.rl{background:rgba(111,221,139,.15);padding:1px 3px}
+.tk.lk{text-decoration:underline wavy #ff7a66 1px;text-underline-offset:4px;color:#ffb9ad;animation:tkl .4s ease-out backwards}
+@keyframes tko{from{opacity:0}}
+@keyframes tkb{from{opacity:0;transform:scaleX(.15)}}
+@keyframes tka{from{opacity:0;transform:translateY(-5px)}}
+@keyframes tkl{from{opacity:0}}
+.s1{animation-delay:.05s}.s2{animation-delay:.17s}.s3{animation-delay:.29s}.s4{animation-delay:.41s}.s5{animation-delay:.53s}
+.an{animation:rise .45s ease-out .7s backwards}
+.an.an2{animation-delay:1.25s}
+.bd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:#0f1114}
+.bd-in,.bd-out{padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.bd-out{background:#14110f;border-left:2px dashed #ff8a5c}
+.bd-out.w{animation:lna .8s ease-out}.bd-out.wo{animation:lnb .8s ease-out}
+@keyframes lna{from{border-color:#fff3ec;background:#2c1d14}}
+@keyframes lnb{from{border-color:#fff3ec;background:#2c1d14}}
+.pk{border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0a0b0d;overflow:hidden}
+.pk.ga{animation:cra .55s cubic-bezier(.2,.7,.2,1)}.pk.gb{animation:crb .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes cra{from{opacity:0;transform:translateX(-72px)}}
+@keyframes crb{from{opacity:0;transform:translateX(-72px)}}
+.st{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#a4abb5}
+.st strong{color:#eceef1;font-weight:600}
+@container (max-width:820px){.bd{grid-template-columns:minmax(0,1fr)}.bd-out{border-left:0;border-top:2px dashed #ff8a5c}}
+@container (max-width:640px){.chp small{display:none}.chp{padding:8px 6px 9px}.pl{flex:1 1 100%;justify-content:center}}
+@container (max-width:420px){.chp{padding:8px 4px 9px;font-size:13px}.chp .cn{display:none}}
+a,button,summary{transition:background-color .16s,color .16s,box-shadow .16s,filter .16s,transform .16s}
+.nl{border-radius:999px}
+.nl:hover{background:rgba(255,255,255,.08);filter:brightness(1.28)}
+.cta:hover,.act:hover{filter:brightness(1.09)}
+.bp:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 10px 26px rgba(90,162,255,.26)}
+.bs:hover{filter:brightness(1.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+.gb:hover{filter:brightness(1.4)}
+.ul:hover,.ulb:hover,.ftl:hover{filter:brightness(1.35)}
+.ftl:hover{text-decoration:underline;text-underline-offset:4px}
+.bp:active,.bs:active,.cta:active,.act:active,.gb:active{transform:scale(.98);box-shadow:none}
+.bp:focus-visible,.cta:focus-visible,.act:focus-visible{outline-color:#ffffff}
+.ulb{display:inline-block;padding:12px 0;font-weight:600;text-decoration:underline;text-decoration-color:#5aa2ff;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.ftl{display:inline-block;padding:12px 0}
+summary{border-radius:6px}summary:hover{color:#ffffff}
+.sg:hover{color:#ffffff}
+.row:focus-visible,.chp:focus-visible,.pl:focus-visible{outline-offset:-2px}
+.pill:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);filter:brightness(1.15)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #0a0b0d; color: #eceef1; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(255,255,255,.035) 39px 40px); background-size: 100% 760px; background-repeat: no-repeat">
+
+<nav aria-label="Site" style="display: flex; justify-content: center; padding: 20px 16px 0">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px 4px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 28px; background: rgba(17,19,23,.9)">
+    <a href="home-workbench.dc.html" aria-label="Lawkitt home" style="display: flex; align-items: center; min-height: 44px; padding-right: 10px">
+      <svg viewBox="0 0 954 256" style="height: 19px; width: auto" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M679,75 L639,75 L611,206 L651,206 Z M284,206 L318,206 L357,135 L359,136 L368,206 L402,206 L471,75 L428,75 L399,142 L394,150 L385,75 L353,75 L319,141 L313,150 L311,119 L311,76 L270,75 Z M150,75 L123,98 L105,185 L122,206 L169,206 L187,191 L188,195 L185,206 L225,206 L253,75 L213,75 L211,87 L209,90 L196,75 Z M161,109 L205,110 L203,125 L192,172 L147,171 Z M850,40 L843,74 L818,75 L811,108 L835,109 L820,184 L837,206 L898,206 L905,172 L863,171 L875,110 L877,108 L919,108 L926,75 L885,75 L883,73 L890,40 Z M728,40 L722,73 L720,75 L696,75 L689,108 L712,108 L714,110 L698,184 L715,206 L776,206 L783,172 L741,172 L741,166 L753,110 L755,108 L797,108 L804,75 L762,75 L761,72 L768,40 Z M497,30 L459,206 L500,206 L506,176 L534,150 L537,156 L551,206 L595,206 L567,123 L620,75 L569,75 L519,121 L518,116 L534,45 L536,30 Z M110,30 L70,31 L33,206 L73,206 Z M650,23 L642,60 L682,60 L690,24 Z"></path></svg>
+    </a>
+    <a href="#demo" class="nl" style="padding: 10px 12px; color: #c9ced6">Live demo</a>
+    <a href="#proof" class="nl" style="padding: 10px 12px; color: #c9ced6">Evidence</a>
+    <a href="#questions" class="nl" style="padding: 10px 12px; color: #c9ced6">Questions</a>
+    <a href="https://github.com/lawkitt/mdoc" class="nl" style="padding: 10px 12px; color: #c9ced6">GitHub</a>
+    <a class="cta" href="#get" style="padding: 10px 16px; border-radius: 999px; background: #eceef1; color: #0a0b0d; font-weight: 600">Download</a>
+  </div>
+</nav>
+
+<header style="max-width: 860px; margin: 0 auto; padding: 72px 24px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; animation: rise .6s ease-out">
+  <a class="pill" href="https://github.com/lawkitt/mdoc/releases/tag/v0.4.0" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; font-size: 14px; color: #c9ced6">
+    <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 22px; height: 22px; border-radius: 6px">
+    <span><strong style="color: #eceef1; font-weight: 600">mdoc 0.4.0</strong> · release notes</span>
+  </a>
+  <h1 style="margin: 0; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance">Use AI on client documents without sending client names.</h1>
+  <p style="margin: 0; max-width: 620px; font-size: 19px; color: #a4abb5; text-wrap: pretty">mdoc replaces names with aliases before you paste into ChatGPT or Claude, and puts the real names back into the reply. It runs on your Mac or PC. Nothing is uploaded.</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px">
+    <a class="bp" href="{{ dl.href }}" style="display: flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; background: #5aa2ff; color: #06101f; font-weight: 600">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg>
+      {{ dl.label }}
+    </a>
+    <a class="bs" href="{{ alt.href }}" style="display: flex; align-items: center; padding: 13px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: #111317; font-weight: 500">{{ alt.label }}</a>
+  </div>
+  <p style="margin: 0; font-size: 14px; color: #8b93a0">Free and open source. No account. <a class="ul" href="mdoc-download.dc.html" style="color: #c9ced6; border-bottom: 1px solid #5a6270">all downloads</a></p>
+</header>
+
+<section id="demo" aria-label="Live demo" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; container-type: inline-size">
+  <p aria-live="polite" style="margin: 0; padding: 0 4px 14px; font-size: 16px; color: #eceef1">{{ stepHint }}</p>
+
+  <div style="border: 1px solid #2e2e31; border-radius: 14px; background: #1c1c1d; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); font-family: 'Inter', system-ui, sans-serif; color: #f2f2f3">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 10px 8px 20px; border-bottom: 1px solid #2c2c2f">
+      <span style="font-size: 14px; font-weight: 500">{{ paneLabel }}</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+        <div role="group" aria-label="View" style="display: flex; border-radius: 10px; background: #2a2a2c">
+          <button class="sg {{ sg.review }}" aria-pressed="{{ sel.review }}" onClick="{{ go.review }}">Text</button>
+          <button class="sg {{ sg.ai }}" aria-pressed="{{ sel.ai }}" onClick="{{ go.ai }}">For AI</button>
+          <button class="sg {{ sg.reply }}" aria-pressed="{{ sel.reply }}" onClick="{{ go.reply }}">Reply</button>
+        </div>
+        <button class="act {{ actCls }}" onClick="{{ action }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #e8e8ea; color: #111112; font-weight: 600; font-size: 14px">{{ actionLabel }}<span class="ptr {{ curCls }}" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6L9.6 19z" fill="#ffffff" stroke="#111112" stroke-width="1.6" stroke-linejoin="round"></path></svg></span></button>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap">
+      <div class="stage" style="flex: 999 1 520px; min-width: 0; padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px); font-size: 16px; line-height: 1.6; min-height: 440px; box-sizing: border-box">
+        <span class="scanb {{ scanCls }}" aria-hidden="true"></span>
+        <sc-if value="{{ isDoc }}" hint-placeholder-val="{{ true }}">
+          <div class="pane {{ paneCls }}" style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+            <p style="margin: 0 0 2px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2"><button class="nm {{ c.o5 }}" onClick="{{ t.o5 }}">{{ n.o5 }}</button></p>
+            <p style="margin: 0">Solicitors, <button class="nm {{ c.a1 }}" onClick="{{ t.a1 }}">{{ n.a1 }}</button></p>
+            <p style="margin: 0"><button class="nm {{ c.p1 }}" onClick="{{ t.p1 }}">{{ n.p1 }}</button>, Head of Legal, <button class="nm {{ c.o1 }}" onClick="{{ t.o1 }}">{{ n.o1 }}</button>. By email: <button class="nm {{ c.e1 }}" onClick="{{ t.e1 }}">{{ n.e1 }}</button></p>
+            <p style="margin: 6px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Letter before claim</p>
+            <p style="margin: 0">We act for <button class="nm {{ c.o2 }}" onClick="{{ t.o2 }}">{{ n.o2 }}</button> in connection with the haulage agreement dated 12 March 2026 between our client and <button class="nm {{ c.o1 }}" onClick="{{ t.o1 }}">{{ n.o1 }}</button> (the “Agreement”).</p>
+            <p style="margin: 0">On 22 September 2026 a refrigerated consignment was delivered two days late and at an unsafe temperature. Our client’s quality manager, <button class="nm {{ c.p2 }}" onClick="{{ t.p2 }}">{{ n.p2 }}</button>, rejected the load on arrival.</p>
+            <p style="margin: 0">Our client therefore claims £22,575.50, together with interest under the Late Payment of Commercial Debts (Interest) Act 1998.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isReply }}" hint-placeholder-val="{{ false }}">
+          <div class="pane come" style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+            <p class="wh {{ wh.cls }}"><span aria-hidden="true">{{ wh.mark }}</span>{{ wh.text }}</p>
+            <sc-if value="{{ chat.show }}" hint-placeholder-val="{{ false }}"><p class="rp" style="font-size: 14px; color: #a5a5ab">{{ chat.note }}</p></sc-if>
+            <sc-if value="{{ said.a }}" hint-placeholder-val="{{ true }}">
+              <div class="rp" style="display: flex; flex-direction: column; gap: 12px">
+                <p style="margin: 0 0 2px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Summary for the file</p>
+                <p style="margin: 0"><span class="nm {{ rc.o2 }}">{{ rn.o2 }}</span> claims £22,575.50 plus statutory interest from <span class="nm {{ rc.o1 }}">{{ rn.o1 }}</span> for a consignment delivered two days late and at an unsafe temperature.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ said.b }}" hint-placeholder-val="{{ true }}"><p class="rp">The strongest evidence is the same-day record made by <span class="nm {{ rc.p2 }}">{{ rn.p2 }}</span>, who rejected the load on arrival.</p></sc-if>
+            <sc-if value="{{ said.c }}" hint-placeholder-val="{{ true }}"><p class="rp">Before issuing, check the notice clause of the Agreement and whether <span class="nm {{ rc.p1 }}">{{ rn.p1 }}</span> replied to the complaint of 25 September 2026.</p></sc-if>
+            <sc-if value="{{ chat.typing }}" hint-placeholder-val="{{ false }}"><p class="dots" role="img" aria-label="The AI is answering"><i></i><i></i><i></i></p></sc-if>
+            <sc-if value="{{ replyTools }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top: 10px"><button class="gb" onClick="{{ showRaw }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #2a2a2c; color: #f2f2f3; font-weight: 500; font-size: 14px">Show what the AI wrote</button></div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0; border-left: 1px solid #2c2c2f; display: flex; flex-direction: column">
+        <p style="margin: 0; padding: 16px 16px 10px; display: flex; gap: 18px; font-size: 14px; color: #a5a5ab; border-bottom: 1px solid #2c2c2f"><span style="color: #ffffff; font-weight: 600; box-shadow: 0 11px 0 -9px #ffffff">Review · {{ seen }}</span></p>
+        <div style="padding: 6px 0">
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="11">
+            <sc-if value="{{ row.head }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 12px 16px 4px; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600"><span class="dot {{ row.dot }}"></span>{{ row.label }}</p>
+            </sc-if>
+            <sc-if value="{{ row.item }}" hint-placeholder-val="{{ true }}">
+              <button class="row {{ row.wait }}" role="checkbox" aria-checked="{{ row.on }}" onClick="{{ row.toggle }}">
+                <span class="ck {{ row.ck }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ row.orig }}</span>
+                <span class="mono" style="font-size: 12px; color: #a5a5ab">{{ row.alias }}</span>
+              </button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div style="margin-top: auto; padding: 14px 16px 16px; border-top: 1px solid #2c2c2f; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px">{{ status }}</span>
+          <span style="font-size: 13px; color: #a5a5ab">Review for missed identifiers before sharing.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div role="group" aria-label="Replay the round trip" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding: 8px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: #0f1114">
+    <button class="pl" onClick="{{ playToggle }}">
+      <sc-if value="{{ play.idle }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"></path></svg></sc-if>
+      <sc-if value="{{ play.running }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="1.5"></rect><rect x="14" y="3" width="6" height="18" rx="1.5"></rect></svg></sc-if>
+      {{ play.label }}
+    </button>
+    <div class="chs {{ play.hold }}">
+      <button class="chp {{ ch.a.cls }}" aria-current="{{ ch.a.cur }}" onClick="{{ ch.a.go }}"><span><span class="mono cn" style="font-size: 12px; margin-right: 8px">1</span>Review</span><span class="tr"><span class="fl {{ ch.a.fill }}"></span></span></button>
+      <button class="chp {{ ch.b.cls }}" aria-current="{{ ch.b.cur }}" onClick="{{ ch.b.go }}"><span><span class="mono cn" style="font-size: 12px; margin-right: 8px">2</span>Copy</span><span class="tr"><span class="fl {{ ch.b.fill }}"></span></span></button>
+      <button class="chp out {{ ch.c.cls }}" aria-current="{{ ch.c.cur }}" onClick="{{ ch.c.go }}"><span><span class="mono cn" style="font-size: 12px; margin-right: 8px">3</span>Ask<small>AI chat</small></span><span class="tr"><span class="fl {{ ch.c.fill }}"></span></span></button>
+      <button class="chp {{ ch.d.cls }}" aria-current="{{ ch.d.cur }}" onClick="{{ ch.d.go }}"><span><span class="mono cn" style="font-size: 12px; margin-right: 8px">4</span>Restore</span><span class="tr"><span class="fl {{ ch.d.fill }}"></span></span></button>
+    </div>
+  </div>
+  <p style="margin: 14px 4px 0; font-size: 13px; color: #8b93a0">Fictional letter and reply.</p>
+</section>
+
+<section id="why" aria-labelledby="why-h" style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 80px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; margin-bottom: 24px">
+    <div style="flex: 1 1 420px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="why-h" style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Why not just black the names out?</h2>
+      <p style="margin: 0; color: #a4abb5; font-size: 17px">Black out the names and an AI can no longer tell who did what. An alias keeps the story intact, and mdoc can turn every alias back into the name.</p>
+    </div>
+    <div role="group" aria-label="Version of the letter" style="display: flex; flex-wrap: wrap; border-radius: 12px; background: #16191e; border: 1px solid rgba(255,255,255,.1)">
+      <button class="sg {{ cm.on.orig }}" aria-pressed="{{ cm.is.orig }}" onClick="{{ cm.set.orig }}">Original</button>
+      <button class="sg {{ cm.on.bars }}" aria-pressed="{{ cm.is.bars }}" onClick="{{ cm.set.bars }}">Blacked out</button>
+      <button class="sg {{ cm.on.alias }}" aria-pressed="{{ cm.is.alias }}" onClick="{{ cm.set.alias }}">Renamed</button>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px">
+    <div class="card" style="flex: 1.2 1 420px; min-width: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.7">
+      <p class="lab">{{ cm.docLabel }}</p>
+      <p style="margin: 0">We act for <span class="tk {{ cm.k }} s1">{{ cm.v.o2 }}</span> in connection with the haulage agreement dated 12 March 2026 between our client and <span class="tk {{ cm.k }} s2">{{ cm.v.o1 }}</span>.</p>
+      <p style="margin: 0">On 22 September 2026 a refrigerated consignment was delivered two days late. Our client’s quality manager, <span class="tk {{ cm.k }} s3">{{ cm.v.p2 }}</span>, rejected the load on arrival.</p>
+      <p style="margin: 0"><span class="tk {{ cm.k }} s4">{{ cm.v.o2 }}</span> therefore claims £22,575.50 from <span class="tk {{ cm.k }} s5">{{ cm.v.o1 }}</span>.</p>
+    </div>
+    <div class="card" style="flex: 1 1 340px; min-width: 0; min-height: 356px; box-sizing: border-box; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><p class="lab">You ask</p><p style="margin: 0; font-size: 17px">Who rejected the load, and who is claiming from whom?</p></div>
+      <sc-if value="{{ cm.is.orig }}" hint-placeholder-val="{{ false }}">
+        <div class="an" style="display: flex; flex-direction: column; gap: 6px"><p class="lab" style="color: #ffb9ad">Not sent</p><p style="margin: 0; font-size: 17px">This version names your client, the other side and a witness. It stays where it is.</p></div>
+      </sc-if>
+      <sc-if value="{{ cm.is.bars }}" hint-placeholder-val="{{ false }}">
+        <div class="an" style="display: flex; flex-direction: column; gap: 6px"><p class="lab">The AI answers</p><p style="margin: 0; font-size: 17px">The client’s quality manager rejected the load, but the name is blacked out. One blacked-out party claims £22,575.50 from another. I can’t tell which of them is your client.</p></div>
+      </sc-if>
+      <sc-if value="{{ cm.is.alias }}" hint-placeholder-val="{{ true }}">
+        <div class="an" style="display: flex; flex-direction: column; gap: 6px"><p class="lab">The AI answers</p><p style="margin: 0; font-size: 17px"><span class="tk al">PERSON_2</span>, the client’s quality manager, rejected the load. <span class="tk al">ORG_2</span> is claiming £22,575.50 from <span class="tk al">ORG_1</span>.</p></div>
+        <div class="an an2" style="display: flex; flex-direction: column; gap: 6px"><p class="lab" style="color: #9be3bf">Pasted back into mdoc</p><p style="margin: 0; font-size: 17px"><span class="tk rl">Priya Raman</span>, the client’s quality manager, rejected the load. <span class="tk rl">Brightwater Foods Ltd</span> is claiming £22,575.50 from <span class="tk rl">Northgate Logistics Ltd</span>.</p></div>
+      </sc-if>
+      <p style="margin: auto 0 0; font-size: 13px; color: #8b93a0">An illustration with a fictional letter. Real answers vary.</p>
+    </div>
+  </div>
+  <ul style="list-style: none; margin: 24px 0 0; padding: 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px 40px; color: #a4abb5; font-size: 15px">
+    <li><strong style="color: #eceef1; font-weight: 600">Who is who survives.</strong> The same name gets the same alias wherever it appears. Two black bars look alike.</li>
+    <li><strong style="color: #eceef1; font-weight: 600">The answer comes back whole.</strong> Paste AI reply restores every alias mdoc knows. A blacked-out answer comes back with holes.</li>
+    <li><strong style="color: #eceef1; font-weight: 600">Next week it still works.</strong> The table of names is saved encrypted on your computer. A blacked-out copy cannot be un-blacked.</li>
+  </ul>
+</section>
+
+<section id="proof" style="container-type: inline-size; max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 96px">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
+    <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">You approve every replacement.</h2>
+      <p style="margin: 0; color: #a4abb5; font-size: 17px">Detection proposes; you decide. Untick what should stay, add what it missed, then apply. Dates and amounts are never replaced for you.</p>
+      <a class="ulb" href="https://github.com/lawkitt/mdoc/blob/main/docs/privacy.md" style="align-self: flex-start; margin: -10px 0">Privacy and limitations</a>
+    </div>
+    <div style="flex: 1.3 1 420px; min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114; display: flex; flex-direction: column; gap: 16px">
+      <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8b93a0">Our own test, stated plainly</p>
+      <div style="display: flex; height: 36px; border-radius: 9px; overflow: hidden; gap: 3px" role="img" aria-label="About 84 percent of identifying details found by detection, the rest left for your review">
+        <div style="flex: 84; background: #5aa2ff"></div>
+        <div style="flex: 16; background: repeating-linear-gradient(135deg, #e8b04a 0 6px, #7a5a1e 6px 12px)"></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px">
+        <p style="margin: 0; flex: 1 1 200px"><strong style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em">about 84%</strong><br><span style="color: #a4abb5; font-size: 14px">of identifying details found by detection</span></p>
+        <p style="margin: 0; flex: 1 1 160px; text-align: right"><strong style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; color: #f3cd84">the rest</strong><br><span style="color: #a4abb5; font-size: 14px">is yours to catch in review</span></p>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #8b93a0">Synthetic English legal documents. Russian text is detected less reliably. mdoc does not guarantee that a result is anonymous.</p>
+    </div>
+  </div>
+
+  <div id="boundary" style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px">
+      <div style="flex: 1 1 420px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Nothing is uploaded.</h2>
+        <p style="margin: 0; color: #a4abb5; font-size: 17px">Your documents and the list of who is who stay on your computer, encrypted under a key your operating system holds. There is no account and no server of ours to trust.</p>
+      </div>
+      <div role="group" aria-label="Compare" style="display: flex; border-radius: 12px; background: #16191e; border: 1px solid rgba(255,255,255,.1)">
+        <button class="sg {{ bd.on.with }}" aria-pressed="{{ bd.with }}" onClick="{{ bd.setWith }}">With mdoc</button>
+        <button class="sg {{ bd.on.without }}" aria-pressed="{{ bd.without }}" onClick="{{ bd.setWithout }}">Without</button>
+      </div>
+    </div>
+    <div class="bd">
+      <div class="bd-in">
+        <p class="lab"><span aria-hidden="true">● </span>Stays on your computer</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.65"><span class="mono" style="display: block; font-size: 13px; color: #8b93a0; margin-bottom: 6px">Letter before claim.docx</span>We act for <span class="nm k-o">Brightwater Foods Ltd</span> in connection with the haulage agreement between our client and <span class="nm k-o">Northgate Logistics Ltd</span>. Our client’s quality manager, <span class="nm k-p">Priya Raman</span>, rejected the load on arrival.</p>
+        <ul class="st">
+          <li><strong>The original file.</strong> mdoc reads it and never changes it.</li>
+          <li><strong>The list of who is who.</strong> Saved encrypted, with the key in the macOS Keychain or Windows data protection.</li>
+          <li><strong>The work itself.</strong> Opening, converting, reading scans and replacing names all run offline.</li>
+        </ul>
+      </div>
+      <div class="bd-out {{ bd.ln }}">
+        <p class="lab" style="color: #ffb596"><span aria-hidden="true">○ </span>Crosses the line</p>
+        <div class="pk {{ bd.go }}">
+          <p class="mono" style="margin: 0; padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #a4abb5; border-bottom: 1px solid rgba(255,255,255,.1)"><span>→ Pasted into the chat, by you</span><span aria-live="polite" style="white-space: nowrap">{{ bd.count }}</span></p>
+          <p style="margin: 0; padding: 14px; font-size: 15px; line-height: 1.65">We act for <span class="tk {{ bd.k }} s1">{{ bd.x.o2 }}</span> in connection with the haulage agreement between our client and <span class="tk {{ bd.k }} s2">{{ bd.x.o1 }}</span>. Our client’s quality manager, <span class="tk {{ bd.k }} s3">{{ bd.x.p2 }}</span>, rejected the load on arrival.</p>
+        </div>
+        <p style="margin: 0; font-size: 15px">{{ bd.note }}</p>
+        <ul class="st" style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px">
+          <li><span class="mono" style="font-size: 12px; color: #ffb596">← once</span>&ensp;<strong>The model download,</strong> after you approve it, from GitHub and Hugging Face.</li>
+          <li><span class="mono" style="font-size: 12px; color: #ffb596">→ at startup</span>&ensp;<strong>A version check</strong> to GitHub. It carries no document data, and you can turn it off.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
+    <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">Reads scans. Quickly.</h2>
+      <p style="margin: 0; color: #a4abb5; font-size: 17px">Scanned pages are recognized on your computer, in English or in English and Russian, with the original page beside the text so you can check figures and names.</p>
+    </div>
+    <div style="flex: 1.3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+        <div style="padding: 24px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114"><strong style="font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">0.12 s</strong><p style="margin: 10px 0 0; color: #a4abb5; font-size: 15px">to convert a 100-page PDF with built-in text</p></div>
+        <div style="padding: 24px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0f1114"><strong style="font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">about 40</strong><p style="margin: 10px 0 0; color: #a4abb5; font-size: 15px">scanned pages recognized a minute</p></div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #8b93a0">Measured on a fanless MacBook Air (M4, 24 GB) with synthetic text-heavy documents. Your results depend on your computer and documents.</p>
+    </div>
+  </div>
+</section>
+
+<section id="limits" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-wrap: wrap; gap: 28px 64px">
+  <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500">What mdoc does not promise.</h2>
+    <p style="margin: 0; color: #a4abb5; font-size: 17px">Stated here, before you rely on it.</p>
+  </div>
+  <ul style="flex: 2.2 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden">
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6">Dates, amounts and context are not replaced, and may still identify the parties.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6">Text and structure are kept, not the page layout. Embedded images are not carried over.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6">Handwriting is not read, and recognition can misread a character: check figures and names against the original.</li>
+    <li style="padding: 22px 24px; background: #0f1114; color: #c9ced6">Pseudonymization helps you prepare a document. It does not make it anonymous.</li>
+  </ul>
+</section>
+
+
+<section id="questions" style="max-width: 760px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 8px">
+  <h2 style="margin: 0 0 12px; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; text-align: center">Questions lawyers ask</h2>
+  <details><summary>Does mdoc send my documents anywhere?</summary><p>No. Opening, reading, recognizing scans and pseudonymizing all happen on your computer. mdoc goes online only for the one-time model download you approve and for a version check at startup that carries no document data and can be turned off.</p></details>
+  <details><summary>How do the real names get back into the AI’s answer?</summary><p>Copy the answer from ChatGPT or Claude and choose Paste AI reply. mdoc opens it in a new tab with every alias it knows replaced by the original wording. To come back to a matter later, save it: the mapping is stored encrypted on this computer.</p></details>
+  <details><summary>Which documents can I open?</summary><p>PDF, including scanned PDFs, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV, as well as Markdown and plain text. The original sits beside the text for PDF and Word files, and your file is never changed.</p></details>
+  <details><summary>Will the result match my original document?</summary><p>mdoc keeps the text and its structure, such as headings, lists and tables, rather than the page layout. Complex tables or unusual Word features may need a quick correction, so keep the original in view.</p></details>
+  <details><summary>Which computers does it run on?</summary><p>Macs with Apple silicon (M1 or later) and Windows PCs (x64). Developers can build it for Intel Macs, Windows on ARM and Linux, without scan recognition or automatic pseudonymization.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. mdoc is free and open-source software under the GPL-3.0-or-later license. There is no account and no subscription.</p></details>
+</section>
+
+<section id="get" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 40px">
+  <div style="max-width: 720px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
+    <img src="/_blob/8c5a18070a04b405682dce7c72a81cee" alt="" style="width: 72px; height: 72px; border-radius: 18px">
+    <h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 500">Start with one document.</h2>
+    <p style="margin: 0; color: #a4abb5; font-size: 18px">Pick a matter you know well and see what the AI would have been sent.</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px">
+      <a class="bp" href="{{ dl.href }}" style="padding: 13px 22px; border-radius: 12px; background: #5aa2ff; color: #06101f; font-weight: 600">{{ dl.label }}</a>
+      <a class="bs" href="{{ alt.href }}" style="padding: 13px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: #111317; font-weight: 500">{{ alt.label }}</a>
+      <a class="bs" href="mdoc-download.dc.html" style="padding: 13px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); font-weight: 500">All downloads</a>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #8b93a0">Version 0.4.0 · Apple silicon, macOS 12 or later · Windows x64 · <a class="ul" href="mdoc-download.dc.html" style="color: #c9ced6; border-bottom: 1px solid #5a6270">check your download</a></p>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #a4abb5">
+    <span>Lawkitt builds free, open-source tools for legal work. mdoc is licensed GPL-3.0-or-later.</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://github.com/lawkitt" class="ftl" style="color: #c9ced6">GitHub</a><a href="https://www.linkedin.com/company/lawkitt" class="ftl" style="color: #c9ced6">LinkedIn</a><a href="https://github.com/lawkitt/mdoc/issues" class="ftl" style="color: #c9ced6">Report a problem</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":5090}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/win/i.test(p)) this.setState({ win: true });
+    // The round trip plays once by itself when the letter first comes into view, unless the visitor got there first.
+    const el = document.querySelector('#demo .stage');
+    if (el && window.IntersectionObserver && !this.calm()) {
+      this._io = new IntersectionObserver((seen) => {
+        if (!seen.some((e) => e.isIntersecting)) return;
+        this._io.disconnect(); this._io = null;
+        const st = this.state || {};
+        if (!this._touched && !st.pb && (st.mode || 'review') === 'review') this.play(0, 3);
+      }, { threshold: 0.5 });
+      this._io.observe(el);
+    }
+  }
+  componentWillUnmount() { this.halt(); clearTimeout(this._fxT); this._fxT = null; if (this._io) this._io.disconnect(); }
+  data() {
+    if (this._d) return this._d;
+    const groups = [
+      ['People', 'p', [['p1', 'Daniel Okafor', 'PERSON_1'], ['p2', 'Priya Raman', 'PERSON_2']]],
+      ['Organizations', 'o', [['o1', 'Northgate Logistics Ltd', 'ORG_1'], ['o2', 'Brightwater Foods Ltd', 'ORG_2'], ['o5', 'Marsh & Cole LLP', 'ORG_5']]],
+      ['Email addresses', 'e', [['e1', 'd.okafor@northgate-logistics.example', 'EMAIL_1']]],
+      ['Addresses', 'a', [['a1', '14 Harbour Row, Bristol BS1 4QA', 'ADDRESS_1']]]
+    ];
+    const name = {}, alias = {}, kind = {};
+    groups.forEach((g) => g[2].forEach((it) => { name[it[0]] = it[1]; alias[it[0]] = it[2]; kind[it[0]] = 'k-' + g[1]; }));
+    this._d = { groups, name, alias, kind, order: ['o5', 'a1', 'p1', 'o1', 'e1', 'o2', 'p2'], rorder: ['o2', 'o1', 'p2', 'p1'] };
+    return this._d;
+  }
+  calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // One changed name: a bar wipes over the old wording, then the new wording comes out of it.
+  mix(from, to, p, fromMono) {
+    // The bar glyph is twice as wide in the text face as in the alias face, so it counts double there.
+    const B = '\u2588';
+    const wa = fromMono ? 1 : 0.5, wb = fromMono ? 0.5 : 1;
+    if (p < 0.42) {
+      const k = Math.max(1, Math.ceil((p / 0.42) * from.length));
+      return B.repeat(Math.max(1, Math.round(k * wa))) + from.slice(k);
+    }
+    const q = (p - 0.42) / 0.58;
+    const len = from.length + (to.length - from.length) * q;
+    const k = Math.min(to.length, Math.floor(q * (to.length + 1)));
+    return to.slice(0, k) + B.repeat(Math.max(0, Math.round((len - k) * wb)));
+  }
+  fx(key, from, to, o) {
+    if (this.calm()) return;
+    this._fx = this._fx || {};
+    this._fx[key] = { from, to, t0: Date.now() + (o.delay || 0), dur: 460, back: !!o.back, fromCls: o.fromCls };
+    if (!this._fxT) this._fxT = setTimeout(() => this.pump(), 16);
+  }
+  pump() {
+    const now = Date.now();
+    const fxs = this._fx || {};
+    let live = false;
+    Object.keys(fxs).forEach((k) => { if (now >= fxs[k].t0 + fxs[k].dur) delete fxs[k]; else live = true; });
+    this._fxT = live ? setTimeout(() => this.pump(), 32) : null;
+    this.setState({ f: now });
+  }
+
+  halt() { clearTimeout(this._t); this._t = null; this._touched = true; }
+  sched(ms) { clearTimeout(this._t); this._t = setTimeout(() => this.tick(), ms); }
+  play(from, until) { this.halt(); this.enter(from, until); }
+  enter(ch, until) {
+    const at = [{ mode: 'review', raw: false }, { mode: 'ai', raw: false }, { mode: 'reply', raw: true }, { mode: 'reply', raw: false }][ch];
+    const calm = this.calm();
+    this._run = (this._run || 0) + 1;
+    this.setState({ mode: at.mode, raw: at.raw, pb: { ch, i: calm ? [7, 7, 3, 4][ch] : 0, until, paused: false, run: this._run } });
+    this.sched(calm ? 2200 : [450, 450, 1000, 500][ch]);
+  }
+  tick() {
+    const st = this.state || {};
+    const pb = st.pb;
+    if (!pb || pb.paused) return;
+    const len = [7, 7, 3, 4][pb.ch];
+    const next = (more) => this.setState({ pb: Object.assign({}, pb, more) });
+    if (pb.i < len) {
+      const D = this.data();
+      const off = st.off || {};
+      if (pb.ch === 1) { const id = D.order[pb.i]; if (!off[id]) this.fx('d:' + id, D.name[id], D.alias[id], { fromCls: D.kind[id] }); }
+      if (pb.ch === 3) { const id = D.rorder[pb.i]; if (!off[id]) this.fx('r:' + id, D.alias[id], D.name[id], { back: true, fromCls: D.kind[id] + ' alias' }); }
+      next({ i: pb.i + 1 });
+      this.sched(pb.i + 1 < len ? [240, 230, 800, 400][pb.ch] : [600, 1100, 1200, 900][pb.ch]);
+    } else if (pb.ch >= pb.until) {
+      this._t = null;
+      this.setState({ pb: null });
+    } else if (this.calm()) {
+      this.enter(pb.ch + 1, pb.until);
+    } else if (pb.ch === 1) {
+      // Outbound: the letter slides out toward the AI chat.
+      if (!pb.leave) { next({ leave: true }); this.sched(340); }
+      else this.enter(2, pb.until);
+    } else {
+      // The pointer comes in and presses the button that starts the next chapter.
+      const press = (pb.press || 0) + 1;
+      if (press <= 2) { next({ press }); this.sched(press === 1 ? 480 : 260); }
+      else this.enter(pb.ch + 1, pb.until);
+    }
+  }
+
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'review';
+    const off = st.off || {};
+    const raw = !!st.raw;
+    const win = !!st.win;
+    const pb = st.pb || null;
+    const D = this.data();
+    const now = Date.now();
+    const fxs = this._fx || {};
+    const step = (ch) => (pb && pb.ch === ch ? pb.i : null);
+    const found = step(0), swapped = step(1), spoken = step(2), restored = step(3);
+    const show = (key, text, cls) => {
+      const e = fxs[key];
+      if (!e) return [text, cls];
+      const p = (now - e.t0) / e.dur;
+      if (p >= 1) return [text, cls];
+      if (p <= 0) return [e.from, e.fromCls];
+      return [this.mix(e.from, e.to, p, /alias/.test(e.fromCls)), (p < 0.42 ? e.fromCls : cls) + ' fx ' + (e.back ? 'bk' : 'fw')];
+    };
+    const n = {}, c = {}, t = {}, rn = {}, rc = {};
+    const rows = [];
+    let replaced = 0, total = 0, seen = 0;
+    D.groups.forEach(([label, kind, items]) => {
+      rows.push({ head: true, item: false, label, dot: 'd-' + kind });
+      items.forEach(([id, orig, alias]) => {
+        const on = !off[id];
+        total += 1;
+        if (on) replaced += 1;
+        const k = 'k-' + kind;
+        const idx = D.order.indexOf(id);
+        const isSeen = found === null || idx < found;
+        const isHit = found !== null && idx === found - 1;
+        const isSwapped = mode === 'ai' && (swapped === null || idx < swapped);
+        const isRaw = restored !== null ? D.rorder.indexOf(id) >= restored : raw;
+        if (isSeen) seen += 1;
+        const toggle = () => { this.halt(); this.setState({ pb: null, off: Object.assign({}, off, { [id]: on }) }); };
+        const doc = show('d:' + id, isSwapped && on ? alias : orig,
+          !isSeen ? 'plain' : (isSwapped ? (on ? k + ' alias' : 'leak') : (on ? k : k + ' kept')) + (isHit ? ' hit' : ''));
+        n[id] = doc[0]; c[id] = doc[1]; t[id] = toggle;
+        const rep = show('r:' + id, isRaw && on ? alias : orig, isRaw && on ? k + ' alias' : (on ? 'real' : 'kept'));
+        rn[id] = rep[0]; rc[id] = rep[1];
+        rows.push({ head: false, item: true, orig, alias, on: on && isSeen, toggle, ck: on && isSeen ? 'on' : '', wait: !isSeen ? 'wait' : isHit ? 'hit' : '' });
+      });
+    });
+    const kept = total - replaced;
+    const isOn = (id) => !off[id];
+
+    // Manual switches: the changed names resolve one after another, with no playback.
+    const go = (m) => () => {
+      this.halt();
+      if (m === 'ai' && mode === 'review') D.order.forEach((id, k) => { if (isOn(id)) this.fx('d:' + id, D.name[id], D.alias[id], { delay: k * 70, fromCls: D.kind[id] }); });
+      if (m === 'review' && mode === 'ai') D.order.forEach((id, k) => { if (isOn(id)) this.fx('d:' + id, D.alias[id], D.name[id], { delay: k * 50, fromCls: D.kind[id] + ' alias' }); });
+      if (m === 'reply' && !(mode === 'reply' && !raw)) D.rorder.forEach((id, k) => { if (isOn(id)) this.fx('r:' + id, D.alias[id], D.name[id], { delay: (mode === 'reply' ? 0 : 420) + k * 130, back: true, fromCls: D.kind[id] + ' alias' }); });
+      this.setState({ mode: m, raw: false, pb: null });
+    };
+    const showRaw = () => {
+      this.halt();
+      D.rorder.forEach((id, k) => { if (isOn(id)) this.fx('r:' + id, D.name[id], D.alias[id], { delay: k * 70, fromCls: 'real' }); });
+      this.setState({ mode: 'reply', raw: true, pb: null });
+    };
+    const startOver = () => { this.halt(); this._fx = {}; this.setState({ mode: 'review', raw: false, off: {}, pb: null }); };
+
+    const curCh = pb ? pb.ch : mode === 'review' ? 0 : mode === 'ai' ? 1 : raw ? 2 : 3;
+    const steps = [
+      { hint: pb ? 'mdoc reads the letter and proposes what to replace.' : 'Review the names. Click one to keep it or replace it.', label: 'Letter before claim', status: found !== null && found < 7 ? 'Looking for names. ' + found + ' so far' : replaced + ' to replace, ' + kept + ' kept', actionLabel: 'Copy for AI', action: go('ai') },
+      { hint: 'This is what the AI will see. A name you kept is marked in red.', label: 'Letter before claim', status: swapped !== null && swapped < 7 ? 'Copying for AI' : 'Copied. ' + replaced + ' replaced, ' + kept + ' kept', actionLabel: 'Paste AI reply', action: go('reply') },
+      { hint: 'In the chat, the AI reads aliases and answers in aliases.', label: 'AI reply, as written', status: 'The AI wrote this with aliases', actionLabel: 'Paste AI reply', action: go('reply') },
+      { hint: 'The AI’s answer, with the real names put back on your computer.', label: 'AI reply', status: restored !== null && restored < 4 ? 'Putting the names back' : 'Real names are back in the reply', actionLabel: 'Start over', action: startOver }
+    ];
+    const cur = steps[curCh];
+    const running = !!pb && !pb.paused;
+    const chapter = (k) => ({
+      cls: k === curCh ? 'cur' : k < curCh ? 'done' : '',
+      cur: k === curCh,
+      fill: k < curCh ? 'full' : k > curCh ? '' : pb ? (pb.run % 2 ? 'ra' : 'rb') + ' d' + k : 'full',
+      go: () => this.play(k, 3)
+    });
+    const playToggle = () => {
+      if (running) { this.halt(); this.setState({ pb: Object.assign({}, pb, { paused: true }) }); }
+      else if (pb) { this.setState({ pb: Object.assign({}, pb, { paused: false }) }); this.sched(300); }
+      else this.play(0, 3);
+    };
+    const press = pb ? pb.press || 0 : 0;
+
+    const cmpMode = st.cmp || 'alias';
+    const cmpNames = { o2: 'Brightwater Foods Ltd', o1: 'Northgate Logistics Ltd', p2: 'Priya Raman' };
+    const cmpAlias = { o2: 'ORG_2', o1: 'ORG_1', p2: 'PERSON_2' };
+    const cm = { v: {}, on: {}, is: {}, set: {}, k: cmpMode === 'alias' ? 'al' : cmpMode === 'bars' ? 'bar' : 'og', docLabel: cmpMode === 'orig' ? 'The letter as it is' : 'What you paste' };
+    Object.keys(cmpNames).forEach((id) => { cm.v[id] = cmpMode === 'alias' ? cmpAlias[id] : cmpMode === 'bars' ? 'x'.repeat(cmpNames[id].length) : cmpNames[id]; });
+    ['orig', 'bars', 'alias'].forEach((m) => { cm.is[m] = m === cmpMode; cm.on[m] = m === cmpMode ? 'on' : ''; cm.set[m] = () => this.setState({ cmp: m }); });
+    const without = !!st.without;
+    const flipped = !!st.flipped;
+    const bd = {
+      with: !without, without,
+      on: { with: without ? '' : 'on', without: without ? 'on' : '' },
+      setWith: () => this.setState({ without: false, flipped: true }),
+      setWithout: () => this.setState({ without: true, flipped: true }),
+      x: without ? cmpNames : cmpAlias,
+      k: without ? 'lk' : 'al',
+      ln: flipped ? (without ? 'wo' : 'w') : '',
+      go: flipped ? (without ? 'gb' : 'ga') : '',
+      count: without ? '3 names' : '0 names',
+      note: without ? 'Without mdoc, three client names are now on someone else’s server.' : 'With mdoc, the AI can still follow who did what. It never gets their names.'
+    };
+    const dmg = { href: 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_arm64.dmg' };
+    const exe = { href: 'https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe' };
+    return {
+      n, c, t, rn, rc, rows, seen, cm, bd, playToggle, showRaw,
+      isDoc: mode !== 'reply', isReply: mode === 'reply',
+      stepHint: cur.hint, paneLabel: cur.label, status: cur.status,
+      actionLabel: cur.actionLabel, action: cur.action,
+      actCls: press === 2 ? 'pressed' : '', curCls: press === 1 ? 'in' : press === 2 ? 'in tap' : '',
+      scanCls: pb && pb.ch === 0 ? (pb.run % 2 ? 'sa' : 'sb') + (pb.paused ? ' hold' : '') : '',
+      paneCls: pb && pb.leave ? 'leave' : '',
+      wh: curCh === 2 ? { cls: 'out', mark: '○', text: 'In the AI chat, outside your computer' } : { cls: 'in', mark: '●', text: 'Back in mdoc, on your computer' },
+      chat: {
+        show: curCh === 2,
+        note: 'You pasted the letter. The AI sees ' + replaced + (replaced === 1 ? ' alias' : ' aliases') + (kept ? ' and ' + kept + (kept === 1 ? ' name you kept.' : ' names you kept.') : ' and none of the names.'),
+        typing: spoken !== null && spoken < 3
+      },
+      said: { a: spoken === null || spoken >= 1, b: spoken === null || spoken >= 2, c: spoken === null || spoken >= 3 },
+      replyTools: !pb && curCh === 3,
+      play: { idle: !running, running, hold: pb && pb.paused ? 'hold' : '', label: running ? 'Pause' : pb ? 'Resume' : curCh === 3 ? 'Replay the round trip' : 'Play the round trip' },
+      ch: { a: chapter(0), b: chapter(1), c: chapter(2), d: chapter(3) },
+      go: { review: go('review'), ai: go('ai'), reply: go('reply') },
+      sg: { review: mode === 'review' ? 'on' : '', ai: mode === 'ai' ? 'on' : '', reply: mode === 'reply' ? 'on' : '' },
+      sel: { review: mode === 'review', ai: mode === 'ai', reply: mode === 'reply' },
+      dl: win ? { href: exe.href, label: 'Download for Windows' } : { href: dmg.href, label: 'Download for macOS' },
+      alt: win ? { href: dmg.href, label: 'macOS download' } : { href: exe.href, label: 'Windows installer' }
+    };
+  }
+}
+</script>
+</body>
+</html>
