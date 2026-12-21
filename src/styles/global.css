@@ -140,7 +140,6 @@ body {
     no-repeat;
 }
 .appearance {
-  position: relative;
   width: 44px;
   height: 44px;
   display: grid;
@@ -153,26 +152,12 @@ body {
   color: var(--fg);
   background: var(--hover);
 }
-.appearance:has(:focus-visible) {
-  outline: 2px solid currentColor;
+.appearance:focus-visible {
   outline-offset: -4px;
 }
-.appearance select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 16px;
-}
-.appearance svg {
+.appearance[data-dark="true"] svg:last-child,
+.appearance[data-dark="false"] svg:first-child {
   display: none;
-}
-:root:not([data-theme]) .appearance svg:first-of-type,
-:root[data-theme="light"] .appearance svg:nth-of-type(2),
-:root[data-theme="dark"] .appearance svg:last-of-type {
-  display: block;
 }
 .nav-inner,
 .footer-inner,
