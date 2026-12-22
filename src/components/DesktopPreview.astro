@@ -83,6 +83,10 @@ const initial = "/mdoc/preview/ru-light.webp";
     link.href = path;
   }
   select.addEventListener("change", showLanguage);
+  // Back from the full-size image can restore the picker without a change event.
+  window.addEventListener("pageshow", () =>
+    requestAnimationFrame(showLanguage),
+  );
   system.addEventListener("change", showLanguage);
   new MutationObserver(showLanguage).observe(document.documentElement, {
     attributeFilter: ["data-theme"],
