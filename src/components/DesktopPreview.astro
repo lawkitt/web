@@ -1,0 +1,211 @@
+---
+const languages = [
+  ["en", "English"],
+  ["ru", "Русский"],
+  ["es", "Español"],
+  ["pt-BR", "Português (Brasil)"],
+  ["fr", "Français"],
+  ["de", "Deutsch"],
+  ["zh-Hans", "简体中文"],
+  ["ja", "日本語"],
+  ["hi", "हिन्दी"],
+  ["ko", "한국어"],
+];
+const initial = "/mdoc/preview/ru-light.webp";
+---
+
+<section class="section preview" aria-labelledby="desktop-preview">
+  <div class="intro">
+    <p class="eyebrow">Desktop preview · 0.5.0</p>
+    <h2 id="desktop-preview">One agreement. Ten interface languages.</h2>
+    <p>The interface changes language. The agreement stays in English.</p>
+    <label hidden>
+      Interface language
+      <select>
+        {languages.map(([tag, name]) => (
+          <option lang={tag} value={tag} selected={tag === "ru"}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  </div>
+  <figure>
+    <a href={initial} aria-label="Open the full-size desktop preview">
+      <img
+        loading="lazy"
+        width="1718"
+        height="960"
+        src={initial}
+        alt="In a fictional agreement, Northbridge Legal Ltd appoints Alice Morgan. In the AI copy, ORG_1 appoints PERSON_1."
+      />
+    </a>
+    <figcaption>
+      The fee of USD 12,500 and the date of 12 October 2026 are still visible.
+      Check whether they could identify your client before sharing.
+    </figcaption>
+  </figure>
+  <div class="reply">
+    <h3>Sample AI reply</h3>
+    <div class="example-reply" aria-live="polite" aria-atomic="true">
+      <p>
+        <span>PERSON_1</span> represents <span>ORG_1</span>.
+      </p>
+      <p aria-hidden="true">Alice Morgan represents Northbridge Legal Ltd.</p>
+    </div>
+    <button type="button" hidden>
+      Restore names
+    </button>
+    <noscript>Alice Morgan represents Northbridge Legal Ltd.</noscript>
+  </div>
+</section>
+<script>
+  const preview = document.querySelector<HTMLElement>(".preview")!;
+  const select = preview.querySelector("select")!;
+  const link = preview.querySelector("a")!;
+  const image = preview.querySelector("img")!;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function reveal(el: HTMLElement) {
+    if (!motion.matches)
+      el.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+        duration: 160,
+        easing: "ease-out",
+      });
+  }
+  function showLanguage() {
+    const theme =
+      document.documentElement.dataset.theme ||
+      (system.matches ? "dark" : "light");
+    const path = "/mdoc/preview/" + select.value + "-" + theme + ".webp";
+    if (image.getAttribute("src") === path) return;
+    image.src = path;
+    link.href = path;
+  }
+  select.addEventListener("change", showLanguage);
+  // Back from the full-size image can restore the picker without a change event.
+  window.addEventListener("pageshow", () =>
+    requestAnimationFrame(showLanguage),
+  );
+  system.addEventListener("change", showLanguage);
+  new MutationObserver(showLanguage).observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
+  });
+  showLanguage();
+  image.addEventListener("load", () => reveal(image));
+  select.closest("label")!.hidden = false;
+  const button = preview.querySelector("button")!;
+  const [masked, original] =
+    preview.querySelectorAll<HTMLElement>(".example-reply p");
+  button.addEventListener("click", () => {
+    const restore = original.ariaHidden === "true";
+    original.ariaHidden = String(!restore);
+    masked.ariaHidden = String(restore);
+    button.textContent = restore ? "Show aliases" : "Restore names";
+    reveal(restore ? original : masked);
+  });
+  button.hidden = false;
+</script>
+<style>
+  .preview {
+    display: grid;
+    grid-template-columns: 1fr 2.1fr;
+    column-gap: clamp(32px, 5vw, 70px);
+    row-gap: 32px;
+    align-items: start;
+  }
+  h2 {
+    font-size: clamp(32px, 3.1vw, 42px);
+  }
+  h2 + p {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+  label:not([hidden]) {
+    display: grid;
+    gap: 7px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  select,
+  button {
+    font: inherit;
+    font-size: 15px;
+    color: var(--fg);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: var(--paper);
+    padding: 9px 12px;
+    min-height: 42px;
+    cursor: pointer;
+  }
+  select {
+    width: 100%;
+    max-width: 250px;
+  }
+  select:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 3px;
+  }
+  button:hover {
+    background: var(--hover);
+  }
+  figure {
+    grid-area: 1/2/3/3;
+    align-self: center;
+    min-width: 0;
+  }
+  a {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--lift);
+    cursor: zoom-in;
+    background: var(--paper);
+  }
+  img {
+    height: auto;
+    width: 100%;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 22px;
+    max-width: 66ch;
+  }
+  .reply {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 550;
+    letter-spacing: normal;
+  }
+  .example-reply {
+    display: grid;
+    margin: 8px 0 14px;
+  }
+  .example-reply p[aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .example-reply p {
+    grid-area: 1 / 1;
+    font-size: 18px;
+    line-height: 1.45;
+
+    color: var(--fg);
+  }
+  .example-reply span {
+    color: var(--accent);
+  }
+  @media (max-width: 850px) {
+    .preview {
+      grid-template-columns: 1fr;
+    }
+    figure {
+      grid-area: auto;
+    }
+  }
+</style>
