@@ -77,6 +77,11 @@ and [custom domains](https://developers.cloudflare.com/workers/configuration/rou
 - `public/appearance.js` follows the system theme by default. The sun/moon button switches themes in one click. Switching back to the current system theme clears the saved override.
 - `src/components/Examples.astro` contains the privacy and alias comparisons.
 - `src/lib/letter.ts` holds fictional names. Keep them aligned with `public/letter-before-claim.docx`.
+- `src/components/DesktopPreview.astro` shows a fictional agreement with ten
+  interface languages. The light and dark WebP files in `public/mdoc/preview/`
+  use the desktop 0.5.0 preview [before-after scene](https://github.com/lawkitt/mdoc/tree/17a3745d039b604904c80fd15989353da8363123/apps/desktop/src/workspace/headless_renders)
+  cropped to the document panes. Keep the sample reply consistent with that
+  fixture. The release manifest still describes the downloadable version.
 - `videos/mdoc/`: mdoc explainer videos made with fframes (a separate Rust
   project, not part of the site build); see its README.
 - `src/layouts/Layout.astro`: shared navigation, metadata and footer.
